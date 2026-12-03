@@ -1593,24 +1593,22 @@ export const App: React.FC = () => {
             </div>
 
             {/* ==============================================================
-                SECTION 5: NOS PARTENAIRES (Humanized Institutional Section)
+                SECTION 5: NOS PARTENAIRES (Editorial Institutional Showcase)
             ============================================================== */}
-            <div
+            <section
               id="partenaires-section"
               style={{
                 position: 'relative',
                 width: '100%',
-                backgroundColor: '#FAF8F3',
-                borderTop: '1px solid #EAE6DD',
-                paddingTop: '68px',
-                paddingBottom: '76px',
+                backgroundColor: '#F7F5EF',
+                borderTop: '1px solid #EAE5D9',
+                paddingTop: 'clamp(56px, 7vw, 84px)',
+                paddingBottom: 'clamp(56px, 7vw, 84px)',
                 overflow: 'hidden',
               }}
             >
               <div
                 style={{
-                  position: 'relative',
-                  zIndex: 1,
                   maxWidth: '1240px',
                   width: '100%',
                   margin: '0 auto',
@@ -1618,196 +1616,154 @@ export const App: React.FC = () => {
                   boxSizing: 'border-box',
                 }}
               >
-                {/* Centered Section Header */}
-                <div
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    textAlign: 'center',
-                    marginBottom: '44px',
-                  }}
-                >
-                  <span
+                <div className="avenir-partners-layout">
+                  {/* Left Editorial Story Column */}
+                  <div
                     style={{
-                      color: '#1F6338',
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: '15px',
-                      fontWeight: 700,
-                      marginBottom: '8px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'flex-start',
+                      gap: '16px',
                     }}
                   >
-                    Nos Partenaires &amp; Appuis Institutionnels
-                  </span>
-
-                  <h2
-                    style={{
-                      margin: '0 0 12px 0',
-                      fontSize: 'clamp(26px, 3.5vw, 36px)',
-                      fontWeight: 900,
-                      color: '#122017',
-                      letterSpacing: '-0.6px',
-                      lineHeight: 1.18,
-                      maxWidth: '760px',
-                    }}
-                  >
-                    Ensemble aux côtés des producteurs du Kwilu et du Kwango
-                  </h2>
-
-                  <p
-                    style={{
-                      margin: '0 0 18px 0',
-                      fontSize: '14.5px',
-                      color: '#566158',
-                      maxWidth: '700px',
-                      lineHeight: '23px',
-                    }}
-                  >
-                    Le Projet AVENIR unit l’engagement des institutions publiques et des partenaires au développement pour accompagner durablement les familles agricoles, les femmes et les jeunes entrepreneurs ruraux.
-                  </p>
-
-                  <GoldenWheatOrnament width={62} />
-                </div>
-
-                {/* 4-Column Humanized Partner Cards */}
-                <div className="avenir-partners-grid">
-                  {[
-                    {
-                      name: 'Ministère de l’Agriculture',
-                      subtitle: 'et Sécurité Alimentaire · RDC',
-                      role: 'Tutelle & Ancrage National',
-                      desc: 'Accompagnement institutionnel et alignement avec les priorités agricoles nationales.',
-                      logo: '/partners/ministere.png',
-                    },
-                    {
-                      name: 'FIDA',
-                      subtitle: 'Investir dans les populations rurales',
-                      role: 'Partenaire Financier',
-                      desc: 'Soutien à l’autonomisation économique et à la résilience des ménages ruraux.',
-                      logo: '/partners/fida.png',
-                    },
-                    {
-                      name: 'AFD',
-                      subtitle: 'Agence Française de Développement',
-                      role: 'Coopération Internationale',
-                      desc: 'Appui au développement des filières agricoles durables et inclusives.',
-                      logo: '/partners/afd.png',
-                    },
-                    {
-                      name: 'FEM / GEF',
-                      subtitle: 'Global Environment Facility',
-                      role: 'Environnement & Climat',
-                      desc: 'Promotion des pratiques agroécologiques et adaptation au changement climatique.',
-                      logo: '/partners/gef.png',
-                    },
-                  ].map((partner, idx) => (
-                    <div key={idx} className="avenir-partner-card">
-                      {/* Crisp Light Logo Frame */}
-                      <div
-                        style={{
-                          width: '100%',
-                          height: '116px',
-                          borderRadius: '14px',
-                          backgroundColor: '#FCFBF8',
-                          border: '1px solid #EFECE4',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          padding: '14px 16px',
-                          marginBottom: '18px',
-                          boxSizing: 'border-box',
-                        }}
-                      >
-                        <img
-                          src={partner.logo}
-                          alt={partner.name}
-                          style={{
-                            maxWidth: '100%',
-                            maxHeight: '84px',
-                            width: 'auto',
-                            height: 'auto',
-                            objectFit: 'contain',
-                            display: 'block',
-                          }}
-                        />
-                      </div>
-
-                      {/* Subtle Role Label */}
+                    <div
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '10px',
+                      }}
+                    >
                       <span
                         style={{
-                          fontSize: '11px',
-                          fontWeight: 800,
-                          color: '#1F6338',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.7px',
-                          marginBottom: '6px',
-                        }}
-                      >
-                        {partner.role}
-                      </span>
-
-                      <div
-                        style={{
-                          fontSize: '16.5px',
-                          fontWeight: 800,
-                          color: '#122017',
-                          lineHeight: '22px',
-                        }}
-                      >
-                        {partner.name}
-                      </div>
-
-                      <div
-                        style={{
-                          fontSize: '12px',
-                          fontWeight: 600,
-                          color: '#6E7A70',
-                          marginTop: '2px',
-                          marginBottom: '12px',
-                        }}
-                      >
-                        {partner.subtitle}
-                      </div>
-
-                      {/* Short Golden Divider */}
-                      <div
-                        style={{
-                          width: '36px',
-                          height: '2.5px',
+                          width: '26px',
+                          height: '2px',
+                          backgroundColor: '#1F6338',
                           borderRadius: '2px',
-                          backgroundColor: '#F2B632',
-                          marginBottom: '12px',
                         }}
                       />
-
-                      <p
+                      <span
                         style={{
-                          margin: 0,
-                          fontSize: '13px',
-                          color: '#525E54',
-                          lineHeight: '20px',
+                          color: '#1F6338',
+                          fontSize: '12.5px',
+                          fontWeight: 800,
+                          letterSpacing: '0.9px',
+                          textTransform: 'uppercase',
                         }}
                       >
-                        {partner.desc}
-                      </p>
+                        Partenaires &amp; Appuis
+                      </span>
                     </div>
-                  ))}
-                </div>
 
-                {/* Humanized Implementation Note */}
-                <div
-                  style={{
-                    marginTop: '34px',
-                    textAlign: 'center',
-                    fontSize: '13.5px',
-                    color: '#4D5A50',
-                    lineHeight: '22px',
-                  }}
-                >
-                  Mise en œuvre opérationnelle sur le terrain par <strong style={{ color: '#0E4523' }}>Rikolto en RDC</strong> en collaboration avec les Organisations Paysannes du Kwilu et du Kwango.
+                    <h2
+                      style={{
+                        margin: 0,
+                        fontSize: 'clamp(26px, 3.3vw, 36px)',
+                        fontWeight: 800,
+                        color: '#122017',
+                        letterSpacing: '-0.6px',
+                        lineHeight: 1.16,
+                      }}
+                    >
+                      Une alliance engagée pour l’agriculture familiale
+                    </h2>
+
+                    <p
+                      style={{
+                        margin: 0,
+                        fontSize: '15px',
+                        color: '#4B574D',
+                        lineHeight: '25px',
+                        maxWidth: '470px',
+                      }}
+                    >
+                      Le Projet AVENIR réunit les institutions publiques congolaises et des partenaires techniques et financiers internationaux pour donner aux ménages agricoles du Kwilu et du Kwango les outils d’une agriculture rentable, nutritive et résiliente.
+                    </p>
+
+                    <div
+                      style={{
+                        marginTop: '6px',
+                        paddingTop: '16px',
+                        borderTop: '1px solid #E3DED1',
+                        width: '100%',
+                        maxWidth: '440px',
+                        fontSize: '13.5px',
+                        color: '#3B473D',
+                        lineHeight: '21px',
+                      }}
+                    >
+                      Mis en œuvre sur le terrain par{' '}
+                      <strong style={{ color: '#0E4523' }}>Rikolto en RDC</strong> aux côtés des Organisations Paysannes locales.
+                    </div>
+                  </div>
+
+                  {/* Right Clean 2x2 Official Logo Showcase */}
+                  <div className="avenir-partners-grid">
+                    {[
+                      {
+                        caption: 'Ministère de l’Agriculture · RDC',
+                        logo: '/partners/ministere.png',
+                        maxHeight: '72px',
+                      },
+                      {
+                        caption: 'Fonds International de Développement Agricole',
+                        logo: '/partners/fida.png',
+                        maxHeight: '66px',
+                      },
+                      {
+                        caption: 'Agence Française de Développement',
+                        logo: '/partners/afd.png',
+                        maxHeight: '78px',
+                      },
+                      {
+                        caption: 'Fonds pour l’Environnement Mondial',
+                        logo: '/partners/gef.png',
+                        maxHeight: '70px',
+                      },
+                    ].map((partner, idx) => (
+                      <div key={idx} className="avenir-partner-card">
+                        <div
+                          style={{
+                            flex: 1,
+                            width: '100%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            paddingBottom: '14px',
+                          }}
+                        >
+                          <img
+                            src={partner.logo}
+                            alt={partner.caption}
+                            style={{
+                              maxWidth: '92%',
+                              maxHeight: partner.maxHeight,
+                              width: 'auto',
+                              height: 'auto',
+                              objectFit: 'contain',
+                              display: 'block',
+                            }}
+                          />
+                        </div>
+
+                        <div
+                          style={{
+                            width: '100%',
+                            paddingTop: '12px',
+                            borderTop: '1px solid #F0F3F0',
+                            fontSize: '12px',
+                            fontWeight: 600,
+                            color: '#5E6B60',
+                            lineHeight: '17px',
+                          }}
+                        >
+                          {partner.caption}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
+            </section>
           </YStack>
         )}
       </YStack>

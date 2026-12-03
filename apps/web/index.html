@@ -145,28 +145,38 @@
         gap: 40px;
         width: 100%;
       }
+      /* Editorial Institutional Partners Section */
+      .avenir-partners-layout {
+        display: grid;
+        grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.45fr);
+        gap: 52px;
+        align-items: center;
+        width: 100%;
+      }
       .avenir-partners-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 22px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
         width: 100%;
       }
       .avenir-partner-card {
         background-color: #FFFFFF;
-        border: 1px solid #E3E9E3;
-        border-radius: 18px;
-        padding: 24px 20px;
+        border: 1px solid #E4EAE4;
+        border-radius: 16px;
+        padding: 26px 24px 20px;
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: space-between;
         text-align: center;
-        box-shadow: 0 8px 24px rgba(18, 36, 24, 0.04);
+        min-height: 158px;
+        box-shadow: 0 6px 22px rgba(14, 42, 22, 0.035);
         transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
       }
       .avenir-partner-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 34px rgba(18, 36, 24, 0.09);
-        border-color: #C7D8C9;
+        transform: translateY(-3px);
+        box-shadow: 0 14px 32px rgba(14, 42, 22, 0.08);
+        border-color: #C2D5C5;
       }
       .avenir-footer-link {
         background: none;
@@ -187,10 +197,10 @@
         color: #F2B632;
         transform: translateX(3px);
       }
-      @media (max-width: 1020px) {
-        .avenir-partners-grid {
-          grid-template-columns: repeat(2, 1fr);
-          gap: 18px;
+      @media (max-width: 960px) {
+        .avenir-partners-layout {
+          grid-template-columns: 1fr;
+          gap: 32px;
         }
       }
       @media (max-width: 920px) {
@@ -203,7 +213,7 @@
         .avenir-footer-grid,
         .avenir-partners-grid {
           grid-template-columns: 1fr;
-          gap: 18px;
+          gap: 14px;
         }
       }
       .avenir-hover-comic-card:hover .card-base-img {
