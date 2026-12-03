@@ -134,7 +134,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         className="avenir-admin-sidebar-responsive"
       >
         <div>
-          {/* Brand Header: AVENIR + Rikolto */}
+          {/* Brand Header: AVENIR */}
           <div
             style={{
               padding: '14px 16px',
@@ -148,11 +148,10 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '12px',
-                padding: '8px 14px',
+                padding: '8px 16px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '12px',
                 width: '100%',
                 boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
               }}
@@ -163,26 +162,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                 loading="eager"
                 decoding="sync"
                 style={{
-                  height: '40px',
-                  width: 'auto',
-                  objectFit: 'contain',
-                  display: 'block',
-                }}
-              />
-              <div
-                style={{
-                  width: '1px',
-                  height: '26px',
-                  backgroundColor: '#DDE3DD',
-                }}
-              />
-              <img
-                src="/rikolto.png"
-                alt="Rikolto"
-                loading="eager"
-                decoding="sync"
-                style={{
-                  height: '28px',
+                  height: '44px',
                   width: 'auto',
                   objectFit: 'contain',
                   display: 'block',

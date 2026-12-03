@@ -136,7 +136,7 @@ export const AdminLoginPortal: React.FC<AdminLoginPortalProps> = ({
           <span>Retour au site public</span>
         </button>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
           <img
             src="/logo.png"
             alt="Logo Projet AVENIR"
@@ -144,25 +144,6 @@ export const AdminLoginPortal: React.FC<AdminLoginPortalProps> = ({
             decoding="sync"
             style={{
               height: '44px',
-              width: 'auto',
-              objectFit: 'contain',
-              display: 'block',
-            }}
-          />
-          <div
-            style={{
-              width: '1px',
-              height: '28px',
-              backgroundColor: '#D6D0C4',
-            }}
-          />
-          <img
-            src="/rikolto.png"
-            alt="Rikolto"
-            loading="eager"
-            decoding="sync"
-            style={{
-              height: '30px',
               width: 'auto',
               objectFit: 'contain',
               display: 'block',

@@ -73,10 +73,9 @@ export const Header: React.FC = () => {
             gap: '12px',
           }}
         >
-          {/* Brand Logos: AVENIR + Rikolto */}
+          {/* Brand Logo: AVENIR */}
           <XStack
             alignItems="center"
-            gap="$3"
             flexShrink={0}
             cursor="pointer"
             onPress={() => navigateTo('HOME')}
@@ -88,27 +87,6 @@ export const Header: React.FC = () => {
               decoding="sync"
               style={{
                 height: '46px',
-                width: 'auto',
-                objectFit: 'contain',
-                display: 'block',
-                flexShrink: 0,
-              }}
-            />
-            <div
-              style={{
-                width: '1px',
-                height: '28px',
-                backgroundColor: '#D6D0C4',
-                flexShrink: 0,
-              }}
-            />
-            <img
-              src="/rikolto.png"
-              alt="Rikolto"
-              loading="eager"
-              decoding="sync"
-              style={{
-                height: '32px',
                 width: 'auto',
                 objectFit: 'contain',
                 display: 'block',

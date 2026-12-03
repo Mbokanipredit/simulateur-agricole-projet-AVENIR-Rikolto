@@ -2,18 +2,14 @@ import React, { useEffect } from 'react';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { YStack, XStack, Text, Button } from 'tamagui';
 import {
-  BarChart3,
+  CheckCircle2,
   BookOpen,
   ArrowRight,
 } from 'lucide-react';
 import {
   activeMainSectionAtom,
   cropTemplatesAtom,
-  displayCurrencyAtom,
-  economicResultsAtom,
-  formatMoney,
   selectedToolboxArticleSlugAtom,
-  simulationInputAtom,
   toolboxCategoriesAtom,
 } from './atoms/appAtoms';
 import {
@@ -177,9 +173,6 @@ export const App: React.FC = () => {
   const setCropTemplates = useSetAtom(cropTemplatesAtom);
   const setToolboxCategories = useSetAtom(toolboxCategoriesAtom);
   const [selectedArticleSlug, setSelectedArticleSlug] = useAtom(selectedToolboxArticleSlugAtom);
-  const results = useAtomValue(economicResultsAtom);
-  const simInput = useAtomValue(simulationInputAtom);
-  const currency = useAtomValue(displayCurrencyAtom);
 
   const isPopstateRef = React.useRef(false);
   const isInitializedRef = React.useRef(false);
@@ -429,95 +422,27 @@ export const App: React.FC = () => {
           mainSection === 'FACILITATOR') && (
           <YStack>
             {/* ==============================================================
-                HERO SECTION (Executive Agricultural Editorial Hero on HOME)
+                HERO SECTION (Clean, Calm, Humanized Editorial Hero)
             ============================================================== */}
             {mainSection !== 'HOW_IT_WORKS' && (
-              <div
+              <section
                 className="avenir-hero-section"
                 style={{
                   position: 'relative',
                   width: '100%',
-                  minHeight: '690px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  backgroundColor: '#0E4523',
-                  paddingTop: '88px',
-                  paddingBottom: '124px',
+                  background: 'linear-gradient(180deg, #F5F7F3 0%, #FFFFFF 100%)',
+                  borderBottom: '1px solid #E8EDE8',
+                  paddingTop: 'clamp(44px, 6vw, 72px)',
+                  paddingBottom: 'clamp(48px, 6vw, 80px)',
                   paddingLeft: '24px',
                   paddingRight: '24px',
                   boxSizing: 'border-box',
                   overflow: 'hidden',
                 }}
               >
-                {/* Full-Bleed Authentic Agricultural Field Backdrop */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    backgroundImage: 'url(/images/agri-4.jpg)',
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center 45%',
-                    transform: 'scale(1.02)',
-                    filter: 'saturate(1.08)',
-                    pointerEvents: 'none',
-                  }}
-                />
-
-                {/* Multi-Layered Deep Forest Green Editorial Gradient Overlay */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background:
-                      'linear-gradient(108deg, rgba(9, 43, 21, 0.95) 0%, rgba(14, 69, 35, 0.90) 46%, rgba(16, 62, 32, 0.72) 100%)',
-                    pointerEvents: 'none',
-                  }}
-                />
-
-                {/* Subtle Warm Golden Sunburst Glow on the Right */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background:
-                      'radial-gradient(circle at 78% 38%, rgba(242, 182, 50, 0.16) 0%, rgba(31, 99, 56, 0.08) 45%, rgba(9, 43, 21, 0) 75%)',
-                    pointerEvents: 'none',
-                  }}
-                />
-
-                {/* Subtle Architectural Line-Art Watermark on Right Backdrop */}
-                <svg
-                  viewBox="0 0 380 340"
-                  style={{
-                    position: 'absolute',
-                    right: '2%',
-                    top: '44px',
-                    width: '360px',
-                    height: '320px',
-                    opacity: 0.07,
-                    pointerEvents: 'none',
-                  }}
-                  fill="none"
-                  stroke="#FFFFFF"
-                  strokeWidth="1.4"
-                >
-                  <path d="M180 120 L155 290 L225 290 L200 120 Z" />
-                  <path d="M162 175 L218 175 M158 230 L222 230" />
-                  <circle cx="190" cy="120" r="12" />
-                  <path d="M190 120 L115 45 L132 30 L190 105" />
-                  <path d="M190 120 L265 45 L280 62 L195 120" />
-                  <path d="M190 120 L265 195 L248 210 L190 135" />
-                  <path d="M190 120 L115 195 L100 178 L185 120" />
-                  <path d="M10 300 Q110 265 220 295 T370 285" />
-                  <path d="M10 322 Q140 285 260 315 T370 308" />
-                </svg>
-
-                {/* Centered 1240px Main Hero Grid Container */}
                 <div
                   className="avenir-hero-grid"
                   style={{
-                    position: 'relative',
-                    zIndex: 2,
                     maxWidth: '1240px',
                     width: '100%',
                     margin: '0 auto',
@@ -528,78 +453,81 @@ export const App: React.FC = () => {
                     gap: '48px',
                   }}
                 >
-                  {/* LEFT COLUMN: Editorial Headline, Lead Copy, Actions & Quick Crop Selector */}
+                  {/* LEFT COLUMN: Clear Editorial Headline, Human Copy & Actions */}
                   <div
                     className="avenir-hero-left"
                     style={{
-                      flex: '1.12 1 320px',
-                      maxWidth: '610px',
+                      flex: '1.1 1 320px',
+                      maxWidth: '590px',
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '22px',
+                      gap: '20px',
                     }}
                   >
-                    {/* Clean Eyebrow Overline */}
                     <div
                       style={{
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        fontWeight: 600,
-                        fontSize: 'clamp(15px, 1.8vw, 18px)',
-                        color: '#F2B632',
-                        letterSpacing: '0.2px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '10px',
                       }}
                     >
-                      Éducation Entrepreneuriale & Décision Paysanne
+                      <span
+                        style={{
+                          width: '26px',
+                          height: '2px',
+                          backgroundColor: '#1F6338',
+                          borderRadius: '2px',
+                        }}
+                      />
+                      <span
+                        style={{
+                          fontFamily: "'Plus Jakarta Sans', sans-serif",
+                          fontWeight: 700,
+                          fontSize: '13.5px',
+                          color: '#1F6338',
+                          letterSpacing: '0.4px',
+                          textTransform: 'uppercase',
+                        }}
+                      >
+                        Projet AVENIR · Kwilu &amp; Kwango
+                      </span>
                     </div>
 
-                    {/* Main Display Title */}
                     <h1
                       style={{
                         margin: 0,
-                        fontSize: 'clamp(34px, 4.6vw, 58px)',
-                        fontWeight: 900,
-                        color: '#FFFFFF',
-                        lineHeight: 1.08,
-                        letterSpacing: '-1.2px',
+                        fontSize: 'clamp(32px, 4.4vw, 52px)',
+                        fontWeight: 800,
+                        color: '#122017',
+                        lineHeight: 1.1,
+                        letterSpacing: '-1px',
                       }}
                     >
                       Planifiez votre champ.{' '}
-                      <span style={{ color: '#F2B632', display: 'block', marginTop: '4px' }}>
+                      <span style={{ color: '#1F6338', display: 'block', marginTop: '4px' }}>
                         Calculez votre gain.
                       </span>
                     </h1>
 
-                    {/* Golden Accent Divider Bar */}
-                    <div
-                      style={{
-                        width: '68px',
-                        height: '4px',
-                        backgroundColor: '#F2B632',
-                        borderRadius: '2px',
-                      }}
-                    />
-
-                    {/* Editorial Lead Paragraph */}
                     <p
                       style={{
                         margin: 0,
-                        fontSize: 'clamp(15px, 1.8vw, 17.5px)',
-                        color: '#DCE8DF',
+                        fontSize: 'clamp(15px, 1.7vw, 17px)',
+                        color: '#4B574D',
                         lineHeight: '27px',
-                        maxWidth: '560px',
+                        maxWidth: '540px',
                       }}
                     >
-                      Estimez vos dépenses par étape, vos recettes attendues et votre bénéfice net avant de semer. Un outil visuel et pratique conçu pour accompagner les producteurs et coopératives agricoles.
+                      Estimez vos dépenses étape par étape, vos recettes attendues et votre bénéfice net avant de semer. Un outil simple et humain conçu pour les producteurs et coopératives agricoles.
                     </p>
 
-                    {/* Primary & Secondary Action Buttons */}
                     <div
                       style={{
                         display: 'flex',
                         flexWrap: 'wrap',
                         alignItems: 'center',
-                        gap: '14px',
-                        paddingTop: '6px',
+                        gap: '12px',
+                        paddingTop: '4px',
                       }}
                     >
                       <button
@@ -609,35 +537,23 @@ export const App: React.FC = () => {
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
                         style={{
-                          height: '52px',
+                          height: '48px',
                           padding: '0 24px',
                           borderRadius: '999px',
                           border: 'none',
-                          backgroundColor: '#F2B632',
-                          color: '#122017',
+                          backgroundColor: '#1F6338',
+                          color: '#FFFFFF',
                           fontSize: '14.5px',
-                          fontWeight: 800,
+                          fontWeight: 700,
                           cursor: 'pointer',
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '10px',
-                          boxShadow: '0 12px 28px rgba(242, 182, 50, 0.30)',
+                          boxShadow: '0 8px 20px rgba(31, 99, 56, 0.18)',
                         }}
                       >
                         <span>Commencer la simulation</span>
-                        <span
-                          style={{
-                            width: '28px',
-                            height: '28px',
-                            borderRadius: '999px',
-                            backgroundColor: 'rgba(18, 32, 23, 0.12)',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                          }}
-                        >
-                          <ArrowRight size={15} color="#122017" />
-                        </span>
+                        <ArrowRight size={16} color="#FFFFFF" />
                       </button>
 
                       <button
@@ -647,68 +563,72 @@ export const App: React.FC = () => {
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
                         style={{
-                          height: '52px',
+                          height: '48px',
                           padding: '0 22px',
                           borderRadius: '999px',
-                          border: '1.5px solid rgba(255, 255, 255, 0.38)',
-                          backgroundColor: 'rgba(255, 255, 255, 0.10)',
-                          color: '#FFFFFF',
+                          border: '1.5px solid #CFD9CF',
+                          backgroundColor: '#FFFFFF',
+                          color: '#18241B',
                           fontSize: '14.5px',
-                          fontWeight: 700,
+                          fontWeight: 600,
                           cursor: 'pointer',
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '9px',
-                          backdropFilter: 'blur(8px)',
                         }}
                       >
-                        <BookOpen size={16} color="#F2B632" />
+                        <BookOpen size={16} color="#1F6338" />
                         <span>Explorer la boîte à images</span>
                       </button>
                     </div>
+
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        gap: '18px',
+                        paddingTop: '6px',
+                        fontSize: '13px',
+                        fontWeight: 500,
+                        color: '#5B685D',
+                      }}
+                    >
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        <CheckCircle2 size={15} color="#1F6338" />
+                        Accès libre sans compte
+                      </span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        <CheckCircle2 size={15} color="#1F6338" />
+                        En USD ou Franc Congolais
+                      </span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        <CheckCircle2 size={15} color="#1F6338" />
+                        Utilisable hors ligne
+                      </span>
+                    </div>
                   </div>
 
-                  {/* RIGHT COLUMN: Layered Dual-Photo Agricultural Composition + Live Financial Card */}
+                  {/* RIGHT COLUMN: Single Clean Authentic Field Photo */}
                   <div
                     className="avenir-hero-right"
                     style={{
                       flex: '1 1 320px',
-                      maxWidth: '540px',
-                      position: 'relative',
-                      paddingTop: '16px',
-                      paddingBottom: '28px',
-                      paddingLeft: '20px',
-                      paddingRight: '12px',
+                      maxWidth: '550px',
+                      width: '100%',
                     }}
                   >
-                    {/* Decorative Warm Amber Frame Offset Behind Photo */}
-                    <div
-                      style={{
-                        position: 'absolute',
-                        top: '0px',
-                        right: '0px',
-                        width: '78%',
-                        height: '390px',
-                        borderRadius: '28px',
-                        border: '2px solid rgba(242, 182, 50, 0.35)',
-                        background:
-                          'linear-gradient(145deg, rgba(242, 182, 50, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%)',
-                        pointerEvents: 'none',
-                      }}
-                    />
-
-                    {/* Main Featured Field Photo (agri-3.jpg) — Pill removed per user request (Image 1) */}
                     <div
                       className="avenir-hero-photo"
                       style={{
                         position: 'relative',
                         width: '100%',
-                        height: '435px',
-                        borderRadius: '26px',
+                        height: '420px',
+                        borderRadius: '20px',
                         overflow: 'hidden',
-                        border: '4px solid rgba(255, 255, 255, 0.22)',
-                        boxShadow: '0 26px 54px rgba(5, 24, 12, 0.42)',
-                        backgroundColor: '#143D22',
+                        border: '1px solid #DCE5DC',
+                        boxShadow: '0 18px 42px rgba(18, 36, 24, 0.09)',
+                        backgroundColor: '#EAEFE9',
                       }}
                     >
                       <img
@@ -721,164 +641,14 @@ export const App: React.FC = () => {
                           width: '100%',
                           height: '100%',
                           objectFit: 'cover',
+                          objectPosition: 'center 25%',
                           display: 'block',
                         }}
                       />
-                      {/* Subtle Bottom Vignette for Depth */}
-                      <div
-                        style={{
-                          position: 'absolute',
-                          inset: 0,
-                          background:
-                            'linear-gradient(180deg, rgba(9, 34, 17, 0.05) 0%, rgba(9, 34, 17, 0.08) 55%, rgba(9, 34, 17, 0.55) 100%)',
-                        }}
-                      />
-                    </div>
-
-                    {/* Secondary Overlapping Field Inset Photo (agri-1.jpg) */}
-                    <div
-                      className="avenir-hero-inset-photo"
-                      style={{
-                        position: 'absolute',
-                        top: '-14px',
-                        right: '-6px',
-                        width: '185px',
-                        height: '136px',
-                        borderRadius: '20px',
-                        overflow: 'hidden',
-                        border: '4px solid #FAF8F3',
-                        boxShadow: '0 16px 32px rgba(7, 28, 14, 0.35)',
-                        backgroundColor: '#0E4523',
-                      }}
-                    >
-                      <img
-                        src="/images/agri-1.jpg"
-                        alt="Suivi agronomique au champ"
-                        loading="eager"
-                        decoding="async"
-                        fetchPriority="high"
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          display: 'block',
-                        }}
-                      />
-                    </div>
-
-                    {/* Floating Interactive Financial Summary Card (Bottom-Left Overlap) */}
-                    <div
-                      className="avenir-hero-float-card"
-                      onClick={() => {
-                        setMainSection('RESULTS');
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      style={{
-                        position: 'absolute',
-                        bottom: '0px',
-                        left: '0px',
-                        backgroundColor: '#FFFFFF',
-                        borderRadius: '20px',
-                        padding: '16px 20px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '15px',
-                        cursor: 'pointer',
-                        boxShadow: '0 18px 40px rgba(7, 28, 14, 0.28)',
-                        border: '1px solid #DCE5DC',
-                        minWidth: '280px',
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: '50px',
-                          height: '50px',
-                          borderRadius: '14px',
-                          backgroundColor: '#F2B632',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          flexShrink: 0,
-                        }}
-                      >
-                        <BarChart3 size={24} color="#122017" />
-                      </div>
-
-                      <div style={{ flex: 1 }}>
-                        <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            gap: '8px',
-                          }}
-                        >
-                          <span
-                            style={{
-                              fontSize: '11.5px',
-                              fontWeight: 700,
-                              color: '#5E6E62',
-                              textTransform: 'uppercase',
-                              letterSpacing: '0.5px',
-                            }}
-                          >
-                            Bénéfice net estimé
-                          </span>
-                          <span
-                            style={{
-                              fontSize: '11px',
-                              fontWeight: 800,
-                              color: '#1F6338',
-                              backgroundColor: '#E7F3E7',
-                              padding: '2px 8px',
-                              borderRadius: '999px',
-                            }}
-                          >
-                            Rentable
-                          </span>
-                        </div>
-
-                        <div
-                          style={{
-                            fontSize: '23px',
-                            fontWeight: 900,
-                            color: '#0E4523',
-                            letterSpacing: '-0.5px',
-                            marginTop: '2px',
-                          }}
-                        >
-                          {formatMoney(
-                            results.netProfitUsd > 0 ? results.netProfitUsd : 1000,
-                            currency,
-                            simInput.exchangeRateCdfPerUsd || 2850
-                          )}
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </div>
-
-                {/* Organic Sculpted Wave Bottom Transition into Comment ça marche */}
-                <svg
-                  viewBox="0 0 1440 56"
-                  preserveAspectRatio="none"
-                  style={{
-                    position: 'absolute',
-                    bottom: -1,
-                    left: 0,
-                    width: '100%',
-                    height: '44px',
-                    display: 'block',
-                    zIndex: 3,
-                    pointerEvents: 'none',
-                  }}
-                >
-                  <path
-                    d="M0,18 C320,56 640,0 960,28 C1180,46 1340,18 1440,8 L1440,56 L0,56 Z"
-                    fill="#F2EEE4"
-                  />
-                </svg>
-              </div>
+              </section>
             )}
 
             {/* ==============================================================
@@ -1704,8 +1474,54 @@ export const App: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Right Clean 2x2 Official Logo Showcase */}
+                  {/* Right Clean Institutional Logo Showcase (Rikolto + 2x2 Partners) */}
                   <div className="avenir-partners-grid">
+                    {/* Featured Implementing Partner: Rikolto */}
+                    <div
+                      className="avenir-partner-card avenir-partner-lead"
+                      style={{ minHeight: '132px', padding: '22px 24px 18px' }}
+                    >
+                      <div
+                        style={{
+                          flex: 1,
+                          width: '100%',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          paddingBottom: '12px',
+                        }}
+                      >
+                        <img
+                          src="/rikolto.png"
+                          alt="Rikolto en RDC"
+                          loading="lazy"
+                          decoding="async"
+                          style={{
+                            maxWidth: '220px',
+                            maxHeight: '52px',
+                            width: 'auto',
+                            height: 'auto',
+                            objectFit: 'contain',
+                            display: 'block',
+                          }}
+                        />
+                      </div>
+
+                      <div
+                        style={{
+                          width: '100%',
+                          paddingTop: '12px',
+                          borderTop: '1px solid #F0F3F0',
+                          fontSize: '12.5px',
+                          fontWeight: 600,
+                          color: '#1F6338',
+                          lineHeight: '18px',
+                        }}
+                      >
+                        Rikolto en RDC · Mise en œuvre opérationnelle &amp; appui aux Organisations Paysannes
+                      </div>
+                    </div>
+
                     {[
                       {
                         caption: 'Ministère de l’Agriculture · RDC',

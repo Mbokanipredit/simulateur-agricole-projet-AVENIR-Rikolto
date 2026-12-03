@@ -139,7 +139,6 @@ export const Footer: React.FC = () => {
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '12px',
                   flexShrink: 0,
                   boxShadow: '0 6px 18px rgba(0, 0, 0, 0.16)',
                 }}
@@ -151,25 +150,6 @@ export const Footer: React.FC = () => {
                   decoding="async"
                   style={{
                     height: '46px',
-                    width: 'auto',
-                    objectFit: 'contain',
-                    display: 'block',
-                  }}
-                />
-                <div
-                  style={{
-                    width: '1px',
-                    height: '28px',
-                    backgroundColor: '#DDE3DD',
-                  }}
-                />
-                <img
-                  src="/rikolto.png"
-                  alt="Rikolto"
-                  loading="lazy"
-                  decoding="async"
-                  style={{
-                    height: '32px',
                     width: 'auto',
                     objectFit: 'contain',
                     display: 'block',
