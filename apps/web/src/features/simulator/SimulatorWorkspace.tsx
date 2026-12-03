@@ -50,27 +50,27 @@ const CROP_META: Record<
   CACAO: {
     label: 'Cacao',
     desc: 'Fèves fermentées et séchées',
-    photo: '/images/agri-3.jpg',
+    photo: '/images/crops/cacao.jpg',
   },
   CAFE_ROBUSTA: {
     label: 'Café Robusta',
     desc: 'Cerises rouges et café marchand',
-    photo: '/images/agri-1.jpg',
+    photo: '/images/crops/cafe.jpg',
   },
   MANIOC: {
     label: 'Manioc',
     desc: 'Cossettes et tubercules frais',
-    photo: '/images/agri-2.jpeg',
+    photo: '/images/crops/manioc.jpg',
   },
   MAIS_GRAIN: {
     label: 'Maïs grain',
     desc: 'Maïs grain sec égrené',
-    photo: '/images/agri-4.jpg',
+    photo: '/images/crops/mais.jpg',
   },
   ARACHIDE_NIEBE: {
     label: 'Arachide / Niébé',
     desc: 'Gousses et graines sèches',
-    photo: '/images/agri-3.jpg',
+    photo: '/images/crops/arachide.jpg',
   },
 };
 

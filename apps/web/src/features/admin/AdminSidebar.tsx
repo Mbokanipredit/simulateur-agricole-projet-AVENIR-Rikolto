@@ -137,19 +137,42 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           {/* Brand Header */}
           <div
             style={{
-              padding: '18px 20px',
+              padding: '16px 18px',
               backgroundColor: '#1F6338',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'flex-start',
+              gap: '10px',
             }}
           >
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                borderRadius: '8px',
+                padding: '4px 6px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <img
+                src="/logo.png"
+                alt="Logo AVENIR"
+                style={{
+                  height: '26px',
+                  width: 'auto',
+                  objectFit: 'contain',
+                  display: 'block',
+                }}
+              />
+            </div>
             <span
               style={{
-                fontSize: '15px',
+                fontSize: '14.5px',
                 fontWeight: 700,
                 color: '#FFFFFF',
-                letterSpacing: '0.8px',
+                letterSpacing: '0.7px',
                 textTransform: 'uppercase',
                 fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
               }}

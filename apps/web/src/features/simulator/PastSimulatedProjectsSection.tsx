@@ -40,6 +40,21 @@ const DISTINCT_FIELD_PHOTOS = [
   '/images/agri-4.jpg',
 ];
 
+const CROP_PHOTO_MAP: Record<string, string> = {
+  CACAO: '/images/crops/cacao.jpg',
+  CAFE_ROBUSTA: '/images/crops/cafe.jpg',
+  MANIOC: '/images/crops/manioc.jpg',
+  MAIS_GRAIN: '/images/crops/mais.jpg',
+  ARACHIDE_NIEBE: '/images/crops/arachide.jpg',
+};
+
+function getCropPhoto(cropCode: string | undefined, fallbackIdx: number): string {
+  if (cropCode && CROP_PHOTO_MAP[cropCode]) {
+    return CROP_PHOTO_MAP[cropCode];
+  }
+  return DISTINCT_FIELD_PHOTOS[fallbackIdx % DISTINCT_FIELD_PHOTOS.length];
+}
+
 const REFERENCE_PAST_PROJECTS: PastProjectCardItem[] = [
   {
     id: 'ref-cacao-kwilu-2ha',
@@ -47,7 +62,7 @@ const REFERENCE_PAST_PROJECTS: PastProjectCardItem[] = [
     province: 'Kwilu',
     title: 'Cacaoyère villageoise — Coopérative Bulungu',
     producerLabel: 'Simulé à Bulungu (2 ha) · Vente groupée avec l’OP pour un meilleur prix.',
-    image: '/images/agri-2.jpeg',
+    image: '/images/crops/cacao.jpg',
     badgeText: 'Rentabilité élevée',
     input: {
       title: 'Cacaoyère villageoise 2 ha — Bulungu (Kwilu)',
@@ -78,7 +93,7 @@ const REFERENCE_PAST_PROJECTS: PastProjectCardItem[] = [
     province: 'Kwango',
     title: 'Manioc amélioré & cossettes — Kenge',
     producerLabel: 'Simulé à Kenge (1,5 ha) · Boutures saines TME 419 et séchage sur claies.',
-    image: '/images/agri-1.jpg',
+    image: '/images/crops/manioc.jpg',
     badgeText: 'Sécurité vivrière + Cash',
     input: {
       title: 'Manioc amélioré & cossettes 1,5 ha — Kenge (Kwango)',
@@ -108,7 +123,7 @@ const REFERENCE_PAST_PROJECTS: PastProjectCardItem[] = [
     province: 'Kwilu',
     title: 'Café Robusta séché sur claies — Idiofa',
     producerLabel: 'Simulé à Idiofa (1 ha) · Récolte de cerises mûres et tri de qualité.',
-    image: '/images/agri-3.jpg',
+    image: '/images/crops/cafe.jpg',
     badgeText: 'Qualité contrôlée',
     input: {
       title: 'Café Robusta 1 ha — Idiofa (Kwilu)',
@@ -138,7 +153,7 @@ const REFERENCE_PAST_PROJECTS: PastProjectCardItem[] = [
     province: 'Kwango',
     title: 'Association Arachide & Niébé — Feshi',
     producerLabel: 'Simulé à Feshi (1 ha) · Cycle court de 4 mois à rotation rapide.',
-    image: '/images/agri-4.jpg',
+    image: '/images/crops/arachide.jpg',
     badgeText: 'Cycle rapide 4 mois',
     input: {
       title: 'Arachide & Niébé 1 ha — Feshi (Kwango)',
@@ -175,7 +190,7 @@ function mapSavedDtoToCard(dto: SavedSimulationDto, index: number): PastProjectC
     producerLabel: dto.producerName
       ? `Simulé par ${dto.producerName} (${dto.province}) · Code ${dto.shareCode}`
       : `Simulation partagée (${dto.province}) · Code ${dto.shareCode}`,
-    image: DISTINCT_FIELD_PHOTOS[index % DISTINCT_FIELD_PHOTOS.length],
+    image: getCropPhoto(dto.cropCode, index),
     badgeText: `Code ${dto.shareCode}`,
     isUserSaved: true,
     input: {
@@ -244,7 +259,7 @@ export const PastSimulatedProjectsSection: React.FC<PastSimulatedProjectsSection
       producerLabel: item.shareCode
         ? `Votre simulation sauvegardée (${item.input.surfaceArea} ha) · Code ${item.shareCode}`
         : `Votre simulation récente (${item.input.surfaceArea} ha) sur cet appareil.`,
-      image: DISTINCT_FIELD_PHOTOS[idx % DISTINCT_FIELD_PHOTOS.length],
+      image: getCropPhoto(item.input.cropCode, idx),
       badgeText: 'Votre simulation',
       isUserSaved: true,
       input: item.input,
@@ -266,7 +281,7 @@ export const PastSimulatedProjectsSection: React.FC<PastSimulatedProjectsSection
     .slice(0, 4)
     .map((proj, idx) => ({
       ...proj,
-      image: DISTINCT_FIELD_PHOTOS[idx % DISTINCT_FIELD_PHOTOS.length],
+      image: getCropPhoto(proj.input.cropCode, idx),
     }));
 
   const handleOpenProject = (project: PastProjectCardItem, destination: 'SIMULATOR' | 'RESULTS') => {

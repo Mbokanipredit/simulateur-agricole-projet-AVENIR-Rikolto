@@ -1,14 +1,12 @@
 import React from 'react';
 import { useSetAtom } from 'jotai';
 import {
-  Sprout,
   MapPin,
   ArrowRight,
   BookOpen,
   Calculator,
-  ShieldCheck,
-  WifiOff,
   ChevronRight,
+  HeartHandshake,
 } from 'lucide-react';
 import {
   activeMainSectionAtom,
@@ -50,20 +48,20 @@ export const Footer: React.FC = () => {
       style={{
         position: 'relative',
         width: '100%',
-        background: 'linear-gradient(180deg, #0D351D 0%, #092514 100%)',
-        color: '#E5EFE7',
+        background: 'linear-gradient(180deg, #0E3A20 0%, #092615 100%)',
+        color: '#E7F0E9',
         borderTop: '3px solid #F2B632',
         overflow: 'hidden',
       }}
     >
-      {/* Subtle warm sunlight radial glow */}
+      {/* Gentle warm sunlight highlight */}
       <div
         style={{
           position: 'absolute',
-          top: '-120px',
+          top: '-140px',
           right: '-80px',
-          width: '420px',
-          height: '420px',
+          width: '440px',
+          height: '440px',
           borderRadius: '999px',
           background:
             'radial-gradient(circle, rgba(242, 182, 50, 0.08) 0%, rgba(242, 182, 50, 0) 70%)',
@@ -71,32 +69,30 @@ export const Footer: React.FC = () => {
         }}
       />
 
-      {/* Subtle botanical field horizon watermark */}
+      {/* Delicate agricultural horizon sketch watermark */}
       <svg
-        viewBox="0 0 400 180"
+        viewBox="0 0 420 180"
         fill="none"
         style={{
           position: 'absolute',
-          left: '-20px',
-          bottom: '10px',
-          width: '320px',
-          height: '150px',
+          right: '2%',
+          bottom: '8px',
+          width: '340px',
+          height: '145px',
           opacity: 0.05,
           pointerEvents: 'none',
         }}
       >
         <path
-          d="M10 155 Q110 110 220 140 T390 120"
+          d="M10 155 Q120 108 230 138 T410 118"
           stroke="#FFFFFF"
           strokeWidth="2"
         />
         <path
-          d="M10 172 Q140 130 270 158 T390 144"
+          d="M10 172 Q150 130 280 158 T410 144"
           stroke="#F2B632"
           strokeWidth="1.5"
         />
-        <circle cx="95" cy="95" r="26" stroke="#FFFFFF" strokeWidth="1.5" />
-        <path d="M95 121 V152" stroke="#FFFFFF" strokeWidth="2" />
       </svg>
 
       <div
@@ -106,14 +102,14 @@ export const Footer: React.FC = () => {
           maxWidth: '1240px',
           width: '100%',
           margin: '0 auto',
-          padding: 'clamp(36px, 5vw, 56px) clamp(16px, 3vw, 28px) 28px',
+          padding: 'clamp(38px, 5vw, 56px) clamp(16px, 3vw, 28px) 28px',
           boxSizing: 'border-box',
           display: 'flex',
           flexDirection: 'column',
           gap: '34px',
         }}
       >
-        {/* Top Humanized Brand & Action Strip */}
+        {/* Top Humanized Brand Identity & Quick Actions */}
         <div
           style={{
             display: 'flex',
@@ -125,37 +121,45 @@ export const Footer: React.FC = () => {
             borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
           }}
         >
-          <div style={{ flex: '1.3 1 320px', maxWidth: '640px' }}>
+          <div style={{ flex: '1.35 1 320px', maxWidth: '640px' }}>
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '12px',
+                gap: '14px',
                 marginBottom: '12px',
               }}
             >
               <div
                 style={{
-                  width: '42px',
-                  height: '42px',
+                  backgroundColor: '#FFFFFF',
                   borderRadius: '12px',
-                  backgroundColor: '#F2B632',
+                  padding: '6px 10px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   flexShrink: 0,
-                  boxShadow: '0 8px 20px rgba(242, 182, 50, 0.25)',
+                  boxShadow: '0 6px 18px rgba(0, 0, 0, 0.16)',
                 }}
               >
-                <Sprout size={22} color="#122017" />
+                <img
+                  src="/logo.png"
+                  alt="Logo Projet AVENIR"
+                  style={{
+                    height: '38px',
+                    width: 'auto',
+                    objectFit: 'contain',
+                    display: 'block',
+                  }}
+                />
               </div>
               <div>
                 <div
                   style={{
-                    fontSize: '16px',
+                    fontSize: '16.5px',
                     fontWeight: 800,
                     color: '#FFFFFF',
-                    letterSpacing: '0.8px',
+                    letterSpacing: '0.7px',
                     textTransform: 'uppercase',
                   }}
                 >
@@ -163,13 +167,13 @@ export const Footer: React.FC = () => {
                 </div>
                 <div
                   style={{
-                    fontSize: '12.5px',
+                    fontSize: '13px',
                     fontWeight: 600,
                     color: '#F2B632',
-                    marginTop: '1px',
+                    marginTop: '2px',
                   }}
                 >
-                  Éducation Entrepreneuriale &amp; Décision Paysanne · Rikolto RDC
+                  Éducation Entrepreneuriale &amp; Décision Paysanne
                 </div>
               </div>
             </div>
@@ -178,15 +182,14 @@ export const Footer: React.FC = () => {
               style={{
                 margin: 0,
                 fontSize: '14px',
-                color: '#C7D9CB',
-                lineHeight: '22px',
+                color: '#CFE0D2',
+                lineHeight: '23px',
               }}
             >
-              Aux côtés des familles agricoles, femmes, jeunes entrepreneurs et organisations paysannes du Kwilu et du Kwango pour transformer chaque campagne en revenu durable et en sécurité alimentaire.
+              Pensé avec et pour les familles agricoles, les femmes, les jeunes et les organisations paysannes du Kwilu et du Kwango : planifier sa saison avec sérénité, valoriser son travail et renforcer l’alimentation du ménage.
             </p>
           </div>
 
-          {/* Direct CTA Pills */}
           <div
             style={{
               display: 'flex',
@@ -200,7 +203,7 @@ export const Footer: React.FC = () => {
               onClick={() => go('SIMULATOR')}
               style={{
                 height: '44px',
-                padding: '0 20px',
+                padding: '0 22px',
                 borderRadius: '999px',
                 border: 'none',
                 backgroundColor: '#F2B632',
@@ -216,7 +219,7 @@ export const Footer: React.FC = () => {
               }}
             >
               <Calculator size={15} color="#122017" />
-              <span>Lancer une simulation</span>
+              <span>Simuler mon champ</span>
               <ArrowRight size={14} color="#122017" />
             </button>
 
@@ -227,8 +230,8 @@ export const Footer: React.FC = () => {
                 height: '44px',
                 padding: '0 18px',
                 borderRadius: '999px',
-                border: '1px solid rgba(255, 255, 255, 0.26)',
-                backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.28)',
+                backgroundColor: 'rgba(255, 255, 255, 0.07)',
                 color: '#FFFFFF',
                 fontFamily: 'inherit',
                 fontSize: '13.5px',
@@ -245,10 +248,10 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Structured 4-Column Professional Grid */}
+        {/* Humanized 3-Column Editorial Navigation & Field Presence */}
         <div className="avenir-footer-grid">
-          {/* Column 1: Ancrage terrain & accessibilité */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {/* Column 1: Field Presence & Accompaniment */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div
               style={{
                 fontSize: '12px',
@@ -258,26 +261,26 @@ export const Footer: React.FC = () => {
                 textTransform: 'uppercase',
               }}
             >
-              Ancrage terrain
+              Présence sur le terrain
             </div>
 
             <div
               style={{
                 display: 'flex',
                 alignItems: 'flex-start',
-                gap: '9px',
+                gap: '10px',
                 fontSize: '13.5px',
                 color: '#DCE7DF',
-                lineHeight: '20px',
+                lineHeight: '21px',
               }}
             >
-              <MapPin size={16} color="#F2B632" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <MapPin size={17} color="#F2B632" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
                 <div style={{ fontWeight: 700, color: '#FFFFFF' }}>
-                  Provinces du Kwilu et du Kwango
+                  Provinces du Kwilu et du Kwango (RDC)
                 </div>
-                <div style={{ fontSize: '12.5px', color: '#A5BBA9', marginTop: '2px' }}>
-                  Kikwit, Bulungu, Idiofa, Masi-Manimba, Kenge &amp; Popokabaka
+                <div style={{ fontSize: '13px', color: '#B5C8B9', marginTop: '3px' }}>
+                  Antennes et groupements accompagnés à Kikwit, Bulungu, Idiofa, Masi-Manimba, Kenge et Popokabaka.
                 </div>
               </div>
             </div>
@@ -285,49 +288,25 @@ export const Footer: React.FC = () => {
             <div
               style={{
                 display: 'flex',
-                flexWrap: 'wrap',
-                gap: '8px',
-                marginTop: '4px',
+                alignItems: 'flex-start',
+                gap: '10px',
+                fontSize: '13px',
+                color: '#B5C8B9',
+                lineHeight: '20px',
               }}
             >
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '11.5px',
-                  fontWeight: 600,
-                  color: '#DCE7DF',
-                  backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid rgba(255, 255, 255, 0.14)',
-                  borderRadius: '999px',
-                  padding: '5px 11px',
-                }}
-              >
-                <ShieldCheck size={13} color="#F2B632" />
-                Accès libre sans compte
-              </span>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '11.5px',
-                  fontWeight: 600,
-                  color: '#DCE7DF',
-                  backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid rgba(255, 255, 255, 0.14)',
-                  borderRadius: '999px',
-                  padding: '5px 11px',
-                }}
-              >
-                <WifiOff size={13} color="#F2B632" />
-                Compatible hors ligne
-              </span>
+              <HeartHandshake
+                size={17}
+                color="#F2B632"
+                style={{ flexShrink: 0, marginTop: '2px' }}
+              />
+              <div>
+                Mis en œuvre par <strong style={{ color: '#FFFFFF' }}>Rikolto en RDC</strong> auprès des Organisations Paysannes et des animateurs ruraux.
+              </div>
             </div>
           </div>
 
-          {/* Column 2: Plateforme Navigation */}
+          {/* Column 2: Platform Links */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <div
               style={{
@@ -339,7 +318,7 @@ export const Footer: React.FC = () => {
                 marginBottom: '4px',
               }}
             >
-              Plateforme
+              Explorer la plateforme
             </div>
             {navLinks.map((item) => (
               <button
@@ -354,7 +333,7 @@ export const Footer: React.FC = () => {
             ))}
           </div>
 
-          {/* Column 3: Filières agricoles */}
+          {/* Column 3: Crops Supported */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <div
               style={{
@@ -366,7 +345,7 @@ export const Footer: React.FC = () => {
                 marginBottom: '4px',
               }}
             >
-              Filières accompagnées
+              Cultures accompagnées
             </div>
             {crops.map((crop) => (
               <button
@@ -375,75 +354,14 @@ export const Footer: React.FC = () => {
                 className="avenir-footer-link"
                 onClick={() => go('SIMULATOR')}
               >
-                <ChevronRight size={13} color="#78A783" />
+                <ChevronRight size={13} color="#7CB388" />
                 <span>{crop}</span>
               </button>
             ))}
           </div>
-
-          {/* Column 4: Partenaires & Cadre d'utilisation */}
-          <div
-            style={{
-              backgroundColor: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '14px',
-              padding: '18px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '10px',
-            }}
-          >
-            <div
-              style={{
-                fontSize: '12px',
-                fontWeight: 800,
-                color: '#FFFFFF',
-                letterSpacing: '0.6px',
-                textTransform: 'uppercase',
-              }}
-            >
-              Partenaires &amp; Transparence
-            </div>
-
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '6px',
-              }}
-            >
-              {['Rikolto RDC', 'FIDA', 'AFD', 'FEM / GEF'].map((partner) => (
-                <span
-                  key={partner}
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    color: '#F2B632',
-                    backgroundColor: 'rgba(242, 182, 50, 0.12)',
-                    border: '1px solid rgba(242, 182, 50, 0.28)',
-                    borderRadius: '6px',
-                    padding: '3px 8px',
-                  }}
-                >
-                  {partner}
-                </span>
-              ))}
-            </div>
-
-            <p
-              style={{
-                margin: 0,
-                fontSize: '12.5px',
-                color: '#A5BBA9',
-                lineHeight: '19px',
-              }}
-            >
-              Avec le soutien du FIDA, de l’AFD et du FEM/GEF. Les simulations constituent des repères pédagogiques d’aide à la décision et ne garantissent ni production ni revenus.
-            </p>
-          </div>
         </div>
 
-        {/* Bottom Copyright & Field Readiness Bar */}
+        {/* Clean, Humanized Bottom Bar */}
         <div
           style={{
             paddingTop: '20px',
@@ -454,14 +372,14 @@ export const Footer: React.FC = () => {
             alignItems: 'center',
             gap: '12px',
             fontSize: '12.5px',
-            color: '#8EA895',
+            color: '#9BB3A0',
           }}
         >
           <div>
-            © {new Date().getFullYear()} Projet AVENIR · Mis en œuvre par Rikolto en RDC
+            © {new Date().getFullYear()} Projet AVENIR · Rikolto en RDC — Kwilu &amp; Kwango
           </div>
           <div>
-            Conçu pour les producteurs, coopératives et animateurs · RD Congo
+            Les simulations sont des repères indicatifs d’aide à la décision agricole.
           </div>
         </div>
       </div>

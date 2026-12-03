@@ -76,14 +76,25 @@ export const Header: React.FC = () => {
           {/* Brand Logo */}
           <XStack
             alignItems="center"
+            gap="$2.5"
             cursor="pointer"
             onPress={() => navigateTo('HOME')}
           >
+            <img
+              src="/logo.png"
+              alt="Logo Projet AVENIR"
+              style={{
+                height: '38px',
+                width: 'auto',
+                objectFit: 'contain',
+                display: 'block',
+              }}
+            />
             <Text
-              fontSize={16}
+              fontSize={15.5}
               fontWeight="800"
               color="#1F6338"
-              letterSpacing={0.8}
+              letterSpacing={0.6}
               textTransform="uppercase"
             >
               PROJET AVENIR
