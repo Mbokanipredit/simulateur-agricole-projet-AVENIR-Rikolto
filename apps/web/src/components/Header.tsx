@@ -73,7 +73,7 @@ export const Header: React.FC = () => {
             gap: '12px',
           }}
         >
-          {/* Brand Logo */}
+          {/* Brand Logos: AVENIR + Rikolto */}
           <XStack
             alignItems="center"
             gap="$2.5"
@@ -90,15 +90,23 @@ export const Header: React.FC = () => {
                 display: 'block',
               }}
             />
-            <Text
-              fontSize={15.5}
-              fontWeight="800"
-              color="#1F6338"
-              letterSpacing={0.6}
-              textTransform="uppercase"
-            >
-              PROJET AVENIR
-            </Text>
+            <div
+              style={{
+                width: '1px',
+                height: '24px',
+                backgroundColor: '#D6D0C4',
+              }}
+            />
+            <img
+              src="/rikolto.png"
+              alt="Rikolto"
+              style={{
+                height: '24px',
+                width: 'auto',
+                objectFit: 'contain',
+                display: 'block',
+              }}
+            />
           </XStack>
 
           {/* Desktop Navigation Links */}

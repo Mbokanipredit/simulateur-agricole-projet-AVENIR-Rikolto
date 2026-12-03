@@ -134,51 +134,57 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         className="avenir-admin-sidebar-responsive"
       >
         <div>
-          {/* Brand Header */}
+          {/* Brand Header: AVENIR + Rikolto */}
           <div
             style={{
-              padding: '16px 18px',
+              padding: '14px 16px',
               backgroundColor: '#1F6338',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'flex-start',
-              gap: '10px',
+              justifyContent: 'center',
             }}
           >
             <div
               style={{
                 backgroundColor: '#FFFFFF',
-                borderRadius: '8px',
-                padding: '4px 6px',
+                borderRadius: '10px',
+                padding: '6px 12px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                flexShrink: 0,
+                gap: '10px',
+                width: '100%',
+                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
               }}
             >
               <img
                 src="/logo.png"
                 alt="Logo AVENIR"
                 style={{
-                  height: '26px',
+                  height: '30px',
+                  width: 'auto',
+                  objectFit: 'contain',
+                  display: 'block',
+                }}
+              />
+              <div
+                style={{
+                  width: '1px',
+                  height: '20px',
+                  backgroundColor: '#DDE3DD',
+                }}
+              />
+              <img
+                src="/rikolto.png"
+                alt="Rikolto"
+                style={{
+                  height: '20px',
                   width: 'auto',
                   objectFit: 'contain',
                   display: 'block',
                 }}
               />
             </div>
-            <span
-              style={{
-                fontSize: '14.5px',
-                fontWeight: 700,
-                color: '#FFFFFF',
-                letterSpacing: '0.7px',
-                textTransform: 'uppercase',
-                fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-              }}
-            >
-              PROJET AVENIR
-            </span>
           </div>
 
           {/* Navigation Groups */}

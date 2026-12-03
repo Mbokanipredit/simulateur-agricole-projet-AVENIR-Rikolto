@@ -125,19 +125,21 @@ export const Footer: React.FC = () => {
             <div
               style={{
                 display: 'flex',
+                flexWrap: 'wrap',
                 alignItems: 'center',
                 gap: '14px',
-                marginBottom: '12px',
+                marginBottom: '14px',
               }}
             >
               <div
                 style={{
                   backgroundColor: '#FFFFFF',
                   borderRadius: '12px',
-                  padding: '6px 10px',
-                  display: 'flex',
+                  padding: '7px 14px',
+                  display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  gap: '12px',
                   flexShrink: 0,
                   boxShadow: '0 6px 18px rgba(0, 0, 0, 0.16)',
                 }}
@@ -152,29 +154,32 @@ export const Footer: React.FC = () => {
                     display: 'block',
                   }}
                 />
+                <div
+                  style={{
+                    width: '1px',
+                    height: '24px',
+                    backgroundColor: '#DDE3DD',
+                  }}
+                />
+                <img
+                  src="/rikolto.png"
+                  alt="Rikolto"
+                  style={{
+                    height: '24px',
+                    width: 'auto',
+                    objectFit: 'contain',
+                    display: 'block',
+                  }}
+                />
               </div>
-              <div>
-                <div
-                  style={{
-                    fontSize: '16.5px',
-                    fontWeight: 800,
-                    color: '#FFFFFF',
-                    letterSpacing: '0.7px',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  PROJET AVENIR
-                </div>
-                <div
-                  style={{
-                    fontSize: '13px',
-                    fontWeight: 600,
-                    color: '#F2B632',
-                    marginTop: '2px',
-                  }}
-                >
-                  Éducation Entrepreneuriale &amp; Décision Paysanne
-                </div>
+              <div
+                style={{
+                  fontSize: '13.5px',
+                  fontWeight: 700,
+                  color: '#F2B632',
+                }}
+              >
+                Éducation Entrepreneuriale &amp; Décision Paysanne
               </div>
             </div>
 

@@ -147,17 +147,23 @@ export const AdminLoginPortal: React.FC<AdminLoginPortalProps> = ({
               display: 'block',
             }}
           />
-          <span
+          <div
             style={{
-              fontSize: '15px',
-              fontWeight: 800,
-              color: '#1F6338',
-              letterSpacing: '0.7px',
-              textTransform: 'uppercase',
+              width: '1px',
+              height: '22px',
+              backgroundColor: '#D6D0C4',
             }}
-          >
-            PROJET AVENIR
-          </span>
+          />
+          <img
+            src="/rikolto.png"
+            alt="Rikolto"
+            style={{
+              height: '22px',
+              width: 'auto',
+              objectFit: 'contain',
+              display: 'block',
+            }}
+          />
         </div>
       </header>
 
