@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { YStack, XStack, Text, Button } from 'tamagui';
 import {
@@ -176,6 +176,27 @@ export const App: React.FC = () => {
 
   const isPopstateRef = React.useRef(false);
   const isInitializedRef = React.useRef(false);
+  const [heroSlideIndex, setHeroSlideIndex] = useState(0);
+
+  const heroSlides = [
+    {
+      src: '/images/hero-slide-1.jpg',
+      alt: 'Productrice agricole prenant soin de jeunes plants',
+      position: 'center 35%',
+    },
+    {
+      src: '/images/hero-slide-2.jpg',
+      alt: 'Productrice en pépinière agricole du Projet AVENIR',
+      position: 'center 35%',
+    },
+  ];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setHeroSlideIndex((prev) => (prev + 1) % 2);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     cropsControllerFindAll()
@@ -422,7 +443,7 @@ export const App: React.FC = () => {
           mainSection === 'FACILITATOR') && (
           <YStack>
             {/* ==============================================================
-                HERO SECTION (Full-Bleed Natural Field Editorial Hero)
+                HERO SECTION (2-Slide Full-Bleed Natural Field Hero)
             ============================================================== */}
             {mainSection !== 'HOW_IT_WORKS' && (
               <section
@@ -430,37 +451,52 @@ export const App: React.FC = () => {
                 style={{
                   position: 'relative',
                   width: '100%',
-                  minHeight: 'clamp(500px, 68vh, 650px)',
+                  minHeight: 'clamp(590px, 78vh, 740px)',
                   display: 'flex',
                   alignItems: 'center',
                   backgroundColor: '#122E1A',
-                  paddingTop: 'clamp(64px, 8vw, 96px)',
-                  paddingBottom: 'clamp(64px, 8vw, 96px)',
+                  paddingTop: 'clamp(76px, 9vw, 114px)',
+                  paddingBottom: 'clamp(80px, 9vw, 118px)',
                   paddingLeft: 'clamp(16px, 4vw, 32px)',
                   paddingRight: 'clamp(16px, 4vw, 32px)',
                   boxSizing: 'border-box',
                   overflow: 'hidden',
                 }}
               >
-                {/* Full-Bleed Authentic Agricultural Nursery Photo */}
-                <img
-                  src="/images/hero-field.jpg"
-                  alt="Producteur du Projet AVENIR en pépinière agricole"
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority="high"
+                {/* 2 Crossfading Full-Bleed Field Slides */}
+                {heroSlides.map((slide, idx) => (
+                  <img
+                    key={slide.src}
+                    src={slide.src}
+                    alt={slide.alt}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority={idx === 0 ? 'high' : 'auto'}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: slide.position,
+                      opacity: heroSlideIndex === idx ? 1 : 0,
+                      transition: 'opacity 0.9s ease-in-out',
+                      pointerEvents: 'none',
+                    }}
+                  />
+                ))}
+
+                {/* Progressive Soft Blur on the Right Side (Left Side Stays Sharp) */}
+                <div
+                  className="avenir-hero-blur"
                   style={{
                     position: 'absolute',
                     inset: 0,
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'center 42%',
                     pointerEvents: 'none',
                   }}
                 />
 
-                {/* Directional Scrim for Crisp Text Contrast Without Hiding the Field */}
+                {/* Subtle Soft Color Scrim for Text Readability */}
                 <div
                   className="avenir-hero-scrim"
                   style={{
@@ -486,38 +522,19 @@ export const App: React.FC = () => {
                       display: 'flex',
                       flexDirection: 'column',
                       alignItems: 'flex-start',
-                      gap: '18px',
+                      gap: '20px',
                     }}
                   >
-                    {/* Subtle Frosted Pill Tag */}
-                    <span
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        padding: '6px 16px',
-                        borderRadius: '999px',
-                        border: '1px solid rgba(255, 255, 255, 0.45)',
-                        backgroundColor: 'rgba(12, 34, 18, 0.35)',
-                        backdropFilter: 'blur(8px)',
-                        color: '#FFFFFF',
-                        fontSize: '12.5px',
-                        fontWeight: 600,
-                        letterSpacing: '0.3px',
-                      }}
-                    >
-                      Éducation Entrepreneuriale · Kwilu &amp; Kwango
-                    </span>
-
                     {/* Bold White Display Headline */}
                     <h1
                       style={{
                         margin: 0,
-                        fontSize: 'clamp(32px, 4.6vw, 54px)',
+                        fontSize: 'clamp(34px, 4.7vw, 56px)',
                         fontWeight: 800,
                         color: '#FFFFFF',
                         lineHeight: 1.08,
                         letterSpacing: '-1px',
-                        textShadow: '0 2px 16px rgba(0, 0, 0, 0.25)',
+                        textShadow: '0 2px 14px rgba(0, 0, 0, 0.22)',
                       }}
                     >
                       Planifiez votre champ.
@@ -530,44 +547,30 @@ export const App: React.FC = () => {
                       style={{
                         margin: 0,
                         fontSize: 'clamp(14.5px, 1.5vw, 16.5px)',
-                        color: 'rgba(255, 255, 255, 0.90)',
-                        lineHeight: '25px',
+                        color: 'rgba(255, 255, 255, 0.92)',
+                        lineHeight: '26px',
                         maxWidth: '510px',
                       }}
                     >
                       Estimez vos dépenses par étape, vos recettes attendues et votre bénéfice net avant de semer. Un outil simple et pratique pour les producteurs et coopératives agricoles.
                     </p>
 
-                    {/* Primary Pill CTA with Circular Dark Arrow + Clean Secondary Link */}
+                    {/* Primary Golden Pill CTA + Clean Iconless Secondary Button */}
                     <div
                       style={{
                         display: 'flex',
                         flexWrap: 'wrap',
                         alignItems: 'center',
-                        gap: '16px',
+                        gap: '14px',
                         paddingTop: '6px',
                       }}
                     >
                       <button
                         type="button"
+                        className="avenir-hero-cta-primary"
                         onClick={() => {
                           setMainSection('SIMULATOR');
                           window.scrollTo({ top: 0, behavior: 'smooth' });
-                        }}
-                        style={{
-                          height: '50px',
-                          padding: '6px 8px 6px 22px',
-                          borderRadius: '999px',
-                          border: 'none',
-                          backgroundColor: '#DCF24A',
-                          color: '#122017',
-                          fontSize: '14.5px',
-                          fontWeight: 700,
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '14px',
-                          boxShadow: '0 10px 26px rgba(0, 0, 0, 0.22)',
                         }}
                       >
                         <span>Commencer la simulation</span>
@@ -589,30 +592,54 @@ export const App: React.FC = () => {
 
                       <button
                         type="button"
+                        className="avenir-hero-cta-secondary"
                         onClick={() => {
                           setMainSection('TOOLBOX');
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        style={{
-                          background: 'none',
-                          border: 'none',
-                          padding: '8px 4px',
-                          color: 'rgba(255, 255, 255, 0.92)',
-                          fontSize: '14px',
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '7px',
-                          textDecoration: 'underline',
-                          textUnderlineOffset: '5px',
-                        }}
                       >
-                        <BookOpen size={15} color="#DCF24A" />
                         <span>Explorer la boîte à images</span>
                       </button>
                     </div>
                   </div>
+                </div>
+
+                {/* Subtle Minimal Slide Indicators at Bottom Center */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: '22px',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    zIndex: 3,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                  }}
+                >
+                  {heroSlides.map((_, idx) => {
+                    const active = heroSlideIndex === idx;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        aria-label={`Diapositive ${idx + 1}`}
+                        onClick={() => setHeroSlideIndex(idx)}
+                        style={{
+                          width: active ? '32px' : '12px',
+                          height: '5px',
+                          borderRadius: '999px',
+                          border: 'none',
+                          padding: 0,
+                          cursor: 'pointer',
+                          backgroundColor: active
+                            ? '#F2B632'
+                            : 'rgba(255, 255, 255, 0.5)',
+                          transition: 'all 0.25s ease',
+                        }}
+                      />
+                    );
+                  })}
                 </div>
               </section>
             )}

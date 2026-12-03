@@ -6,7 +6,8 @@
     <meta name="theme-color" content="#1F6338" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="preload" as="image" href="/logo.png" />
-    <link rel="preload" as="image" href="/images/hero-field.jpg" />
+    <link rel="preload" as="image" href="/images/hero-slide-1.jpg" />
+    <link rel="preload" as="image" href="/images/hero-slide-2.jpg" />
     <meta
       name="description"
       content="Projet AVENIR (Rikolto RDC) — Planifiez votre champ. Calculez votre gain. Simulateur économique agricole et boîte à outils pédagogique (Kwilu & Kwango)."
@@ -148,13 +149,32 @@
         width: 100%;
       }
       /* Editorial Full-Bleed Hero Layout */
+      .avenir-hero-blur {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        background: rgba(14, 34, 20, 0.24);
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent 0%,
+          transparent 30%,
+          rgba(0, 0, 0, 0.85) 54%,
+          black 100%
+        );
+        mask-image: linear-gradient(
+          90deg,
+          transparent 0%,
+          transparent 30%,
+          rgba(0, 0, 0, 0.85) 54%,
+          black 100%
+        );
+      }
       .avenir-hero-scrim {
         background: linear-gradient(
           90deg,
-          rgba(8, 28, 15, 0.14) 0%,
-          rgba(8, 28, 15, 0.28) 40%,
-          rgba(8, 28, 15, 0.72) 70%,
-          rgba(8, 28, 15, 0.82) 100%
+          rgba(10, 26, 16, 0.04) 0%,
+          rgba(10, 26, 16, 0.14) 42%,
+          rgba(10, 26, 16, 0.36) 72%,
+          rgba(10, 26, 16, 0.44) 100%
         );
       }
       .avenir-hero-content {
@@ -162,13 +182,72 @@
         max-width: 560px;
         width: 100%;
       }
+      .avenir-hero-cta-primary {
+        height: 50px;
+        padding: 6px 8px 6px 22px;
+        border-radius: 999px;
+        border: none;
+        background-color: #F2B632;
+        color: #122017;
+        font-family: inherit;
+        font-size: 14.5px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+        transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .avenir-hero-cta-primary:hover {
+        background-color: #E2A41F;
+        transform: translateY(-1px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+      }
+      .avenir-hero-cta-secondary {
+        height: 50px;
+        padding: 0 24px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.68);
+        background-color: rgba(14, 34, 20, 0.26);
+        backdrop-filter: blur(6px);
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      }
+      .avenir-hero-cta-secondary:hover {
+        background-color: #1F6338;
+        border-color: #F2B632;
+        color: #FFFFFF;
+        transform: translateY(-1px);
+      }
       @media (max-width: 860px) {
+        .avenir-hero-blur {
+          -webkit-mask-image: linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.65) 45%,
+            black 100%
+          );
+          mask-image: linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.65) 45%,
+            black 100%
+          );
+        }
         .avenir-hero-scrim {
           background: linear-gradient(
             180deg,
-            rgba(8, 28, 15, 0.35) 0%,
-            rgba(8, 28, 15, 0.68) 55%,
-            rgba(8, 28, 15, 0.84) 100%
+            rgba(10, 26, 16, 0.14) 0%,
+            rgba(10, 26, 16, 0.45) 55%,
+            rgba(10, 26, 16, 0.62) 100%
           );
         }
         .avenir-hero-content {
