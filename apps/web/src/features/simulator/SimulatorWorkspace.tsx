@@ -662,30 +662,64 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
             maxWidth: '1240px',
             width: '100%',
             margin: '0 auto',
-            padding: '0 24px',
+            padding: '0 clamp(14px, 3.5vw, 24px)',
             boxSizing: 'border-box',
           }}
         >
-          <XStack gap="$6" flexWrap="wrap" alignItems="center" justifyContent="space-between">
-            <YStack flex={1.3} minWidth={300} maxWidth={680} gap="$3">
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '20px',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              width: '100%',
+            }}
+          >
+            <div
+              style={{
+                flex: '1.3 1 260px',
+                minWidth: 0,
+                maxWidth: '680px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+              }}
+            >
               <span
                 style={{
                   color: '#F2B632',
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontSize: '15px',
+                  fontSize: 'clamp(13.5px, 3.4vw, 15px)',
                   fontWeight: 700,
                 }}
               >
                 Simulateur Économique Agricole · Kwilu & Kwango
               </span>
 
-              <Text fontSize={36} fontWeight="900" color="#FFFFFF" lineHeight={42} letterSpacing={-0.6}>
+              <h1
+                style={{
+                  margin: 0,
+                  fontSize: 'clamp(24px, 5.5vw, 36px)',
+                  fontWeight: 900,
+                  color: '#FFFFFF',
+                  lineHeight: 1.18,
+                  letterSpacing: '-0.6px',
+                }}
+              >
                 Calculez facilement si votre champ est rentable
-              </Text>
-              <Text fontSize={15} color="rgba(255, 255, 255, 0.86)" lineHeight={23}>
+              </h1>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: 'clamp(13.5px, 3.4vw, 15px)',
+                  color: 'rgba(255, 255, 255, 0.86)',
+                  lineHeight: '22px',
+                }}
+              >
                 Remplissez les étapes ci-dessous : votre culture, votre récolte et vos dépenses, puis découvrez vos résultats.
-              </Text>
-            </YStack>
+              </p>
+            </div>
 
             <Button
               size="$4"
@@ -706,7 +740,7 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
                 <ArrowRight size={16} color="#18241B" />
               </XStack>
             </Button>
-          </XStack>
+          </div>
         </div>
       </div>
 
@@ -718,39 +752,75 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
           maxWidth: '1240px',
           width: '100%',
           margin: '-30px auto 0',
-          padding: '0 24px 48px',
+          padding: '0 clamp(12px, 3vw, 24px) 48px',
           boxSizing: 'border-box',
           display: 'flex',
           flexDirection: 'column',
-          gap: '28px',
+          gap: '24px',
         }}
       >
         {/* ÉTAPE 1: Choix de la Culture & Taille du Champ */}
         <YStack
+          width="100%"
+          maxWidth="100%"
           backgroundColor="#FFFFFF"
           borderRadius={18}
-          padding="clamp(18px, 4vw, 26px)"
+          padding="clamp(16px, 4vw, 26px)"
           borderWidth={1}
           borderColor="#E4EAE4"
           gap="$4"
-          style={{ boxShadow: '0 8px 24px rgba(14, 42, 22, 0.05)' }}
+          style={{ boxSizing: 'border-box', boxShadow: '0 8px 24px rgba(14, 42, 22, 0.05)' }}
         >
-          <XStack justifyContent="space-between" alignItems="center" flexWrap="wrap" gap="$2.5">
-            <YStack gap="$1">
-              <Text fontSize={18} fontWeight="800" color="#18241B">
-                Étape 1 : Votre Culture & Votre Terrain
-              </Text>
-              <Text fontSize={13} color="#687068">
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '12px',
+              width: '100%',
+            }}
+          >
+            <div style={{ flex: '1 1 240px', minWidth: 0, maxWidth: '100%' }}>
+              <h2
+                style={{
+                  margin: '0 0 4px 0',
+                  fontSize: 'clamp(16px, 4.2vw, 18.5px)',
+                  fontWeight: 800,
+                  color: '#18241B',
+                  lineHeight: 1.3,
+                  overflowWrap: 'break-word',
+                }}
+              >
+                Étape 1 : Votre Culture &amp; Votre Terrain
+              </h2>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: '13px',
+                  color: '#687068',
+                  lineHeight: '19px',
+                  overflowWrap: 'break-word',
+                }}
+              >
                 Choisissez ce que vous plantez et la province où se trouve votre champ.
-              </Text>
-            </YStack>
+              </p>
+            </div>
 
             {/* Province Selector */}
-            <XStack alignItems="center" gap="$2">
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '8px',
+                maxWidth: '100%',
+              }}
+            >
               <MapPin size={15} color="#1F6338" />
-              <Text fontSize={12.5} fontWeight="600" color="#5F685F">
+              <span style={{ fontSize: '12.5px', fontWeight: 600, color: '#5F685F' }}>
                 Province :
-              </Text>
+              </span>
               {(['Kwilu', 'Kwango'] as const).map((prov) => {
                 const active = simInput.province === prov;
                 return (
@@ -773,14 +843,14 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
                   </Button>
                 );
               })}
-            </XStack>
-          </XStack>
+            </div>
+          </div>
 
           {/* Photo Crop Cards */}
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(195px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 195px), 1fr))',
               gap: '14px',
               width: '100%',
             }}
@@ -861,16 +931,16 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
             borderColor="#EAE8E1"
             gap="$3"
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-              <div>
-                <Text fontSize={14} fontWeight="800" color="#18241B">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', width: '100%' }}>
+              <div style={{ flex: '1 1 220px', minWidth: 0, maxWidth: '100%' }}>
+                <div style={{ fontSize: '14px', fontWeight: 800, color: '#18241B', lineHeight: '20px' }}>
                   Superficie de votre champ (en hectares)
-                </Text>
-                <Text fontSize={12} color="#687068">
+                </div>
+                <div style={{ fontSize: '12px', color: '#687068', lineHeight: '18px', marginTop: '2px' }}>
                   Exemple : 1 hectare correspond à un terrain de 100 mètres sur 100 mètres.
-                </Text>
+                </div>
               </div>
-              <div style={{ minWidth: '180px' }}>
+              <div style={{ minWidth: 'min(100%, 180px)', flex: '0 1 200px' }}>
                 <NumberInputWithStepper
                   value={simInput.surfaceArea}
                   onChange={handleSurfaceChange}
@@ -916,22 +986,41 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
 
         {/* ÉTAPE 2: Récolte & Ventes au Marché */}
         <YStack
+          width="100%"
+          maxWidth="100%"
           backgroundColor="#FFFFFF"
           borderRadius={18}
-          padding="clamp(18px, 4vw, 26px)"
+          padding="clamp(16px, 4vw, 26px)"
           borderWidth={1}
           borderColor="#E4EAE4"
           gap="$4"
-          style={{ boxShadow: '0 8px 24px rgba(14, 42, 22, 0.05)' }}
+          style={{ boxSizing: 'border-box', boxShadow: '0 8px 24px rgba(14, 42, 22, 0.05)' }}
         >
-          <YStack gap="$1">
-            <Text fontSize={18} fontWeight="800" color="#18241B">
-              Étape 2 : Votre Récolte & Vos Ventes au Marché
-            </Text>
-            <Text fontSize={13} color="#687068">
+          <div style={{ width: '100%', minWidth: 0 }}>
+            <h2
+              style={{
+                margin: '0 0 4px 0',
+                fontSize: 'clamp(16px, 4.2vw, 18.5px)',
+                fontWeight: 800,
+                color: '#18241B',
+                lineHeight: 1.3,
+                overflowWrap: 'break-word',
+              }}
+            >
+              Étape 2 : Votre Récolte &amp; Vos Ventes au Marché
+            </h2>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '13px',
+                color: '#687068',
+                lineHeight: '19px',
+                overflowWrap: 'break-word',
+              }}
+            >
               Indiquez la quantité que vous pensez récolter pour vendre et votre prix de vente au kilo.
-            </Text>
-          </YStack>
+            </p>
+          </div>
 
           <div
             style={{
@@ -992,24 +1081,41 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
 
       {/* SECTION 3: Dépenses de Campagne */}
       <YStack
+        width="100%"
+        maxWidth="100%"
         backgroundColor="#FFFFFF"
         borderRadius={18}
-        padding="clamp(18px, 4vw, 26px)"
+        padding="clamp(16px, 4vw, 26px)"
         borderWidth={1}
         borderColor="#E4EAE4"
         gap="$4"
-        style={{ boxShadow: '0 8px 24px rgba(14, 42, 22, 0.05)' }}
+        style={{ boxSizing: 'border-box', boxShadow: '0 8px 24px rgba(14, 42, 22, 0.05)' }}
       >
-        <XStack justifyContent="space-between" alignItems="center" flexWrap="wrap" gap="$2.5">
-          <YStack gap="$1" flex={1} minWidth={220}>
-            <Text fontSize={18} fontWeight="800" color="#18241B">
-              Étape 3 : Vos Dépenses pour cultiver votre champ
-            </Text>
-            <Text fontSize={13} color="#687068">
-              Achat des semences, débroussaillage, main-d’œuvre, engrais et transport de la récolte.
-            </Text>
-          </YStack>
-        </XStack>
+        <div style={{ width: '100%', minWidth: 0 }}>
+          <h2
+            style={{
+              margin: '0 0 4px 0',
+              fontSize: 'clamp(16px, 4.2vw, 18.5px)',
+              fontWeight: 800,
+              color: '#18241B',
+              lineHeight: 1.3,
+              overflowWrap: 'break-word',
+            }}
+          >
+            Étape 3 : Vos Dépenses pour cultiver votre champ
+          </h2>
+          <p
+            style={{
+              margin: 0,
+              fontSize: '13px',
+              color: '#687068',
+              lineHeight: '19px',
+              overflowWrap: 'break-word',
+            }}
+          >
+            Achat des semences, débroussaillage, main-d’œuvre, engrais et transport de la récolte.
+          </p>
+        </div>
 
         {/* Clean Stage Filter Pills (No Icons) */}
         <XStack gap="$2" flexWrap="wrap">
@@ -1226,28 +1332,49 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
 
       {/* ÉTAPE 4 : Découvrir vos résultats */}
       <YStack
+        width="100%"
+        maxWidth="100%"
         backgroundColor="#FFFFFF"
         borderRadius={18}
-        padding="clamp(20px, 4vw, 26px)"
+        padding="clamp(16px, 4vw, 26px)"
         borderWidth={1}
         borderColor="#E4EAE4"
         gap="$4"
-        style={{ boxShadow: '0 8px 24px rgba(14, 42, 22, 0.05)' }}
+        style={{ boxSizing: 'border-box', boxShadow: '0 8px 24px rgba(14, 42, 22, 0.05)' }}
       >
-        <XStack
-          justifyContent="space-between"
-          alignItems="center"
-          flexWrap="wrap"
-          gap="$3"
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '14px',
+            width: '100%',
+          }}
         >
-          <YStack gap="$1" flex={1} minWidth={240}>
-            <Text fontSize={18} fontWeight="800" color="#18241B">
+          <div style={{ flex: '1 1 220px', minWidth: 0, maxWidth: '100%' }}>
+            <h2
+              style={{
+                margin: '0 0 4px 0',
+                fontSize: 'clamp(16px, 4.2vw, 18.5px)',
+                fontWeight: 800,
+                color: '#18241B',
+                lineHeight: 1.3,
+              }}
+            >
               Étape 4
-            </Text>
-            <Text fontSize={13.5} color="#687068">
+            </h2>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '13.5px',
+                color: '#687068',
+                lineHeight: '19px',
+              }}
+            >
               Cliquez pour découvrir vos résultats.
-            </Text>
-          </YStack>
+            </p>
+          </div>
 
           <button
             type="button"
@@ -1273,7 +1400,7 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
             <span>Découvrir les résultats</span>
             <ArrowRight size={17} color="#FFFFFF" />
           </button>
-        </XStack>
+        </div>
       </YStack>
       </div>
 
