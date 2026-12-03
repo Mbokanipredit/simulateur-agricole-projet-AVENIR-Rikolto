@@ -76,35 +76,43 @@ export const Header: React.FC = () => {
           {/* Brand Logos: AVENIR + Rikolto */}
           <XStack
             alignItems="center"
-            gap="$2.5"
+            gap="$3"
+            flexShrink={0}
             cursor="pointer"
             onPress={() => navigateTo('HOME')}
           >
             <img
               src="/logo.png"
               alt="Logo Projet AVENIR"
+              loading="eager"
+              decoding="sync"
               style={{
-                height: '38px',
+                height: '46px',
                 width: 'auto',
                 objectFit: 'contain',
                 display: 'block',
+                flexShrink: 0,
               }}
             />
             <div
               style={{
                 width: '1px',
-                height: '24px',
+                height: '28px',
                 backgroundColor: '#D6D0C4',
+                flexShrink: 0,
               }}
             />
             <img
               src="/rikolto.png"
               alt="Rikolto"
+              loading="eager"
+              decoding="sync"
               style={{
-                height: '24px',
+                height: '32px',
                 width: 'auto',
                 objectFit: 'contain',
                 display: 'block',
+                flexShrink: 0,
               }}
             />
           </XStack>

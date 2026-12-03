@@ -147,12 +147,12 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
             <div
               style={{
                 backgroundColor: '#FFFFFF',
-                borderRadius: '10px',
-                padding: '6px 12px',
+                borderRadius: '12px',
+                padding: '8px 14px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '10px',
+                gap: '12px',
                 width: '100%',
                 boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
               }}
@@ -160,8 +160,10 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
               <img
                 src="/logo.png"
                 alt="Logo AVENIR"
+                loading="eager"
+                decoding="sync"
                 style={{
-                  height: '30px',
+                  height: '40px',
                   width: 'auto',
                   objectFit: 'contain',
                   display: 'block',
@@ -170,15 +172,17 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
               <div
                 style={{
                   width: '1px',
-                  height: '20px',
+                  height: '26px',
                   backgroundColor: '#DDE3DD',
                 }}
               />
               <img
                 src="/rikolto.png"
                 alt="Rikolto"
+                loading="eager"
+                decoding="sync"
                 style={{
-                  height: '20px',
+                  height: '28px',
                   width: 'auto',
                   objectFit: 'contain',
                   display: 'block',

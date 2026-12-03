@@ -271,6 +271,8 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
               <img
                 src="/images/agri-2.jpeg"
                 alt="Producteur agricole au Kwilu et Kwango"
+                loading="lazy"
+                decoding="async"
                 style={{
                   width: '100%',
                   height: '100%',
@@ -886,6 +888,8 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
                     <img
                       src={meta.photo}
                       alt={meta.label}
+                      loading="lazy"
+                      decoding="async"
                       style={{
                         width: '100%',
                         height: '100%',

@@ -147,8 +147,10 @@ export const Footer: React.FC = () => {
                 <img
                   src="/logo.png"
                   alt="Logo Projet AVENIR"
+                  loading="lazy"
+                  decoding="async"
                   style={{
-                    height: '38px',
+                    height: '46px',
                     width: 'auto',
                     objectFit: 'contain',
                     display: 'block',
@@ -157,15 +159,17 @@ export const Footer: React.FC = () => {
                 <div
                   style={{
                     width: '1px',
-                    height: '24px',
+                    height: '28px',
                     backgroundColor: '#DDE3DD',
                   }}
                 />
                 <img
                   src="/rikolto.png"
                   alt="Rikolto"
+                  loading="lazy"
+                  decoding="async"
                   style={{
-                    height: '24px',
+                    height: '32px',
                     width: 'auto',
                     objectFit: 'contain',
                     display: 'block',

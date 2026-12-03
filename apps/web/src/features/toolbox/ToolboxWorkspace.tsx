@@ -1133,6 +1133,8 @@ export const ToolboxWorkspace: React.FC = () => {
                     <img
                       src={item.imageUrl}
                       alt={item.title}
+                      loading="lazy"
+                      decoding="async"
                       className="card-base-img"
                     />
 

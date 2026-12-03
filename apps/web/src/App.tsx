@@ -714,6 +714,9 @@ export const App: React.FC = () => {
                       <img
                         src="/images/agri-3.jpg"
                         alt="Productrices agricoles en pépinière avec smartphone"
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
                         style={{
                           width: '100%',
                           height: '100%',
@@ -751,6 +754,9 @@ export const App: React.FC = () => {
                       <img
                         src="/images/agri-1.jpg"
                         alt="Suivi agronomique au champ"
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
                         style={{
                           width: '100%',
                           height: '100%',
@@ -1489,6 +1495,8 @@ export const App: React.FC = () => {
                       <img
                         src={card.photo}
                         alt={card.title}
+                        loading="lazy"
+                        decoding="async"
                         className="card-base-img"
                       />
 
@@ -1734,6 +1742,8 @@ export const App: React.FC = () => {
                           <img
                             src={partner.logo}
                             alt={partner.caption}
+                            loading="lazy"
+                            decoding="async"
                             style={{
                               maxWidth: '92%',
                               maxHeight: partner.maxHeight,
