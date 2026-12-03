@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#1F6338" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="preload" as="image" href="/logo.png" />
-    <link rel="preload" as="image" href="/images/agri-3.jpg" />
+    <link rel="preload" as="image" href="/images/hero-field.jpg" />
     <meta
       name="description"
       content="Projet AVENIR (Rikolto RDC) — Planifiez votre champ. Calculez votre gain. Simulateur économique agricole et boîte à outils pédagogique (Kwilu & Kwango)."
@@ -146,6 +146,35 @@
         grid-template-columns: 1.35fr 1fr 1fr;
         gap: 40px;
         width: 100%;
+      }
+      /* Editorial Full-Bleed Hero Layout */
+      .avenir-hero-scrim {
+        background: linear-gradient(
+          90deg,
+          rgba(8, 28, 15, 0.14) 0%,
+          rgba(8, 28, 15, 0.28) 40%,
+          rgba(8, 28, 15, 0.72) 70%,
+          rgba(8, 28, 15, 0.82) 100%
+        );
+      }
+      .avenir-hero-content {
+        margin-left: auto;
+        max-width: 560px;
+        width: 100%;
+      }
+      @media (max-width: 860px) {
+        .avenir-hero-scrim {
+          background: linear-gradient(
+            180deg,
+            rgba(8, 28, 15, 0.35) 0%,
+            rgba(8, 28, 15, 0.68) 55%,
+            rgba(8, 28, 15, 0.84) 100%
+          );
+        }
+        .avenir-hero-content {
+          margin-left: 0;
+          max-width: 100%;
+        }
       }
       /* Editorial Institutional Partners Section */
       .avenir-partners-layout {

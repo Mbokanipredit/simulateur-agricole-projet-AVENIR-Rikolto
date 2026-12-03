@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { YStack, XStack, Text, Button } from 'tamagui';
 import {
-  CheckCircle2,
+  ArrowUpRight,
   BookOpen,
   ArrowRight,
 } from 'lucide-react';
@@ -422,7 +422,7 @@ export const App: React.FC = () => {
           mainSection === 'FACILITATOR') && (
           <YStack>
             {/* ==============================================================
-                HERO SECTION (Clean, Calm, Humanized Editorial Hero)
+                HERO SECTION (Full-Bleed Natural Field Editorial Hero)
             ============================================================== */}
             {mainSection !== 'HOW_IT_WORKS' && (
               <section
@@ -430,104 +430,122 @@ export const App: React.FC = () => {
                 style={{
                   position: 'relative',
                   width: '100%',
-                  background: 'linear-gradient(180deg, #F5F7F3 0%, #FFFFFF 100%)',
-                  borderBottom: '1px solid #E8EDE8',
-                  paddingTop: 'clamp(44px, 6vw, 72px)',
-                  paddingBottom: 'clamp(48px, 6vw, 80px)',
-                  paddingLeft: '24px',
-                  paddingRight: '24px',
+                  minHeight: 'clamp(500px, 68vh, 650px)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  backgroundColor: '#122E1A',
+                  paddingTop: 'clamp(64px, 8vw, 96px)',
+                  paddingBottom: 'clamp(64px, 8vw, 96px)',
+                  paddingLeft: 'clamp(16px, 4vw, 32px)',
+                  paddingRight: 'clamp(16px, 4vw, 32px)',
                   boxSizing: 'border-box',
                   overflow: 'hidden',
                 }}
               >
-                <div
-                  className="avenir-hero-grid"
+                {/* Full-Bleed Authentic Agricultural Nursery Photo */}
+                <img
+                  src="/images/hero-field.jpg"
+                  alt="Producteur du Projet AVENIR en pépinière agricole"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
                   style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: 'center 42%',
+                    pointerEvents: 'none',
+                  }}
+                />
+
+                {/* Directional Scrim for Crisp Text Contrast Without Hiding the Field */}
+                <div
+                  className="avenir-hero-scrim"
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    pointerEvents: 'none',
+                  }}
+                />
+
+                {/* Centered 1240px Container with Right-Aligned Editorial Copy */}
+                <div
+                  style={{
+                    position: 'relative',
+                    zIndex: 2,
                     maxWidth: '1240px',
                     width: '100%',
                     margin: '0 auto',
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '48px',
                   }}
                 >
-                  {/* LEFT COLUMN: Clear Editorial Headline, Human Copy & Actions */}
                   <div
-                    className="avenir-hero-left"
+                    className="avenir-hero-content"
                     style={{
-                      flex: '1.1 1 320px',
-                      maxWidth: '590px',
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '20px',
+                      alignItems: 'flex-start',
+                      gap: '18px',
                     }}
                   >
-                    <div
+                    {/* Subtle Frosted Pill Tag */}
+                    <span
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
-                        gap: '10px',
+                        padding: '6px 16px',
+                        borderRadius: '999px',
+                        border: '1px solid rgba(255, 255, 255, 0.45)',
+                        backgroundColor: 'rgba(12, 34, 18, 0.35)',
+                        backdropFilter: 'blur(8px)',
+                        color: '#FFFFFF',
+                        fontSize: '12.5px',
+                        fontWeight: 600,
+                        letterSpacing: '0.3px',
                       }}
                     >
-                      <span
-                        style={{
-                          width: '26px',
-                          height: '2px',
-                          backgroundColor: '#1F6338',
-                          borderRadius: '2px',
-                        }}
-                      />
-                      <span
-                        style={{
-                          fontFamily: "'Plus Jakarta Sans', sans-serif",
-                          fontWeight: 700,
-                          fontSize: '13.5px',
-                          color: '#1F6338',
-                          letterSpacing: '0.4px',
-                          textTransform: 'uppercase',
-                        }}
-                      >
-                        Projet AVENIR · Kwilu &amp; Kwango
-                      </span>
-                    </div>
+                      Éducation Entrepreneuriale · Kwilu &amp; Kwango
+                    </span>
 
+                    {/* Bold White Display Headline */}
                     <h1
                       style={{
                         margin: 0,
-                        fontSize: 'clamp(32px, 4.4vw, 52px)',
+                        fontSize: 'clamp(32px, 4.6vw, 54px)',
                         fontWeight: 800,
-                        color: '#122017',
-                        lineHeight: 1.1,
+                        color: '#FFFFFF',
+                        lineHeight: 1.08,
                         letterSpacing: '-1px',
+                        textShadow: '0 2px 16px rgba(0, 0, 0, 0.25)',
                       }}
                     >
-                      Planifiez votre champ.{' '}
-                      <span style={{ color: '#1F6338', display: 'block', marginTop: '4px' }}>
-                        Calculez votre gain.
-                      </span>
+                      Planifiez votre champ.
+                      <br />
+                      Calculez votre gain.
                     </h1>
 
+                    {/* Clean 2-Line Supporting Copy */}
                     <p
                       style={{
                         margin: 0,
-                        fontSize: 'clamp(15px, 1.7vw, 17px)',
-                        color: '#4B574D',
-                        lineHeight: '27px',
-                        maxWidth: '540px',
+                        fontSize: 'clamp(14.5px, 1.5vw, 16.5px)',
+                        color: 'rgba(255, 255, 255, 0.90)',
+                        lineHeight: '25px',
+                        maxWidth: '510px',
                       }}
                     >
-                      Estimez vos dépenses étape par étape, vos recettes attendues et votre bénéfice net avant de semer. Un outil simple et humain conçu pour les producteurs et coopératives agricoles.
+                      Estimez vos dépenses par étape, vos recettes attendues et votre bénéfice net avant de semer. Un outil simple et pratique pour les producteurs et coopératives agricoles.
                     </p>
 
+                    {/* Primary Pill CTA with Circular Dark Arrow + Clean Secondary Link */}
                     <div
                       style={{
                         display: 'flex',
                         flexWrap: 'wrap',
                         alignItems: 'center',
-                        gap: '12px',
-                        paddingTop: '4px',
+                        gap: '16px',
+                        paddingTop: '6px',
                       }}
                     >
                       <button
@@ -537,23 +555,36 @@ export const App: React.FC = () => {
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
                         style={{
-                          height: '48px',
-                          padding: '0 24px',
+                          height: '50px',
+                          padding: '6px 8px 6px 22px',
                           borderRadius: '999px',
                           border: 'none',
-                          backgroundColor: '#1F6338',
-                          color: '#FFFFFF',
+                          backgroundColor: '#DCF24A',
+                          color: '#122017',
                           fontSize: '14.5px',
                           fontWeight: 700,
                           cursor: 'pointer',
                           display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '10px',
-                          boxShadow: '0 8px 20px rgba(31, 99, 56, 0.18)',
+                          gap: '14px',
+                          boxShadow: '0 10px 26px rgba(0, 0, 0, 0.22)',
                         }}
                       >
                         <span>Commencer la simulation</span>
-                        <ArrowRight size={16} color="#FFFFFF" />
+                        <span
+                          style={{
+                            width: '36px',
+                            height: '36px',
+                            borderRadius: '999px',
+                            backgroundColor: '#122017',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0,
+                          }}
+                        >
+                          <ArrowUpRight size={17} color="#FFFFFF" />
+                        </span>
                       </button>
 
                       <button
@@ -563,88 +594,23 @@ export const App: React.FC = () => {
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
                         style={{
-                          height: '48px',
-                          padding: '0 22px',
-                          borderRadius: '999px',
-                          border: '1.5px solid #CFD9CF',
-                          backgroundColor: '#FFFFFF',
-                          color: '#18241B',
-                          fontSize: '14.5px',
+                          background: 'none',
+                          border: 'none',
+                          padding: '8px 4px',
+                          color: 'rgba(255, 255, 255, 0.92)',
+                          fontSize: '14px',
                           fontWeight: 600,
                           cursor: 'pointer',
                           display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '9px',
+                          gap: '7px',
+                          textDecoration: 'underline',
+                          textUnderlineOffset: '5px',
                         }}
                       >
-                        <BookOpen size={16} color="#1F6338" />
+                        <BookOpen size={15} color="#DCF24A" />
                         <span>Explorer la boîte à images</span>
                       </button>
-                    </div>
-
-                    <div
-                      style={{
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        alignItems: 'center',
-                        gap: '18px',
-                        paddingTop: '6px',
-                        fontSize: '13px',
-                        fontWeight: 500,
-                        color: '#5B685D',
-                      }}
-                    >
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <CheckCircle2 size={15} color="#1F6338" />
-                        Accès libre sans compte
-                      </span>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <CheckCircle2 size={15} color="#1F6338" />
-                        En USD ou Franc Congolais
-                      </span>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <CheckCircle2 size={15} color="#1F6338" />
-                        Utilisable hors ligne
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* RIGHT COLUMN: Single Clean Authentic Field Photo */}
-                  <div
-                    className="avenir-hero-right"
-                    style={{
-                      flex: '1 1 320px',
-                      maxWidth: '550px',
-                      width: '100%',
-                    }}
-                  >
-                    <div
-                      className="avenir-hero-photo"
-                      style={{
-                        position: 'relative',
-                        width: '100%',
-                        height: '420px',
-                        borderRadius: '20px',
-                        overflow: 'hidden',
-                        border: '1px solid #DCE5DC',
-                        boxShadow: '0 18px 42px rgba(18, 36, 24, 0.09)',
-                        backgroundColor: '#EAEFE9',
-                      }}
-                    >
-                      <img
-                        src="/images/agri-3.jpg"
-                        alt="Productrices agricoles en pépinière avec smartphone"
-                        loading="eager"
-                        decoding="async"
-                        fetchPriority="high"
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          objectPosition: 'center 25%',
-                          display: 'block',
-                        }}
-                      />
                     </div>
                   </div>
                 </div>
