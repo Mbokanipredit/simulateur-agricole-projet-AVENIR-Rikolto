@@ -539,14 +539,14 @@ export const App: React.FC = () => {
                       gap: '22px',
                     }}
                   >
-                    {/* Warm Italic Serif Overline */}
+                    {/* Clean Eyebrow Overline */}
                     <div
                       style={{
-                        fontFamily: 'Georgia, "Times New Roman", serif',
-                        fontStyle: 'italic',
-                        fontSize: 'clamp(16px, 2vw, 20px)',
+                        fontFamily: "'Plus Jakarta Sans', sans-serif",
+                        fontWeight: 600,
+                        fontSize: 'clamp(15px, 1.8vw, 18px)',
                         color: '#F2B632',
-                        letterSpacing: '0.3px',
+                        letterSpacing: '0.2px',
                       }}
                     >
                       Éducation Entrepreneuriale & Décision Paysanne
@@ -999,9 +999,8 @@ export const App: React.FC = () => {
                   <span
                     style={{
                       color: '#1F6338',
-                      fontFamily: 'Georgia, "Times New Roman", serif',
-                      fontStyle: 'italic',
-                      fontSize: '17px',
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontSize: '15.5px',
                       fontWeight: 700,
                       marginBottom: '8px',
                     }}
@@ -1457,28 +1456,28 @@ export const App: React.FC = () => {
                       title: 'Gérer son exploitation',
                       desc: 'Voir le champ comme une activité économique, choisir son marché et planifier avant de semer.',
                       slug: 'image-1',
-                      photo: '/boite-a-images/card-1.png',
+                      photo: '/boite-a-images/image-1.jpeg',
                     },
                     {
                       badge: 'Images 5 à 7 · Produire & Suivre',
                       title: 'Calculer ses coûts',
                       desc: 'Noter chaque dépense dans un cahier, calculer le coût de revient et connaître son vrai bénéfice.',
-                      slug: 'image-7',
-                      photo: '/boite-a-images/card-7.png',
+                      slug: 'image-6',
+                      photo: '/boite-a-images/image-6.jpeg',
                     },
                     {
                       badge: 'Images 8 à 11 · Qualité & Vente',
                       title: 'Mieux vendre',
                       desc: 'Sécher sur bâche propre, comparer les acheteurs et vendre groupé avec la coopérative.',
                       slug: 'image-10',
-                      photo: '/boite-a-images/card-10.png',
+                      photo: '/boite-a-images/image-10.jpeg',
                     },
                     {
                       badge: 'Image 12 · Réinvestir',
                       title: 'Entreprendre & Réinvestir',
                       desc: 'Séparer les dépenses du ménage, l’épargne de sécurité et le capital de la prochaine saison.',
                       slug: 'image-12',
-                      photo: '/boite-a-images/card-12.png',
+                      photo: '/boite-a-images/image-12.jpeg',
                     },
                   ].map((card, i) => (
                     <div

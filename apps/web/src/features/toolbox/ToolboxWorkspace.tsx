@@ -50,7 +50,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
     phaseCode: 'PLANIFIER',
     phaseLabel: 'PLANIFIER',
     phaseColor: '#216139',
-    imageUrl: '/boite-a-images/image-1.png',
+    imageUrl: '/boite-a-images/image-1.jpeg',
     mainMessage:
       '« Mon exploitation agricole est aussi une activité économique : je dois la planifier et la gérer. »',
     situation:
@@ -74,7 +74,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
     phaseCode: 'PLANIFIER',
     phaseLabel: 'PLANIFIER',
     phaseColor: '#216139',
-    imageUrl: '/boite-a-images/image-2.png',
+    imageUrl: '/boite-a-images/image-2.jpeg',
     mainMessage:
       '« Avant de produire, je définis ce que je veux obtenir de mon activité. »',
     situation:
@@ -98,7 +98,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
     phaseCode: 'PLANIFIER',
     phaseLabel: 'PLANIFIER',
     phaseColor: '#216139',
-    imageUrl: '/boite-a-images/image-3.png',
+    imageUrl: '/boite-a-images/image-3.jpeg',
     mainMessage:
       '« Je choisis ma production en fonction de mes possibilités et des opportunités. »',
     situation:
@@ -123,7 +123,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
     phaseCode: 'PLANIFIER',
     phaseLabel: 'PLANIFIER',
     phaseColor: '#216139',
-    imageUrl: '/boite-a-images/image-4.png',
+    imageUrl: '/boite-a-images/image-4.jpeg',
     mainMessage:
       '« Je prépare à l’avance les ressources nécessaires à ma production. »',
     situation:
@@ -149,7 +149,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
     phaseCode: 'PRODUIRE_SUIVRE',
     phaseLabel: 'PRODUIRE ET SUIVRE',
     phaseColor: '#8C6218',
-    imageUrl: '/boite-a-images/image-5.png',
+    imageUrl: '/boite-a-images/image-5.jpeg',
     mainMessage:
       '« De bonnes pratiques agricoles permettent d’améliorer progressivement ma production. »',
     situation:
@@ -175,7 +175,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
     phaseCode: 'PRODUIRE_SUIVRE',
     phaseLabel: 'PRODUIRE ET SUIVRE',
     phaseColor: '#8C6218',
-    imageUrl: '/boite-a-images/image-6.png',
+    imageUrl: '/boite-a-images/image-6.jpeg',
     mainMessage:
       '« Je note mes dépenses pour savoir combien me coûte ma production. »',
     situation:
@@ -201,7 +201,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
     phaseCode: 'PRODUIRE_SUIVRE',
     phaseLabel: 'PRODUIRE ET SUIVRE',
     phaseColor: '#8C6218',
-    imageUrl: '/boite-a-images/image-7.png',
+    imageUrl: '/boite-a-images/image-7.jpeg',
     mainMessage:
       '« Je suis ma production pour mieux gérer mon exploitation. »',
     situation:
@@ -225,7 +225,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
     phaseCode: 'QUALITE',
     phaseLabel: 'GARDER LA QUALITÉ',
     phaseColor: '#1E6B6B',
-    imageUrl: '/boite-a-images/image-8.png',
+    imageUrl: '/boite-a-images/image-8.jpeg',
     mainMessage:
       '« Une bonne récolte peut perdre sa valeur si elle est mal manipulée ou mal conservée. »',
     situation:
@@ -251,7 +251,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
     phaseCode: 'VENDRE',
     phaseLabel: 'VENDRE',
     phaseColor: '#A8442A',
-    imageUrl: '/boite-a-images/image-9.png',
+    imageUrl: '/boite-a-images/image-9.jpeg',
     mainMessage:
       '« Avant de vendre, je cherche à connaître mon marché. »',
     situation:
@@ -278,7 +278,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
     phaseCode: 'VENDRE',
     phaseLabel: 'VENDRE',
     phaseColor: '#A8442A',
-    imageUrl: '/boite-a-images/image-10.png',
+    imageUrl: '/boite-a-images/image-10.jpeg',
     mainMessage:
       '« En nous organisant, nous pouvons mieux produire et mieux commercialiser. »',
     situation:
@@ -304,7 +304,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
     phaseCode: 'VENDRE',
     phaseLabel: 'VENDRE',
     phaseColor: '#A8442A',
-    imageUrl: '/boite-a-images/image-11.png',
+    imageUrl: '/boite-a-images/image-11.jpeg',
     mainMessage:
       '« Je cherche les meilleures opportunités pour vendre ma production. »',
     situation:
@@ -330,7 +330,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
     phaseCode: 'REINVESTIR',
     phaseLabel: 'RÉINVESTIR',
     phaseColor: '#4A3E85',
-    imageUrl: '/boite-a-images/image-12.png',
+    imageUrl: '/boite-a-images/image-12.jpeg',
     mainMessage:
       '« Je gère mes revenus pour faire grandir mon activité. »',
     situation:
@@ -654,10 +654,10 @@ export const ToolboxWorkspace: React.FC = () => {
             </YStack>
           </XStack>
 
-          {/* Exact Comic Panel Illustration from the PDF */}
+          {/* Authentic Field Photo from Boîte à outils */}
           <YStack
             width="100%"
-            borderRadius={12}
+            borderRadius={14}
             overflow="hidden"
             backgroundColor="#EBF2EA"
             borderWidth={1}
@@ -668,7 +668,9 @@ export const ToolboxWorkspace: React.FC = () => {
               alt={`Image ${activeItem.number} - ${activeItem.title}`}
               style={{
                 width: '100%',
-                height: 'auto',
+                maxHeight: '540px',
+                objectFit: 'cover',
+                objectPosition: 'center 25%',
                 display: 'block',
               }}
             />
@@ -975,8 +977,8 @@ export const ToolboxWorkspace: React.FC = () => {
             {[
               {
                 id: 'PARCOURS' as const,
-                label: 'Parcours des 12 images (Bande dessinée)',
-                shortLabel: '12 images (BD)',
+                label: 'Parcours des 12 images terrain',
+                shortLabel: '12 images',
                 icon: <Layers size={15} color={subView === 'PARCOURS' ? '#122017' : '#FFFFFF'} />,
               },
               {
@@ -1127,9 +1129,9 @@ export const ToolboxWorkspace: React.FC = () => {
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                   >
-                    {/* Initially full image */}
+                    {/* Initially full field photo */}
                     <img
-                      src={`/boite-a-images/card-${item.number}.png`}
+                      src={item.imageUrl}
                       alt={item.title}
                       className="card-base-img"
                     />

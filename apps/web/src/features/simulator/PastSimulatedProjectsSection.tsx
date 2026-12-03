@@ -373,11 +373,10 @@ export const PastSimulatedProjectsSection: React.FC<PastSimulatedProjectsSection
           <span
             style={{
               color: '#F2B632',
-              fontFamily: 'Georgia, "Times New Roman", serif',
-              fontStyle: 'italic',
-              fontSize: 'clamp(15px, 2.5vw, 17px)',
-              fontWeight: 600,
-              letterSpacing: '0.4px',
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontSize: 'clamp(14.5px, 2.2vw, 16px)',
+              fontWeight: 700,
+              letterSpacing: '0.3px',
               marginBottom: '8px',
             }}
           >
@@ -487,7 +486,7 @@ export const PastSimulatedProjectsSection: React.FC<PastSimulatedProjectsSection
                       letterSpacing: '1.1px',
                       textTransform: 'uppercase',
                       marginBottom: '6px',
-                      fontFamily: 'system-ui, -apple-system, sans-serif',
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
                     }}
                   >
                     {project.tag}

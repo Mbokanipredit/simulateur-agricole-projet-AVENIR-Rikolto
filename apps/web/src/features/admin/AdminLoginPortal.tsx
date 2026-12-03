@@ -87,7 +87,7 @@ export const AdminLoginPortal: React.FC<AdminLoginPortalProps> = ({
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         color: '#122017',
         boxSizing: 'border-box',
       }}

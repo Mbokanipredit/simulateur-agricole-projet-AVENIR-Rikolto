@@ -132,7 +132,7 @@ export const ResultsPage: React.FC = () => {
         backgroundColor: '#FAF8F3',
         minHeight: '100vh',
         paddingBottom: '60px',
-        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         color: '#122017',
       }}
     >

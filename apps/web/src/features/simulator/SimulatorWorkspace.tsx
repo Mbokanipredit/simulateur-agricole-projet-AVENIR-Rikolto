@@ -306,9 +306,8 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
               <span
                 style={{
                   color: '#1F6338',
-                  fontFamily: 'Georgia, "Times New Roman", serif',
-                  fontStyle: 'italic',
-                  fontSize: '16px',
+                  fontFamily: "'Plus Jakarta Sans', sans-serif",
+                  fontSize: '15px',
                   fontWeight: 700,
                 }}
               >
@@ -672,9 +671,8 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({
               <span
                 style={{
                   color: '#F2B632',
-                  fontFamily: 'Georgia, "Times New Roman", serif',
-                  fontStyle: 'italic',
-                  fontSize: '16px',
+                  fontFamily: "'Plus Jakarta Sans', sans-serif",
+                  fontSize: '15px',
                   fontWeight: 700,
                 }}
               >
