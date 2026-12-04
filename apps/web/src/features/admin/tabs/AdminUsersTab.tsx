@@ -74,6 +74,7 @@ export const AdminUsersTab: React.FC = () => {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
       {/* Top Header */}
       <div
+        className="avenir-admin-card-header"
         style={{
           display: 'flex',
           justifyContent: 'space-between',
@@ -86,7 +87,7 @@ export const AdminUsersTab: React.FC = () => {
           border: '1px solid #E2E8E2',
         }}
       >
-        <div>
+        <div style={{ flex: '1 1 260px', minWidth: 0 }}>
           <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#122017' }}>
             Annuaire des Animateurs & Équipe Projet
           </h1>
@@ -147,9 +148,11 @@ export const AdminUsersTab: React.FC = () => {
           border: '1px solid #E2E8E2',
           overflow: 'hidden',
           boxShadow: '0 6px 18px rgba(18, 36, 24, 0.04)',
+          minWidth: 0,
+          maxWidth: '100%',
         }}
       >
-        <div style={{ overflowX: 'auto' }}>
+        <div style={{ width: '100%', maxWidth: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
           <table style={{ width: '100%', minWidth: '680px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
             <thead>
               <tr style={{ backgroundColor: '#FAF8F3', borderBottom: '1px solid #E2E8E2', color: '#5F685F' }}>
@@ -262,11 +265,14 @@ export const AdminUsersTab: React.FC = () => {
           }}
         >
           <div
+            className="avenir-admin-modal"
             style={{
               backgroundColor: '#FFFFFF',
               borderRadius: '20px',
               maxWidth: '520px',
               width: '100%',
+              maxHeight: '90vh',
+              overflowY: 'auto',
               padding: '24px',
               boxShadow: '0 20px 50px rgba(0, 0, 0, 0.3)',
               boxSizing: 'border-box',

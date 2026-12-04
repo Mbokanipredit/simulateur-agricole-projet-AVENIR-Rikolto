@@ -128,9 +128,13 @@ export const AdminApp: React.FC<AdminAppProps> = ({ onBackToPublicSite }) => {
 
   return (
     <div
+      className="avenir-admin-root"
       style={{
         display: 'flex',
         minHeight: '100vh',
+        width: '100%',
+        maxWidth: '100vw',
+        overflowX: 'clip',
         backgroundColor: '#FAF8F3',
         fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       }}
@@ -154,6 +158,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({ onBackToPublicSite }) => {
           display: 'flex',
           flexDirection: 'column',
           minWidth: 0,
+          maxWidth: '100%',
           marginLeft: '280px',
         }}
         className="avenir-admin-main-pane"
@@ -164,6 +169,9 @@ export const AdminApp: React.FC<AdminAppProps> = ({ onBackToPublicSite }) => {
             position: 'sticky',
             top: 0,
             zIndex: 100,
+            width: '100%',
+            maxWidth: '100%',
+            boxSizing: 'border-box',
             backgroundColor: '#FFFFFF',
             borderBottom: '1px solid #E8EDE8',
             padding: '12px clamp(14px, 2.5vw, 28px)',
@@ -174,7 +182,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({ onBackToPublicSite }) => {
             gap: '12px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: '1 1 0', minWidth: 0, overflow: 'hidden' }}>
             {/* Mobile Hamburger Button */}
             <button
               type="button"
@@ -281,9 +289,10 @@ export const AdminApp: React.FC<AdminAppProps> = ({ onBackToPublicSite }) => {
         <main
           style={{
             flex: 1,
-            padding: 'clamp(16px, 3vw, 28px)',
+            padding: 'clamp(12px, 3vw, 28px)',
             maxWidth: '1440px',
             width: '100%',
+            minWidth: 0,
             boxSizing: 'border-box',
             margin: '0 auto',
           }}

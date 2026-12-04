@@ -163,6 +163,7 @@ export const AdminSimulationsTab: React.FC<AdminSimulationsTabProps> = ({ onOpen
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
       {/* Top Header & Actions */}
       <div
+        className="avenir-admin-card-header"
         style={{
           display: 'flex',
           justifyContent: 'space-between',
@@ -176,7 +177,7 @@ export const AdminSimulationsTab: React.FC<AdminSimulationsTabProps> = ({ onOpen
           boxShadow: '0 4px 18px rgba(15, 23, 42, 0.03)',
         }}
       >
-        <div>
+        <div style={{ flex: '1 1 260px', minWidth: 0 }}>
           <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 800, color: '#122017' }}>
             Registre Centralisé des Simulations Terrain
           </h1>
@@ -322,14 +323,18 @@ export const AdminSimulationsTab: React.FC<AdminSimulationsTabProps> = ({ onOpen
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <span style={{ fontSize: '12px', fontWeight: 700, color: '#5F685F' }}>Période :</span>
           <div
+            className="avenir-admin-period-bar"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
+              flexWrap: 'wrap',
               backgroundColor: '#FAF8F3',
               padding: '3px',
               borderRadius: '10px',
               border: '1px solid #DCE7DF',
               gap: '2px',
+              maxWidth: '100%',
+              boxSizing: 'border-box',
             }}
           >
             {periodOptions.map((opt) => {
@@ -359,9 +364,9 @@ export const AdminSimulationsTab: React.FC<AdminSimulationsTabProps> = ({ onOpen
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', flex: '1 1 auto', justifyContent: 'flex-end' }}>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', flex: '1 1 280px', minWidth: 0, maxWidth: '100%', justifyContent: 'flex-end' }}>
           {/* Search Input */}
-          <div style={{ position: 'relative', width: '240px' }}>
+          <div style={{ position: 'relative', flex: '1 1 200px', minWidth: 0, maxWidth: '100%' }}>
             <input
               type="text"
               value={searchTerm}
@@ -389,6 +394,9 @@ export const AdminSimulationsTab: React.FC<AdminSimulationsTabProps> = ({ onOpen
             onChange={(e) => setSelectedProvince(e.target.value)}
             style={{
               height: '36px',
+              flex: '1 1 160px',
+              minWidth: 0,
+              maxWidth: '100%',
               borderRadius: '8px',
               border: '1px solid #E2E8F0',
               backgroundColor: '#F8FAFC',
@@ -397,6 +405,7 @@ export const AdminSimulationsTab: React.FC<AdminSimulationsTabProps> = ({ onOpen
               fontWeight: 600,
               color: '#0F172A',
               outline: 'none',
+              boxSizing: 'border-box',
             }}
           >
             <option value="ALL">Toutes les provinces</option>
@@ -409,6 +418,9 @@ export const AdminSimulationsTab: React.FC<AdminSimulationsTabProps> = ({ onOpen
             onChange={(e) => setSelectedCrop(e.target.value)}
             style={{
               height: '36px',
+              flex: '1 1 160px',
+              minWidth: 0,
+              maxWidth: '100%',
               borderRadius: '8px',
               border: '1px solid #E2E8F0',
               backgroundColor: '#F8FAFC',
@@ -417,6 +429,7 @@ export const AdminSimulationsTab: React.FC<AdminSimulationsTabProps> = ({ onOpen
               fontWeight: 600,
               color: '#0F172A',
               outline: 'none',
+              boxSizing: 'border-box',
             }}
           >
             <option value="ALL">Toutes les filières</option>
@@ -437,9 +450,11 @@ export const AdminSimulationsTab: React.FC<AdminSimulationsTabProps> = ({ onOpen
           border: '1px solid #EEF2F6',
           overflow: 'hidden',
           boxShadow: '0 4px 20px rgba(15, 23, 42, 0.03)',
+          minWidth: 0,
+          maxWidth: '100%',
         }}
       >
-        <div style={{ overflowX: 'auto' }}>
+        <div style={{ width: '100%', maxWidth: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
           <table style={{ width: '100%', minWidth: '820px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '12.5px' }}>
             <thead>
               <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '1px solid #EEF2F6', color: '#64748B' }}>

@@ -150,7 +150,7 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
   ];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '22px', width: '100%', boxSizing: 'border-box' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '22px', width: '100%', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
       {/* Top Header / Strategy Bar */}
       <div
         style={{
@@ -159,9 +159,10 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: '14px',
+          minWidth: 0,
         }}
       >
-        <div>
+        <div style={{ minWidth: 0, maxWidth: '100%' }}>
           <h1
             style={{
               margin: 0,
@@ -176,20 +177,22 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
         </div>
 
         {/* Period Filter & Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', minWidth: 0, maxWidth: '100%' }}>
           {/* Period selector */}
           <div
+            className="avenir-admin-period-bar"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
+              flexWrap: 'wrap',
               backgroundColor: '#FFFFFF',
               padding: '3px',
               borderRadius: '11px',
               border: '1px solid #D5DDD5',
               boxShadow: '0 1px 4px rgba(18, 36, 24, 0.03)',
               gap: '2px',
-              overflowX: 'auto',
               maxWidth: '100%',
+              boxSizing: 'border-box',
             }}
           >
             {periodOptions.map((opt) => {
@@ -515,10 +518,13 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
+            minWidth: 0,
+            maxWidth: '100%',
+            boxSizing: 'border-box',
           }}
         >
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#122017' }}>
                   Répartition & Performance par Filière
@@ -638,10 +644,13 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
+            minWidth: 0,
+            maxWidth: '100%',
+            boxSizing: 'border-box',
           }}
         >
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#122017' }}>
                   Calendrier Cultural & Flux Financier (USD)
@@ -729,6 +738,8 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '6px',
               fontSize: '11.5px',
               color: '#5F685F',
             }}
@@ -757,6 +768,9 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
             boxShadow: '0 3px 14px rgba(18, 36, 24, 0.02)',
             display: 'flex',
             flexDirection: 'column',
+            minWidth: 0,
+            maxWidth: '100%',
+            boxSizing: 'border-box',
           }}
         >
           <div
@@ -779,7 +793,7 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
             </div>
 
             {/* Filter input */}
-            <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+            <div style={{ position: 'relative', display: 'flex', alignItems: 'center', flex: '0 1 180px', minWidth: '140px', maxWidth: '100%' }}>
               <Search size={13} color="#768278" style={{ position: 'absolute', left: '10px' }} />
               <input
                 type="text"
@@ -793,9 +807,10 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
                   border: '1px solid #D5DDD5',
                   fontSize: '12px',
                   outline: 'none',
-                  width: '140px',
+                  width: '100%',
                   backgroundColor: '#FAF8F3',
                   color: '#122017',
+                  boxSizing: 'border-box',
                 }}
               />
             </div>
@@ -806,7 +821,7 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
               Aucune simulation trouvée pour ce filtre.
             </div>
           ) : (
-            <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+            <div style={{ width: '100%', maxWidth: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '12.5px', minWidth: '580px' }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid #E2E8E2', color: '#5F685F' }}>
@@ -893,6 +908,8 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '8px',
               fontSize: '12px',
               color: '#5F685F',
             }}
@@ -929,10 +946,13 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
+            minWidth: 0,
+            maxWidth: '100%',
+            boxSizing: 'border-box',
           }}
         >
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#122017' }}>
                   Progression Territoriale de la Campagne
@@ -1048,6 +1068,8 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '8px',
               fontSize: '11.5px',
               color: '#5F685F',
             }}
