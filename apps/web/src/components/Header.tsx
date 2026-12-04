@@ -46,16 +46,18 @@ export const Header: React.FC = () => {
   ];
 
   return (
-    <YStack
-      backgroundColor="#FAF8F3"
-      borderBottomWidth={1}
-      borderBottomColor="#EAE6DD"
-      paddingHorizontal="$4"
-      paddingVertical="$3.5"
+    <header
       style={{
         position: 'sticky',
         top: 0,
         zIndex: 100,
+        width: '100%',
+        backgroundColor: 'rgba(255, 255, 255, 0.80)',
+        backdropFilter: 'blur(14px)',
+        WebkitBackdropFilter: 'blur(14px)',
+        borderBottom: '1px solid rgba(220, 228, 220, 0.55)',
+        padding: '10px 16px',
+        boxSizing: 'border-box',
       }}
     >
       <div
@@ -86,7 +88,7 @@ export const Header: React.FC = () => {
               loading="eager"
               decoding="sync"
               style={{
-                height: '46px',
+                height: '34px',
                 width: 'auto',
                 objectFit: 'contain',
                 display: 'block',
@@ -249,6 +251,6 @@ export const Header: React.FC = () => {
           </div>
         )}
       </div>
-    </YStack>
+    </header>
   );
 };
