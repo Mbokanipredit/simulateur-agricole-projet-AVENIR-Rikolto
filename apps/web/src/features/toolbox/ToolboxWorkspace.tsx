@@ -350,7 +350,7 @@ export const BOITE_A_IMAGES_DATA: BoiteImageItem[] = [
   },
 ];
 
-interface ImageContributionNote {
+export interface ImageContributionNote {
   status: string;
   situation: string;
   mainMessage: string;
@@ -359,6 +359,60 @@ interface ImageContributionNote {
   question: string;
   practicalTip: string;
 }
+
+export const BOITE_CONTRIBS_STORAGE_KEY = 'avenir_boite_images_contributions_v1';
+export const BOITE_GLOBAL_OBS_STORAGE_KEY = 'avenir_boite_images_global_obs_v1';
+
+export const DEFAULT_BOITE_GLOBAL_OBS =
+  'Adapter les exemples aux filières prioritaires du Kwilu et du Kwango (cacao, café Robusta, manioc, maïs, arachide/niébé) en valorisant le rôle des femmes, des jeunes et des Organisations Paysannes.';
+
+export const DEFAULT_BOITE_CONTRIBUTIONS: Record<number, ImageContributionNote> = {
+  1: {
+    status: 'Conserver',
+    situation: 'Producteur dans sa pépinière avec un tableau simple des dépenses et recettes en CDF/USD.',
+    mainMessage: 'Mon champ est une véritable entreprise familiale qui se planifie.',
+    secondaryMessages: '',
+    technicalPractice: 'Distinguer les coûts de démarrage et les revenus espérés à la récolte.',
+    question: '',
+    practicalTip: 'Toujours comparer ce qui sort (dépenses) et ce qui entre (ventes + autoconsommation).',
+  },
+  2: {
+    status: 'Modifier',
+    situation: 'Couple de producteurs planifiant la superficie avant les premières pluies à Kikwit.',
+    mainMessage: 'Définir la part destinée au ménage et la part destinée au marché.',
+    secondaryMessages: '',
+    technicalPractice: 'Mesurer la parcelle en hectares ou ares avec piquets et corde.',
+    question: '',
+    practicalTip: 'Prévoir au moins 15 à 20 % de la récolte vivrière pour la nutrition du ménage.',
+  },
+  6: {
+    status: 'Conserver',
+    situation: 'Responsable de groupement notant les achats de sacs et journées de sarclage.',
+    mainMessage: 'Sans carnet de dépenses, impossible de connaître le vrai bénéfice.',
+    secondaryMessages: '',
+    technicalPractice: 'Valoriser la main-d’œuvre familiale en hommes/jours (H/J).',
+    question: '',
+    practicalTip: 'Conserver un petit cahier ou utiliser le simulateur AVENIR à chaque étape.',
+  },
+  8: {
+    status: 'Conserver',
+    situation: 'Séchage du café et du maïs sur bâche propre loin de l’humidité du sol.',
+    mainMessage: 'Un bon séchage et triage augmente le prix de vente de 20 à 35 %.',
+    secondaryMessages: '',
+    technicalPractice: 'Taux d’humidité maîtrisé et utilisation de sacs propres / PICS.',
+    question: '',
+    practicalTip: 'Ne jamais mélanger les lots humides ou moisis avec la récolte saine.',
+  },
+  10: {
+    status: 'Modifier',
+    situation: 'Membres de l’OP regroupant leurs sacs au centre de collecte pour négocier ensemble.',
+    mainMessage: 'L’union au sein de l’OP réduit le coût du transport par sac.',
+    secondaryMessages: '',
+    technicalPractice: 'Pesée transparente avec balance et registre collectif de l’OP.',
+    question: '',
+    practicalTip: 'Comparer au moins deux acheteurs urbains avant de conclure la vente groupée.',
+  },
+};
 
 type ToolboxSubView = 'PARCOURS' | 'CADRE' | 'GRILLE';
 
@@ -370,30 +424,35 @@ export const ToolboxWorkspace: React.FC = () => {
   const [phaseFilter, setPhaseFilter] = useState<BoitePhaseCode>('ALL');
   const [contributions, setContributions] = useState<Record<number, ImageContributionNote>>(() => {
     try {
-      const raw = localStorage.getItem('avenir_boite_images_contributions_v1');
-      return raw ? JSON.parse(raw) : {};
+      const raw = localStorage.getItem(BOITE_CONTRIBS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Object.keys(parsed).length > 0) return parsed;
+      }
+      return DEFAULT_BOITE_CONTRIBUTIONS;
     } catch {
-      return {};
+      return DEFAULT_BOITE_CONTRIBUTIONS;
     }
   });
   const [globalObs, setGlobalObs] = useState<string>(() => {
     try {
-      return localStorage.getItem('avenir_boite_images_global_obs_v1') || '';
+      const raw = localStorage.getItem(BOITE_GLOBAL_OBS_STORAGE_KEY);
+      return raw !== null ? raw : DEFAULT_BOITE_GLOBAL_OBS;
     } catch {
-      return '';
+      return DEFAULT_BOITE_GLOBAL_OBS;
     }
   });
   const [copiedMsg, setCopiedMsg] = useState(false);
 
   useEffect(() => {
     try {
-      localStorage.setItem('avenir_boite_images_contributions_v1', JSON.stringify(contributions));
+      localStorage.setItem(BOITE_CONTRIBS_STORAGE_KEY, JSON.stringify(contributions));
     } catch {}
   }, [contributions]);
 
   useEffect(() => {
     try {
-      localStorage.setItem('avenir_boite_images_global_obs_v1', globalObs);
+      localStorage.setItem(BOITE_GLOBAL_OBS_STORAGE_KEY, globalObs);
     } catch {}
   }, [globalObs]);
 

@@ -181,13 +181,13 @@ export const App: React.FC = () => {
   const heroSlides = [
     {
       src: '/images/hero-slide-1.jpg',
-      alt: 'Productrice agricole prenant soin de jeunes plants',
-      position: 'center 35%',
+      alt: 'Caféier Robusta en production',
+      position: 'center center',
     },
     {
       src: '/images/hero-slide-2.jpg',
-      alt: 'Productrice en pépinière agricole du Projet AVENIR',
-      position: 'center 35%',
+      alt: 'Pépinière agricole du Projet AVENIR au Kwilu et Kwango',
+      position: 'center 40%',
     },
   ];
 
@@ -506,8 +506,9 @@ export const App: React.FC = () => {
                   }}
                 />
 
-                {/* Centered 1240px Container with Right-Aligned Editorial Copy */}
+                {/* Centered 1240px Container: Left Blurred AVENIR Logo Card + Right Editorial Copy */}
                 <div
+                  className="avenir-hero-grid"
                   style={{
                     position: 'relative',
                     zIndex: 2,
@@ -516,6 +517,45 @@ export const App: React.FC = () => {
                     margin: '0 auto',
                   }}
                 >
+                  {/* LEFT: AVENIR Logo on a Small Blurred Black Transparent Background */}
+                  <div className="avenir-hero-logo-card">
+                    <div
+                      style={{
+                        backgroundColor: 'rgba(255, 255, 255, 0.94)',
+                        borderRadius: '14px',
+                        padding: '12px 18px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <img
+                        src="/logo.png"
+                        alt="Logo Projet AVENIR"
+                        loading="eager"
+                        decoding="sync"
+                        style={{
+                          height: 'clamp(70px, 8vw, 92px)',
+                          width: 'auto',
+                          objectFit: 'contain',
+                          display: 'block',
+                        }}
+                      />
+                    </div>
+                    <span
+                      style={{
+                        fontSize: '11.5px',
+                        fontWeight: 700,
+                        color: 'rgba(255, 255, 255, 0.88)',
+                        letterSpacing: '0.8px',
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      Kwilu &amp; Kwango · RDC
+                    </span>
+                  </div>
+
+                  {/* RIGHT: Headline, Subtitle & Action Buttons */}
                   <div
                     className="avenir-hero-content"
                     style={{
