@@ -821,83 +821,142 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
               Aucune simulation trouvée pour ce filtre.
             </div>
           ) : (
-            <div style={{ width: '100%', maxWidth: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '12.5px', minWidth: '580px' }}>
-                <thead>
-                  <tr style={{ borderBottom: '1px solid #E2E8E2', color: '#5F685F' }}>
-                    <th style={{ padding: '8px', fontWeight: 700 }}>Exploitation & Code</th>
-                    <th style={{ padding: '8px', fontWeight: 700 }}>Ménage / Territoire</th>
-                    <th style={{ padding: '8px', fontWeight: 700 }}>Superficie & Culture</th>
-                    <th style={{ padding: '8px', fontWeight: 700 }}>Bénéfice & Marge</th>
-                    <th style={{ padding: '8px', fontWeight: 700, textAlign: 'center' }}>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredSims.slice(0, 6).map((sim) => {
-                    const profit = sim.results?.netProfitUsd ?? 0;
-                    const margin = Math.round(sim.results?.netProfitMarginPercent ?? 50);
-                    const isProfitable = profit > 0;
+            <>
+              <div className="avenir-desktop-table" style={{ width: '100%', maxWidth: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '12.5px', minWidth: '580px' }}>
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid #E2E8E2', color: '#5F685F' }}>
+                      <th style={{ padding: '8px', fontWeight: 700 }}>Exploitation & Code</th>
+                      <th style={{ padding: '8px', fontWeight: 700 }}>Ménage / Territoire</th>
+                      <th style={{ padding: '8px', fontWeight: 700 }}>Superficie & Culture</th>
+                      <th style={{ padding: '8px', fontWeight: 700 }}>Bénéfice & Marge</th>
+                      <th style={{ padding: '8px', fontWeight: 700, textAlign: 'center' }}>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredSims.slice(0, 6).map((sim) => {
+                      const profit = sim.results?.netProfitUsd ?? 0;
+                      const margin = Math.round(sim.results?.netProfitMarginPercent ?? 50);
+                      const isProfitable = profit > 0;
 
-                    return (
-                      <tr
-                        key={sim.id}
+                      return (
+                        <tr
+                          key={sim.id}
+                          style={{
+                            borderBottom: '1px solid #F0F4F0',
+                            transition: 'background-color 0.15s',
+                          }}
+                        >
+                          <td style={{ padding: '10px 8px' }}>
+                            <div style={{ fontWeight: 700, color: '#122017' }}>{sim.title}</div>
+                            <div style={{ fontSize: '11px', color: '#1F6338', fontWeight: 700 }}>{sim.shareCode}</div>
+                          </td>
+
+                          <td style={{ padding: '10px 8px' }}>
+                            <div style={{ color: '#122017', fontWeight: 600 }}>{sim.producerName || 'Ménage pilote'}</div>
+                            <div style={{ fontSize: '11px', color: '#687068' }}>{sim.province}</div>
+                          </td>
+
+                          <td style={{ padding: '10px 8px' }}>
+                            <div style={{ color: '#122017' }}>{sim.cropName}</div>
+                            <div style={{ fontSize: '11px', color: '#687068' }}>{sim.surfaceArea} {sim.surfaceUnit}</div>
+                          </td>
+
+                          <td style={{ padding: '10px 8px' }}>
+                            <div style={{ fontWeight: 700, color: isProfitable ? '#15803D' : '#B91C1C' }}>
+                              +{formatUsd(profit)}
+                            </div>
+                            <div style={{ fontSize: '11px', color: isProfitable ? '#15803D' : '#B91C1C' }}>
+                              Marge : {margin}%
+                            </div>
+                          </td>
+
+                          <td style={{ padding: '10px 8px', textAlign: 'center' }}>
+                            <button
+                              type="button"
+                              onClick={() => onOpenSimulation(sim)}
+                              style={{
+                                padding: '5px 10px',
+                                borderRadius: '6px',
+                                backgroundColor: '#EBF4EC',
+                                border: 'none',
+                                color: '#1F6338',
+                                fontWeight: 700,
+                                cursor: 'pointer',
+                                fontSize: '11.5px',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                              }}
+                            >
+                              <span>Consulter</span>
+                              <ArrowUpRight size={12} />
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="avenir-mobile-cards">
+                {filteredSims.slice(0, 6).map((sim) => {
+                  const profit = sim.results?.netProfitUsd ?? 0;
+                  const margin = Math.round(sim.results?.netProfitMarginPercent ?? 50);
+                  const isProfitable = profit > 0;
+                  return (
+                    <div
+                      key={sim.id}
+                      style={{
+                        backgroundColor: '#FAF9F5',
+                        borderRadius: '12px',
+                        border: '1px solid #EAE6DD',
+                        padding: '12px 14px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '8px',
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px', flexWrap: 'wrap' }}>
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ fontWeight: 700, color: '#122017', fontSize: '13.5px' }}>{sim.title}</div>
+                          <div style={{ fontSize: '11.5px', color: '#1F6338', fontWeight: 700 }}>{sim.shareCode}</div>
+                        </div>
+                        <span style={{ fontWeight: 800, fontSize: '13px', color: isProfitable ? '#15803D' : '#B91C1C' }}>
+                          {isProfitable ? `+${formatUsd(profit)}` : formatUsd(profit)}
+                        </span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: '12px', color: '#5F685F' }}>
+                        <span>{sim.producerName || 'Ménage pilote'} · {sim.province} · {sim.cropName} ({sim.surfaceArea} {sim.surfaceUnit})</span>
+                        <span>Marge : <strong>{margin}%</strong></span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onOpenSimulation(sim)}
                         style={{
-                          borderBottom: '1px solid #F0F4F0',
-                          transition: 'background-color 0.15s',
+                          alignSelf: 'flex-start',
+                          padding: '6px 12px',
+                          borderRadius: '8px',
+                          backgroundColor: '#EBF4EC',
+                          border: 'none',
+                          color: '#1F6338',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          fontSize: '12px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
                         }}
                       >
-                        <td style={{ padding: '10px 8px' }}>
-                          <div style={{ fontWeight: 700, color: '#122017' }}>{sim.title}</div>
-                          <div style={{ fontSize: '11px', color: '#1F6338', fontWeight: 700 }}>{sim.shareCode}</div>
-                        </td>
-
-                        <td style={{ padding: '10px 8px' }}>
-                          <div style={{ color: '#122017', fontWeight: 600 }}>{sim.producerName || 'Ménage pilote'}</div>
-                          <div style={{ fontSize: '11px', color: '#687068' }}>{sim.province}</div>
-                        </td>
-
-                        <td style={{ padding: '10px 8px' }}>
-                          <div style={{ color: '#122017' }}>{sim.cropName}</div>
-                          <div style={{ fontSize: '11px', color: '#687068' }}>{sim.surfaceArea} {sim.surfaceUnit}</div>
-                        </td>
-
-                        <td style={{ padding: '10px 8px' }}>
-                          <div style={{ fontWeight: 700, color: isProfitable ? '#15803D' : '#B91C1C' }}>
-                            +{formatUsd(profit)}
-                          </div>
-                          <div style={{ fontSize: '11px', color: isProfitable ? '#15803D' : '#B91C1C' }}>
-                            Marge : {margin}%
-                          </div>
-                        </td>
-
-                        <td style={{ padding: '10px 8px', textAlign: 'center' }}>
-                          <button
-                            type="button"
-                            onClick={() => onOpenSimulation(sim)}
-                            style={{
-                              padding: '5px 10px',
-                              borderRadius: '6px',
-                              backgroundColor: '#EBF4EC',
-                              border: 'none',
-                              color: '#1F6338',
-                              fontWeight: 700,
-                              cursor: 'pointer',
-                              fontSize: '11.5px',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '4px',
-                            }}
-                          >
-                            <span>Consulter</span>
-                            <ArrowUpRight size={12} />
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                        <span>Consulter</span>
+                        <ArrowUpRight size={12} />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
           )}
 
           <div

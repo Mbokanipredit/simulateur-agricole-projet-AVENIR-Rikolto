@@ -83,6 +83,8 @@ export const AdminLoginPortal: React.FC<AdminLoginPortalProps> = ({
       style={{
         minHeight: '100vh',
         width: '100%',
+        maxWidth: '100%',
+        overflowX: 'hidden',
         backgroundColor: '#FAF8F3',
         display: 'flex',
         flexDirection: 'column',
@@ -95,7 +97,10 @@ export const AdminLoginPortal: React.FC<AdminLoginPortalProps> = ({
       {/* Top Header Bar */}
       <header
         style={{
-          padding: '16px clamp(16px, 4vw, 36px)',
+          width: '100%',
+          maxWidth: '100%',
+          boxSizing: 'border-box',
+          padding: '14px clamp(14px, 4vw, 36px)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -156,10 +161,13 @@ export const AdminLoginPortal: React.FC<AdminLoginPortalProps> = ({
       <main
         style={{
           flex: 1,
+          width: '100%',
+          maxWidth: '100%',
+          boxSizing: 'border-box',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: 'clamp(28px, 5vw, 60px) 16px',
+          padding: 'clamp(20px, 5vw, 60px) 16px',
         }}
       >
         <div
@@ -251,7 +259,7 @@ export const AdminLoginPortal: React.FC<AdminLoginPortalProps> = ({
                     border: '1.5px solid #D5DDD5',
                     backgroundColor: '#FFFFFF',
                     padding: '0 14px 0 38px',
-                    fontSize: '13.5px',
+                    fontSize: '16px',
                     color: '#122017',
                     outline: 'none',
                     boxSizing: 'border-box',
@@ -324,7 +332,7 @@ export const AdminLoginPortal: React.FC<AdminLoginPortalProps> = ({
                     border: '1.5px solid #D5DDD5',
                     backgroundColor: '#FFFFFF',
                     padding: '0 40px 0 38px',
-                    fontSize: '13.5px',
+                    fontSize: '16px',
                     color: '#122017',
                     outline: 'none',
                     boxSizing: 'border-box',

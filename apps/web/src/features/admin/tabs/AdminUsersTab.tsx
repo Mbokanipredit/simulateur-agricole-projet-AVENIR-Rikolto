@@ -152,7 +152,7 @@ export const AdminUsersTab: React.FC = () => {
           maxWidth: '100%',
         }}
       >
-        <div style={{ width: '100%', maxWidth: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+        <div className="avenir-desktop-table" style={{ width: '100%', maxWidth: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
           <table style={{ width: '100%', minWidth: '680px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
             <thead>
               <tr style={{ backgroundColor: '#FAF8F3', borderBottom: '1px solid #E2E8E2', color: '#5F685F' }}>
@@ -246,6 +246,57 @@ export const AdminUsersTab: React.FC = () => {
               })}
             </tbody>
           </table>
+        </div>
+
+        <div className="avenir-mobile-cards" style={{ padding: '12px' }}>
+          {users.map((u) => {
+            const isAdmin = u.role === 'ADMIN';
+            const isFac = u.role === 'FACILITATOR';
+            return (
+              <div
+                key={u.id}
+                style={{
+                  backgroundColor: '#FAF9F5',
+                  borderRadius: '14px',
+                  border: '1px solid #EAE6DD',
+                  padding: '14px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <div style={{ fontWeight: 800, color: '#122017', fontSize: '14px' }}>{u.name}</div>
+                  <span
+                    style={{
+                      padding: '3px 9px',
+                      borderRadius: '999px',
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      backgroundColor: isAdmin ? '#FEF3C7' : isFac ? '#DCFCE7' : '#E0F2FE',
+                      color: isAdmin ? '#8C6218' : isFac ? '#15803D' : '#475569',
+                    }}
+                  >
+                    {isAdmin ? 'Direction ADMIN' : isFac ? 'Animateur Terrain' : 'Responsable OP'}
+                  </span>
+                </div>
+                <div style={{ fontSize: '12.5px', color: '#5F685F', wordBreak: 'break-word' }}>{u.email}</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: '12px', color: '#5F685F', borderTop: '1px solid #EAE6DD', paddingTop: '8px' }}>
+                  <span>{u.province} · {u.organization || 'Rikolto RDC'}</span>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    <button type="button" onClick={() => handleEdit(u)} style={{ padding: '5px 10px', borderRadius: '8px', backgroundColor: '#EBF4EC', border: 'none', color: '#1F6338', fontSize: '12px', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <Edit2 size={13} /><span>Modifier</span>
+                    </button>
+                    {u.email !== 'admin@rikolto.org' && (
+                      <button type="button" onClick={() => handleDelete(u.id, u.name)} style={{ padding: '5px 8px', borderRadius: '8px', backgroundColor: '#FEF2F2', border: '1px solid #FECACA', color: '#DC2626', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}>
+                        <Trash2 size={13} />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

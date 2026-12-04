@@ -454,7 +454,7 @@ export const AdminSimulationsTab: React.FC<AdminSimulationsTabProps> = ({ onOpen
           maxWidth: '100%',
         }}
       >
-        <div style={{ width: '100%', maxWidth: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+        <div className="avenir-desktop-table" style={{ width: '100%', maxWidth: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
           <table style={{ width: '100%', minWidth: '820px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '12.5px' }}>
             <thead>
               <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '1px solid #EEF2F6', color: '#64748B' }}>
@@ -596,6 +596,63 @@ export const AdminSimulationsTab: React.FC<AdminSimulationsTabProps> = ({ onOpen
               )}
             </tbody>
           </table>
+        </div>
+
+        <div className="avenir-mobile-cards" style={{ padding: '12px' }}>
+          {filteredSimulations.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '24px', color: '#768278', fontSize: '13px' }}>
+              Aucune simulation ne correspond à vos filtres.
+            </div>
+          ) : (
+            filteredSimulations.map((sim) => {
+              const res = sim.results || {};
+              const rev = res.grossRevenueUsd || 0;
+              const exp = res.totalExpensesUsd || 0;
+              const net = res.netProfitUsd || (rev - exp);
+              return (
+                <div
+                  key={sim.id}
+                  style={{
+                    backgroundColor: '#FAF9F5',
+                    borderRadius: '14px',
+                    border: '1px solid #EAE6DD',
+                    padding: '14px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <span style={{ fontWeight: 800, backgroundColor: '#EBF4EC', color: '#1F6338', padding: '3px 8px', borderRadius: '6px', fontSize: '11.5px' }}>
+                      {sim.shareCode}
+                    </span>
+                    <span style={{ fontWeight: 800, fontSize: '14px', color: net >= 0 ? '#15803D' : '#DC2626' }}>
+                      {net >= 0 ? `+${formatUsd(net)}` : formatUsd(net)}
+                    </span>
+                  </div>
+                  <div>
+                    <div style={{ fontWeight: 700, color: '#122017', fontSize: '14px' }}>{sim.title}</div>
+                    <div style={{ fontSize: '12px', color: '#5F685F' }}>{sim.producerName} · {sim.province}</div>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px', fontSize: '12px', color: '#5F685F', borderTop: '1px solid #EAE6DD', paddingTop: '8px' }}>
+                    <span>{sim.cropName} ({sim.surfaceArea} {sim.surfaceUnit})</span>
+                    <span>Recettes : <strong>{formatUsd(rev)}</strong> · Coûts : <strong style={{ color: '#8C6218' }}>{formatUsd(exp)}</strong></span>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', paddingTop: '4px' }}>
+                    <button type="button" onClick={() => setSelectedSimModal(sim)} style={{ padding: '6px 10px', borderRadius: '8px', backgroundColor: '#EBF4EC', border: 'none', color: '#1F6338', fontSize: '12px', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <Eye size={14} /><span>Détails</span>
+                    </button>
+                    <button type="button" onClick={() => onOpenInSimulator(sim)} style={{ padding: '6px 10px', borderRadius: '8px', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', color: '#8C6218', fontSize: '12px', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <ArrowUpRight size={14} /><span>Ouvrir</span>
+                    </button>
+                    <button type="button" onClick={() => handleDelete(sim.id, sim.shareCode)} style={{ padding: '6px 8px', borderRadius: '8px', backgroundColor: '#FEF2F2', border: '1px solid #FECACA', color: '#DC2626', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}>
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                </div>
+              );
+            })
+          )}
         </div>
       </div>
 

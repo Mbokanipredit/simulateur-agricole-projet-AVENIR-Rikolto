@@ -113,6 +113,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       <aside
         style={{
           width: '280px',
+          maxWidth: '85vw',
           backgroundColor: '#FFFFFF',
           color: '#122017',
           display: 'flex',
@@ -129,7 +130,11 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
           boxShadow: '2px 0 14px rgba(18, 36, 24, 0.03)',
         }}
-        className="avenir-admin-sidebar-responsive"
+        className={
+          mobileMenuOpen
+            ? 'avenir-admin-sidebar-responsive is-open'
+            : 'avenir-admin-sidebar-responsive'
+        }
       >
         <div style={{ overflowY: 'auto' }}>
           {/* Brand Header: AVENIR */}
