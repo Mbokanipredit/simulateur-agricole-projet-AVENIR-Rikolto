@@ -164,25 +164,26 @@ export const AdminCropsTab: React.FC = () => {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
       {/* Top Action Header */}
       <div
+        className="avenir-admin-card-header"
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           flexWrap: 'wrap',
-          gap: '14px',
+          gap: '16px',
           backgroundColor: '#FFFFFF',
-          padding: '20px 24px',
-          borderRadius: '18px',
-          border: '1px solid #E2E8E2',
-          boxShadow: '0 4px 16px rgba(18, 36, 24, 0.03)',
+          padding: '22px 24px',
+          borderRadius: '20px',
+          border: '1px solid #E6ECE6',
+          boxShadow: '0 4px 20px rgba(18, 36, 24, 0.03)',
         }}
       >
-        <div style={{ flex: '1 1 280px' }}>
-          <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#122017' }}>
-            Référentiels Technico-Économiques des Filières
+        <div style={{ flex: '1 1 280px', minWidth: 0 }}>
+          <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#142419', letterSpacing: '-0.01em' }}>
+            Filières &amp; Cultures Accompagnées
           </h1>
-          <p style={{ margin: '4px 0 0', fontSize: '13.5px', color: '#5F685F', lineHeight: '20px' }}>
-            Gérez les cultures du Kwilu et du Kwango, leurs prix bord-champ indicatifs, rendements cibles et barèmes des 8 étapes de dépenses.
+          <p style={{ margin: '5px 0 0', fontSize: '13.5px', color: '#5D6B60', lineHeight: '20px' }}>
+            Ajustez les repères de rendement, les prix bord-champ et les coûts de campagne pour les producteurs du Kwilu et du Kwango.
           </p>
         </div>
 
@@ -197,12 +198,13 @@ export const AdminCropsTab: React.FC = () => {
             color: '#FFFFFF',
             border: 'none',
             fontSize: '13px',
-            fontWeight: 800,
+            fontWeight: 700,
             cursor: 'pointer',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            boxShadow: '0 4px 14px rgba(31, 99, 56, 0.22)',
+            boxShadow: '0 4px 14px rgba(31, 99, 56, 0.2)',
+            whiteSpace: 'nowrap',
           }}
         >
           <Plus size={16} color="#FFFFFF" />
@@ -239,14 +241,15 @@ export const AdminCropsTab: React.FC = () => {
                 type="button"
                 onClick={() => setCategoryFilter(tab.id)}
                 style={{
-                  padding: '7px 15px',
+                  padding: '8px 16px',
                   borderRadius: '999px',
-                  border: active ? '1.5px solid #1F6338' : '1px solid #D5DDD5',
+                  border: active ? '1.5px solid #1F6338' : '1px solid #DCE4DC',
                   backgroundColor: active ? '#1F6338' : '#FFFFFF',
                   color: active ? '#FFFFFF' : '#2C382E',
                   fontSize: '12.5px',
                   fontWeight: 700,
                   cursor: 'pointer',
+                  transition: 'all 0.15s ease',
                 }}
               >
                 {tab.label}
@@ -255,8 +258,8 @@ export const AdminCropsTab: React.FC = () => {
           })}
         </div>
 
-        <span style={{ fontSize: '12.5px', color: '#68746A', fontWeight: 600 }}>
-          {loading ? 'Synchronisation...' : `${visibleCrops.length} filière(s) affichée(s)`}
+        <span style={{ fontSize: '12.5px', color: '#6A776C', fontWeight: 600 }}>
+          {loading ? 'Chargement...' : `${visibleCrops.length} filière(s)`}
         </span>
       </div>
 
@@ -280,12 +283,13 @@ export const AdminCropsTab: React.FC = () => {
         </div>
       )}
 
-      {/* Humanized Crops Grid with Authentic Photos */}
+      {/* Humanized Crops Grid */}
       <div
+        className="avenir-admin-crops-grid"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 350px), 1fr))',
-          gap: '20px',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 330px), 1fr))',
+          gap: '22px',
         }}
       >
         {visibleCrops.map((crop) => {
@@ -299,10 +303,10 @@ export const AdminCropsTab: React.FC = () => {
               key={crop.id}
               style={{
                 backgroundColor: '#FFFFFF',
-                borderRadius: '18px',
-                border: '1px solid #E2E8E2',
+                borderRadius: '22px',
+                border: '1px solid #E6ECE6',
                 overflow: 'hidden',
-                boxShadow: '0 6px 20px rgba(18, 36, 24, 0.04)',
+                boxShadow: '0 8px 24px rgba(18, 36, 24, 0.045)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -310,7 +314,7 @@ export const AdminCropsTab: React.FC = () => {
             >
               <div>
                 {/* Crop Photo Banner */}
-                <div style={{ position: 'relative', height: '148px', width: '100%', backgroundColor: '#EBF4EC' }}>
+                <div style={{ position: 'relative', height: '162px', width: '100%', backgroundColor: '#EBF4EC' }}>
                   <img
                     src={cropPhoto}
                     alt={crop.nameFr}
@@ -327,39 +331,24 @@ export const AdminCropsTab: React.FC = () => {
                     style={{
                       position: 'absolute',
                       inset: 0,
-                      background: 'linear-gradient(180deg, rgba(14, 34, 20, 0.08) 0%, rgba(14, 34, 20, 0.55) 100%)',
+                      background: 'linear-gradient(180deg, rgba(14, 34, 20, 0.04) 30%, rgba(14, 34, 20, 0.68) 100%)',
                     }}
                   />
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: '12px',
-                      right: '12px',
-                      fontSize: '11px',
-                      fontWeight: 800,
-                      padding: '4px 10px',
-                      borderRadius: '999px',
-                      backgroundColor: crop.category === 'PERENNIAL' ? '#FEF3C7' : '#DCFCE7',
-                      color: crop.category === 'PERENNIAL' ? '#8C6218' : '#15803D',
-                    }}
-                  >
-                    {crop.category === 'PERENNIAL' ? 'Culture pérenne' : 'Culture vivrière'}
-                  </span>
                   <div
                     style={{
                       position: 'absolute',
-                      bottom: '12px',
-                      left: '16px',
-                      right: '16px',
+                      bottom: '14px',
+                      left: '18px',
+                      right: '18px',
                       color: '#FFFFFF',
                     }}
                   >
-                    <div style={{ fontSize: '17px', fontWeight: 800, lineHeight: 1.2 }}>
+                    <div style={{ fontSize: '17.5px', fontWeight: 800, lineHeight: 1.25 }}>
                       {crop.nameFr}
                     </div>
-                    <div style={{ fontSize: '11.5px', color: 'rgba(255,255,255,0.88)', marginTop: '2px' }}>
-                      Code : <strong>{crop.code}</strong>
-                      {crop.localName ? ` · ${crop.localName}` : ''}
+                    <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.9)', marginTop: '3px', fontWeight: 500 }}>
+                      {crop.localName ? `${crop.localName} · ` : ''}
+                      {crop.recommendedProvince}
                     </div>
                   </div>
                 </div>
@@ -367,10 +356,10 @@ export const AdminCropsTab: React.FC = () => {
                 <div style={{ padding: '18px 20px 0' }}>
                   <p
                     style={{
-                      margin: '0 0 14px',
-                      fontSize: '13px',
-                      color: '#525E54',
-                      lineHeight: '19px',
+                      margin: '0 0 16px',
+                      fontSize: '13.5px',
+                      color: '#4F5D52',
+                      lineHeight: '20px',
                       display: '-webkit-box',
                       WebkitLineClamp: 2,
                       WebkitBoxOrient: 'vertical',
@@ -380,72 +369,74 @@ export const AdminCropsTab: React.FC = () => {
                     {crop.descriptionFr}
                   </p>
 
-                {/* Key Metrics Strip */}
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
-                    gap: '8px',
-                    backgroundColor: '#FAF8F3',
-                    padding: '12px',
-                    borderRadius: '12px',
-                    border: '1px solid #EAE6DD',
-                    fontSize: '12px',
-                  }}
-                >
-                  <div>
-                    <span style={{ color: '#768278' }}>Rendement moyen :</span>
-                    <div style={{ fontWeight: 800, color: '#122017' }}>
-                      {crop.defaultYieldPerHa} {crop.productionUnit} / ha
+                  {/* Clean Humanized Metrics (No nested heavy borders) */}
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: '1fr 1fr',
+                      gap: '14px 16px',
+                      padding: '14px 0',
+                      borderTop: '1px solid #EEF2EE',
+                      borderBottom: '1px solid #EEF2EE',
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: '11.5px', color: '#748277', fontWeight: 500 }}>
+                        Rendement cible
+                      </div>
+                      <div style={{ fontSize: '14px', fontWeight: 700, color: '#142419', marginTop: '2px' }}>
+                        {crop.defaultYieldPerHa.toLocaleString('fr-FR')} {crop.productionUnit.toLowerCase()} / ha
+                      </div>
+                    </div>
+
+                    <div>
+                      <div style={{ fontSize: '11.5px', color: '#748277', fontWeight: 500 }}>
+                        Prix bord-champ
+                      </div>
+                      <div style={{ fontSize: '14px', fontWeight: 700, color: '#1F6338', marginTop: '2px' }}>
+                        ${crop.defaultSalePriceUsd.toFixed(2)} / {crop.productionUnit.toLowerCase()}
+                      </div>
+                    </div>
+
+                    <div>
+                      <div style={{ fontSize: '11.5px', color: '#748277', fontWeight: 500 }}>
+                        Durée du cycle
+                      </div>
+                      <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#142419', marginTop: '2px' }}>
+                        {crop.cycleDurationMonths} mois
+                      </div>
+                    </div>
+
+                    <div>
+                      <div style={{ fontSize: '11.5px', color: '#748277', fontWeight: 500 }}>
+                        Coût de campagne
+                      </div>
+                      <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#8C6218', marginTop: '2px' }}>
+                        ${totalCost.toFixed(0)} <span style={{ fontWeight: 500, color: '#748277', fontSize: '11.5px' }}>({crop.defaultExpenses?.length || 0} postes)</span>
+                      </div>
                     </div>
                   </div>
 
-                  <div>
-                    <span style={{ color: '#768278' }}>Prix indicatif :</span>
-                    <div style={{ fontWeight: 800, color: '#1F6338' }}>
-                      ${crop.defaultSalePriceUsd} / {crop.productionUnit}
-                    </div>
-                  </div>
-
-                  <div>
-                    <span style={{ color: '#768278' }}>Durée du cycle :</span>
-                    <div style={{ fontWeight: 800, color: '#122017' }}>
-                      {crop.cycleDurationMonths} mois
-                    </div>
-                  </div>
-
-                  <div>
-                    <span style={{ color: '#768278' }}>Zone cible :</span>
-                    <div style={{ fontWeight: 800, color: '#122017' }}>
-                      {crop.recommendedProvince}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Economic Baseline Estimate */}
-                <div
-                  style={{
-                    marginTop: '12px',
-                    padding: '10px 12px',
-                    backgroundColor: '#F3FAF5',
-                    borderRadius: '10px',
-                    border: '1px solid #D5EBD9',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    fontSize: '12.5px',
-                  }}
-                >
-                  <div>
-                    <span style={{ color: '#5F685F' }}>Coût standard (8 étapes) :</span>{' '}
-                    <span style={{ fontWeight: 800, color: '#8C6218' }}>${totalCost.toFixed(0)}</span>
-                  </div>
-                  <div>
-                    <span style={{ color: '#5F685F' }}>Bénéfice net est. :</span>{' '}
-                    <span style={{ fontWeight: 800, color: netEst >= 0 ? '#15803D' : '#DC2626' }}>
+                  {/* Soft Net Result Line */}
+                  <div
+                    style={{
+                      marginTop: '14px',
+                      padding: '10px 14px',
+                      backgroundColor: '#F6FAF6',
+                      borderRadius: '12px',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: '6px',
+                      fontSize: '12.5px',
+                    }}
+                  >
+                    <span style={{ color: '#566459', fontWeight: 600 }}>Bénéfice net estimé (1 ha)</span>
+                    <span style={{ fontWeight: 800, fontSize: '14px', color: netEst >= 0 ? '#15803D' : '#DC2626' }}>
                       {netEst >= 0 ? `+$${netEst.toFixed(0)}` : `-$${Math.abs(netEst).toFixed(0)}`}
                     </span>
                   </div>
-                </div>
                 </div>
               </div>
 
@@ -453,19 +444,21 @@ export const AdminCropsTab: React.FC = () => {
               <div
                 style={{
                   marginTop: '16px',
-                  padding: '12px 20px 18px',
-                  borderTop: '1px solid #F0F4F0',
+                  padding: '14px 20px 18px',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
+                  gap: '10px',
                 }}
               >
                 <button
                   type="button"
                   onClick={() => handleEdit(crop)}
                   style={{
-                    padding: '6px 14px',
-                    borderRadius: '8px',
+                    flex: 1,
+                    height: '38px',
+                    padding: '0 14px',
+                    borderRadius: '12px',
                     backgroundColor: '#1F6338',
                     color: '#FFFFFF',
                     border: 'none',
@@ -474,31 +467,33 @@ export const AdminCropsTab: React.FC = () => {
                     cursor: 'pointer',
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '6px',
+                    justifyContent: 'center',
+                    gap: '7px',
                   }}
                 >
                   <Edit2 size={13} color="#FFFFFF" />
-                  <span>Modifier les coûts & étapes</span>
+                  <span>Modifier les coûts &amp; repères</span>
                 </button>
 
                 <button
                   type="button"
+                  title="Supprimer cette filière"
                   onClick={() => handleDeleteCrop(crop.id, crop.nameFr)}
                   style={{
-                    padding: '6px 10px',
-                    borderRadius: '8px',
+                    width: '38px',
+                    height: '38px',
+                    borderRadius: '12px',
                     backgroundColor: '#FEF2F2',
                     color: '#DC2626',
                     border: '1px solid #FECACA',
-                    fontSize: '12px',
-                    fontWeight: 700,
                     cursor: 'pointer',
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '4px',
+                    justifyContent: 'center',
+                    flexShrink: 0,
                   }}
                 >
-                  <Trash2 size={13} color="#DC2626" />
+                  <Trash2 size={14} color="#DC2626" />
                 </button>
               </div>
             </div>
@@ -522,6 +517,7 @@ export const AdminCropsTab: React.FC = () => {
           }}
         >
           <div
+            className="avenir-admin-modal"
             style={{
               backgroundColor: '#FFFFFF',
               borderRadius: '20px',
@@ -543,9 +539,10 @@ export const AdminCropsTab: React.FC = () => {
                 paddingBottom: '16px',
                 borderBottom: '1px solid #E2E8E2',
                 marginBottom: '18px',
+                gap: '12px',
               }}
             >
-              <div>
+              <div style={{ minWidth: 0 }}>
                 <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#122017' }}>
                   {isNew ? 'Créer une Nouvelle Filière' : `Modifier la Culture : ${editingCrop.nameFr}`}
                 </h2>
@@ -557,7 +554,7 @@ export const AdminCropsTab: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setEditingCrop(null)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4 }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, flexShrink: 0 }}
               >
                 <X size={20} color="#5F685F" />
               </button>
@@ -567,7 +564,7 @@ export const AdminCropsTab: React.FC = () => {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
                 gap: '14px',
                 marginBottom: '20px',
               }}

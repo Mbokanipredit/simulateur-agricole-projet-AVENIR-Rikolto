@@ -524,6 +524,31 @@
       .avenir-admin-nav-btn:hover {
         background-color: #F4F7F4 !important;
       }
+      .avenir-admin-modal input,
+      .avenir-admin-modal select {
+        box-sizing: border-box;
+        max-width: 100%;
+      }
+      @media (max-width: 640px) {
+        .avenir-admin-card-header {
+          padding: 16px !important;
+        }
+        .avenir-admin-card-header > button {
+          width: 100% !important;
+          justify-content: center !important;
+        }
+        .avenir-admin-kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+        .avenir-toolbox-filter-row > div {
+          flex: 1 1 100% !important;
+          width: 100% !important;
+        }
+        .avenir-admin-modal {
+          padding: 16px !important;
+          border-radius: 16px !important;
+        }
+      }
       @media (min-width: 921px) {
         .avenir-admin-sidebar-responsive {
           transform: translateX(0) !important;

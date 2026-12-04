@@ -5,9 +5,9 @@ import {
   CheckCircle2,
   MessageSquare,
   Lightbulb,
-  Wrench,
-  Image as ImageIcon,
-  FileText,
+  Search,
+  SlidersHorizontal,
+  X,
 } from 'lucide-react';
 import {
   BOITE_A_IMAGES_DATA,
@@ -21,6 +21,8 @@ import {
 export const AdminToolboxTab: React.FC = () => {
   const [selectedImageNumber, setSelectedImageNumber] = useState<number | null>(null);
   const [filterMode, setFilterMode] = useState<'ALL' | 'WITH_FEEDBACK' | 'Modifier' | 'Supprimer'>('WITH_FEEDBACK');
+  const [phaseFilter, setPhaseFilter] = useState<string>('ALL');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
 
   const loadContributions = (): Record<number, ImageContributionNote> => {
@@ -66,7 +68,7 @@ export const AdminToolboxTab: React.FC = () => {
     try {
       localStorage.setItem(BOITE_CONTRIBS_STORAGE_KEY, JSON.stringify(next));
     } catch {}
-    setSavedNotice('Contribution enregistrée et synchronisée avec la Boîte à images');
+    setSavedNotice('Contribution enregistrée et synchronisée avec la Boîte à images.');
     window.setTimeout(() => setSavedNotice(null), 2600);
   };
 
@@ -86,13 +88,6 @@ export const AdminToolboxTab: React.FC = () => {
     });
   };
 
-  const handleUpdateGlobalObs = (value: string) => {
-    setGlobalObs(value);
-    try {
-      localStorage.setItem(BOITE_GLOBAL_OBS_STORAGE_KEY, value);
-    } catch {}
-  };
-
   const hasContributionText = (c?: Partial<ImageContributionNote>) =>
     Boolean(c && (c.situation || c.mainMessage || c.technicalPractice || c.practicalTip));
 
@@ -104,11 +99,44 @@ export const AdminToolboxTab: React.FC = () => {
     (img) => contribs[img.number]?.status === 'Supprimer'
   ).length;
 
+  const uniquePhases = Array.from(new Set(BOITE_A_IMAGES_DATA.map((img) => img.phaseLabel)));
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
   const filtered = BOITE_A_IMAGES_DATA.filter((img) => {
     const c = contribs[img.number];
-    if (filterMode === 'WITH_FEEDBACK') return hasContributionText(c) || (c && c.status !== 'Conserver');
-    if (filterMode === 'Modifier') return c?.status === 'Modifier';
-    if (filterMode === 'Supprimer') return c?.status === 'Supprimer';
+
+    if (filterMode === 'WITH_FEEDBACK' && !(hasContributionText(c) || (c && c.status !== 'Conserver'))) {
+      return false;
+    }
+    if (filterMode === 'Modifier' && c?.status !== 'Modifier') {
+      return false;
+    }
+    if (filterMode === 'Supprimer' && c?.status !== 'Supprimer') {
+      return false;
+    }
+
+    if (phaseFilter !== 'ALL' && img.phaseLabel !== phaseFilter) {
+      return false;
+    }
+
+    if (normalizedQuery) {
+      const searchable = [
+        `image ${img.number}`,
+        `planche ${img.number}`,
+        img.title,
+        img.phaseLabel,
+        img.mainMessage,
+        c?.situation || '',
+        c?.mainMessage || '',
+        c?.technicalPractice || '',
+        c?.practicalTip || '',
+      ]
+        .join(' ')
+        .toLowerCase();
+      if (!searchable.includes(normalizedQuery)) return false;
+    }
+
     return true;
   });
 
@@ -144,8 +172,9 @@ export const AdminToolboxTab: React.FC = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      {/* Top Manager Header */}
+      {/* Top Header */}
       <div
+        className="avenir-admin-card-header"
         style={{
           display: 'flex',
           justifyContent: 'space-between',
@@ -153,18 +182,18 @@ export const AdminToolboxTab: React.FC = () => {
           flexWrap: 'wrap',
           gap: '14px',
           backgroundColor: '#FFFFFF',
-          padding: '20px 24px',
-          borderRadius: '18px',
-          border: '1px solid #E2E8E2',
-          boxShadow: '0 4px 16px rgba(18, 36, 24, 0.03)',
+          padding: '22px 24px',
+          borderRadius: '20px',
+          border: '1px solid #E6ECE6',
+          boxShadow: '0 4px 20px rgba(18, 36, 24, 0.03)',
         }}
       >
-        <div style={{ flex: '1 1 280px' }}>
-          <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#122017' }}>
-            Retours Terrain · Boîte à Images (Grille de travail)
+        <div style={{ flex: '1 1 280px', minWidth: 0 }}>
+          <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#142419', letterSpacing: '-0.01em' }}>
+            Boîte à Images · Retours du Terrain
           </h1>
-          <p style={{ margin: '4px 0 0', fontSize: '13.5px', color: '#5F685F', lineHeight: '20px' }}>
-            Consultez directement toutes les propositions saisies par les utilisateurs et animateurs pour chaque fiche (situation, messages clés, notions techniques et conseils pratiques).
+          <p style={{ margin: '5px 0 0', fontSize: '13.5px', color: '#5D6B60', lineHeight: '20px' }}>
+            Lisez et affinez les remarques partagées par les producteurs et animateurs pour chaque planche illustrée.
           </p>
         </div>
 
@@ -179,43 +208,45 @@ export const AdminToolboxTab: React.FC = () => {
             color: '#FFFFFF',
             border: 'none',
             fontSize: '13px',
-            fontWeight: 800,
+            fontWeight: 700,
             cursor: 'pointer',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            boxShadow: '0 4px 14px rgba(31, 99, 56, 0.22)',
+            boxShadow: '0 4px 14px rgba(31, 99, 56, 0.2)',
+            whiteSpace: 'nowrap',
           }}
         >
           <Download size={15} color="#FFFFFF" />
-          <span>Exporter la Synthèse (CSV)</span>
+          <span>Exporter en CSV</span>
         </button>
       </div>
 
       {/* Summary KPI Strip */}
       <div
+        className="avenir-admin-kpi-grid"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))',
           gap: '12px',
         }}
       >
         {[
-          { label: 'Total des fiches', val: '12', color: '#122017', bg: '#FFFFFF' },
-          { label: 'Fiches avec retours', val: `${countFilled}`, color: '#1F6338', bg: '#F2F9F3' },
-          { label: 'À modifier', val: `${countModify}`, color: '#8C6218', bg: '#FFF9EB' },
-          { label: 'À supprimer', val: `${countDelete}`, color: '#B91C1C', bg: '#FEF2F2' },
+          { label: 'Planches au total', val: '12', color: '#142419', bg: '#FFFFFF' },
+          { label: 'Avec retours terrain', val: `${countFilled}`, color: '#1F6338', bg: '#F4FAF5' },
+          { label: 'À ajuster', val: `${countModify}`, color: '#8C6218', bg: '#FFFBF0' },
+          { label: 'À retirer', val: `${countDelete}`, color: '#B91C1C', bg: '#FEF6F6' },
         ].map((kpi, idx) => (
           <div
             key={idx}
             style={{
               backgroundColor: kpi.bg,
-              border: '1px solid #E2E8E2',
-              borderRadius: '14px',
-              padding: '14px 16px',
+              border: '1px solid #E6ECE6',
+              borderRadius: '16px',
+              padding: '14px 18px',
             }}
           >
-            <div style={{ fontSize: '12px', fontWeight: 600, color: '#68746A' }}>{kpi.label}</div>
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#6A776C' }}>{kpi.label}</div>
             <div style={{ fontSize: '24px', fontWeight: 800, color: kpi.color, marginTop: '4px' }}>
               {kpi.val}
             </div>
@@ -226,11 +257,11 @@ export const AdminToolboxTab: React.FC = () => {
       {savedNotice && (
         <div
           style={{
-            backgroundColor: '#E7F3E7',
-            border: '1px solid #B7D7B7',
+            backgroundColor: '#EBF5EC',
+            border: '1px solid #BFE0C3',
             color: '#1F6338',
-            padding: '10px 16px',
-            borderRadius: '10px',
+            padding: '11px 16px',
+            borderRadius: '12px',
             fontSize: '13px',
             fontWeight: 700,
             display: 'flex',
@@ -243,87 +274,211 @@ export const AdminToolboxTab: React.FC = () => {
         </div>
       )}
 
-      {/* Global Observations & Filter Tabs */}
+      {/* Search & Multi-Criteria Filter Bar */}
       <div
         style={{
           backgroundColor: '#FFFFFF',
-          borderRadius: '16px',
-          border: '1px solid #E2E8E2',
-          padding: '18px 22px',
+          borderRadius: '18px',
+          border: '1px solid #E6ECE6',
+          padding: '16px 20px',
           display: 'flex',
           flexDirection: 'column',
           gap: '14px',
+          boxShadow: '0 4px 16px rgba(18, 36, 24, 0.025)',
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          <label style={{ fontSize: '12.5px', fontWeight: 800, color: '#122017' }}>
-            Observations générales saisies (Kwilu &amp; Kwango)
-          </label>
-          <input
-            type="text"
-            value={globalObs}
-            onChange={(e) => handleUpdateGlobalObs(e.target.value)}
-            placeholder="Notes générales des animateurs sur l’utilisation de la boîte à images..."
+        <div
+          className="avenir-toolbox-filter-row"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: '10px',
+          }}
+        >
+          {/* Search Input */}
+          <div
             style={{
-              width: '100%',
-              height: '40px',
-              padding: '0 12px',
-              borderRadius: '10px',
-              border: '1px solid #D5DDD5',
-              backgroundColor: '#FAF8F3',
-              color: '#122017',
-              fontSize: '13px',
-              boxSizing: 'border-box',
+              position: 'relative',
+              flex: '1 1 240px',
+              minWidth: 0,
             }}
-          />
-        </div>
-
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          {[
-            { id: 'WITH_FEEDBACK' as const, label: `Fiches avec retours (${countFilled})` },
-            { id: 'ALL' as const, label: 'Toutes les 12 fiches' },
-            { id: 'Modifier' as const, label: `Propositions à modifier (${countModify})` },
-            { id: 'Supprimer' as const, label: `À supprimer (${countDelete})` },
-          ].map((tab) => {
-            const active = filterMode === tab.id;
-            return (
+          >
+            <Search
+              size={15}
+              color="#748277"
+              style={{
+                position: 'absolute',
+                left: '13px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                pointerEvents: 'none',
+              }}
+            />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Filtrer par mot-clé, planche, situation ou conseil..."
+              style={{
+                width: '100%',
+                height: '40px',
+                padding: '0 34px 0 36px',
+                borderRadius: '12px',
+                border: '1px solid #D8E2D8',
+                backgroundColor: '#FAF9F5',
+                color: '#142419',
+                fontSize: '13px',
+                boxSizing: 'border-box',
+              }}
+            />
+            {searchQuery && (
               <button
-                key={tab.id}
                 type="button"
-                onClick={() => setFilterMode(tab.id)}
+                aria-label="Effacer la recherche"
+                onClick={() => setSearchQuery('')}
                 style={{
-                  padding: '7px 14px',
-                  borderRadius: '999px',
-                  border: active ? '1.5px solid #1F6338' : '1px solid #D5DDD5',
-                  backgroundColor: active ? '#1F6338' : '#FAF8F3',
-                  color: active ? '#FFFFFF' : '#1F6338',
-                  fontSize: '12px',
-                  fontWeight: 700,
+                  position: 'absolute',
+                  right: '8px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'none',
+                  border: 'none',
                   cursor: 'pointer',
+                  padding: '4px',
+                  display: 'flex',
+                  color: '#6A776C',
                 }}
               >
-                {tab.label}
+                <X size={14} />
               </button>
-            );
-          })}
+            )}
+          </div>
+
+          {/* Phase Dropdown Filter */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              flex: '0 1 220px',
+              minWidth: '180px',
+            }}
+          >
+            <SlidersHorizontal size={14} color="#5D6B60" style={{ flexShrink: 0 }} />
+            <select
+              value={phaseFilter}
+              onChange={(e) => setPhaseFilter(e.target.value)}
+              aria-label="Filtrer par étape pédagogique"
+              style={{
+                width: '100%',
+                height: '40px',
+                padding: '0 12px',
+                borderRadius: '12px',
+                border: '1px solid #D8E2D8',
+                backgroundColor: '#FAF9F5',
+                color: '#142419',
+                fontSize: '13px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                boxSizing: 'border-box',
+              }}
+            >
+              <option value="ALL">Toutes les étapes ({BOITE_A_IMAGES_DATA.length})</option>
+              {uniquePhases.map((phase) => (
+                <option key={phase} value={phase}>
+                  {phase}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {/* Status Filter Pills + Result Count */}
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '10px',
+          }}
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            {[
+              { id: 'WITH_FEEDBACK' as const, label: `Avec retours (${countFilled})` },
+              { id: 'ALL' as const, label: 'Toutes les 12 planches' },
+              { id: 'Modifier' as const, label: `À ajuster (${countModify})` },
+              { id: 'Supprimer' as const, label: `À retirer (${countDelete})` },
+            ].map((tab) => {
+              const active = filterMode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFilterMode(tab.id)}
+                  style={{
+                    padding: '7px 14px',
+                    borderRadius: '999px',
+                    border: active ? '1.5px solid #1F6338' : '1px solid #DCE4DC',
+                    backgroundColor: active ? '#1F6338' : '#FFFFFF',
+                    color: active ? '#FFFFFF' : '#2C382E',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <span style={{ fontSize: '12px', fontWeight: 600, color: '#6A776C' }}>
+            {filtered.length} planche(s) affichée(s)
+          </span>
         </div>
       </div>
 
-      {/* Humanized Feed of User-Typed Contributions */}
+      {/* Humanized Editorial Feed of Contributions */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
         {filtered.length === 0 ? (
           <div
             style={{
               backgroundColor: '#FFFFFF',
-              border: '1px solid #E2E8E2',
-              borderRadius: '16px',
-              padding: '32px',
+              border: '1px solid #E6ECE6',
+              borderRadius: '18px',
+              padding: '36px 20px',
               textAlign: 'center',
-              color: '#68746A',
+              color: '#6A776C',
               fontSize: '13.5px',
             }}
           >
-            Aucune fiche ne correspond à ce filtre pour le moment.
+            <div>Aucune planche ne correspond aux filtres sélectionnés.</div>
+            {(searchQuery || phaseFilter !== 'ALL' || filterMode !== 'ALL') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setPhaseFilter('ALL');
+                  setFilterMode('ALL');
+                }}
+                style={{
+                  marginTop: '12px',
+                  padding: '7px 14px',
+                  borderRadius: '999px',
+                  border: '1px solid #D8E2D8',
+                  backgroundColor: '#FAF9F5',
+                  color: '#1F6338',
+                  fontSize: '12.5px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Réinitialiser les filtres
+              </button>
+            )}
           </div>
         ) : (
           filtered.map((item) => {
@@ -331,21 +486,28 @@ export const AdminToolboxTab: React.FC = () => {
             const currentStatus = c.status || 'Conserver';
             const hasText = hasContributionText(c);
 
+            const statusBadge =
+              currentStatus === 'Modifier'
+                ? { bg: '#FEF3C7', color: '#8C6218', label: 'À ajuster' }
+                : currentStatus === 'Supprimer'
+                ? { bg: '#FEE2E2', color: '#DC2626', label: 'À retirer' }
+                : { bg: '#EAF6EC', color: '#1F6338', label: 'Validée' };
+
             return (
               <div
                 key={item.number}
                 style={{
                   backgroundColor: '#FFFFFF',
-                  borderRadius: '18px',
-                  border: '1px solid #E2E8E2',
-                  padding: '20px',
-                  boxShadow: '0 6px 18px rgba(18, 36, 24, 0.035)',
+                  borderRadius: '20px',
+                  border: '1px solid #E6ECE6',
+                  padding: '20px 22px',
+                  boxShadow: '0 6px 20px rgba(18, 36, 24, 0.03)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '16px',
                 }}
               >
-                {/* Card Header: Photo + Title + Status + Edit CTA */}
+                {/* Card Header */}
                 <div
                   style={{
                     display: 'flex',
@@ -355,14 +517,14 @@ export const AdminToolboxTab: React.FC = () => {
                     gap: '14px',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: '1 1 320px', minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: '1 1 280px', minWidth: 0 }}>
                     <img
                       src={item.imageUrl}
                       alt={item.title}
                       loading="lazy"
                       style={{
-                        width: '92px',
-                        height: '64px',
+                        width: '86px',
+                        height: '62px',
                         objectFit: 'cover',
                         objectPosition: 'center 25%',
                         borderRadius: '12px',
@@ -371,72 +533,58 @@ export const AdminToolboxTab: React.FC = () => {
                       }}
                     />
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '4px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '7px', marginBottom: '4px' }}>
                         <span
                           style={{
-                            backgroundColor: '#EBF4EC',
                             color: '#1F6338',
-                            padding: '2px 8px',
-                            borderRadius: '6px',
-                            fontSize: '11.5px',
-                            fontWeight: 800,
+                            fontSize: '12px',
+                            fontWeight: 700,
                           }}
                         >
-                          Image {item.number}
+                          Planche {item.number}
                         </span>
+                        <span style={{ color: '#CBD5CB' }}>•</span>
                         <span
                           style={{
-                            backgroundColor: item.phaseColor,
-                            color: '#FFFFFF',
-                            padding: '2px 9px',
-                            borderRadius: '999px',
-                            fontSize: '10.5px',
-                            fontWeight: 800,
+                            color: item.phaseColor,
+                            fontSize: '11.5px',
+                            fontWeight: 700,
+                            letterSpacing: '0.02em',
                           }}
                         >
                           {item.phaseLabel}
                         </span>
                       </div>
-                      <div style={{ fontSize: '16px', fontWeight: 800, color: '#122017', lineHeight: 1.25 }}>
+                      <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#142419', lineHeight: 1.3 }}>
                         {item.title}
-                      </div>
+                      </h3>
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                     <span
                       style={{
-                        padding: '5px 11px',
+                        padding: '5px 12px',
                         borderRadius: '999px',
                         fontSize: '12px',
                         fontWeight: 700,
-                        backgroundColor:
-                          currentStatus === 'Modifier'
-                            ? '#FEF3C7'
-                            : currentStatus === 'Supprimer'
-                            ? '#FEE2E2'
-                            : '#DCFCE7',
-                        color:
-                          currentStatus === 'Modifier'
-                            ? '#8C6218'
-                            : currentStatus === 'Supprimer'
-                            ? '#DC2626'
-                            : '#15803D',
+                        backgroundColor: statusBadge.bg,
+                        color: statusBadge.color,
                       }}
                     >
-                      Décision : {currentStatus}
+                      {statusBadge.label}
                     </span>
 
                     <button
                       type="button"
                       onClick={() => setSelectedImageNumber(item.number)}
                       style={{
-                        backgroundColor: '#FAF8F3',
-                        border: '1px solid #D5DDD5',
+                        backgroundColor: '#FAF9F5',
+                        border: '1px solid #DCE4DC',
                         borderRadius: '10px',
                         color: '#1F6338',
                         cursor: 'pointer',
-                        padding: '7px 13px',
+                        padding: '7px 14px',
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '6px',
@@ -444,102 +592,92 @@ export const AdminToolboxTab: React.FC = () => {
                         fontWeight: 700,
                       }}
                     >
-                      <Edit3 size={14} />
-                      <span>Modifier</span>
+                      <Edit3 size={13} />
+                      <span>Éditer</span>
                     </button>
                   </div>
                 </div>
 
-                {/* All 4 User-Typed Results Displayed Clearly */}
+                {/* Humanized Editorial Feedback Content (Airy, No Nested Boxes) */}
                 {hasText ? (
                   <div
                     style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-                      gap: '12px',
-                      paddingTop: '12px',
+                      paddingTop: '14px',
                       borderTop: '1px solid #EEF2EE',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '14px',
                     }}
                   >
                     <div
                       style={{
-                        backgroundColor: '#FAF8F3',
-                        borderRadius: '12px',
-                        padding: '12px 14px',
-                        border: '1px solid #EAE6DD',
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
+                        gap: '16px 24px',
                       }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: '#5F685F', marginBottom: '4px' }}>
-                        <ImageIcon size={13} color="#1F6338" />
-                        <span>Situation à représenter / adapter</span>
+                      <div>
+                        <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#6E7C71', marginBottom: '4px' }}>
+                          Situation sur la scène
+                        </div>
+                        <div style={{ fontSize: '13.5px', color: '#1E2E22', lineHeight: '21px' }}>
+                          {c.situation || <span style={{ color: '#9BA69D', fontStyle: 'italic' }}>Non précisée</span>}
+                        </div>
                       </div>
-                      <div style={{ fontSize: '13px', color: '#18241B', lineHeight: '19px' }}>
-                        {c.situation || <span style={{ color: '#94A096', fontStyle: 'italic' }}>Non renseigné</span>}
+
+                      <div>
+                        <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#6E7C71', marginBottom: '4px' }}>
+                          Message clé proposé
+                        </div>
+                        <div style={{ fontSize: '13.5px', color: '#1E2E22', lineHeight: '21px' }}>
+                          {c.mainMessage || <span style={{ color: '#9BA69D', fontStyle: 'italic' }}>Non précisé</span>}
+                        </div>
+                      </div>
+
+                      <div>
+                        <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#6E7C71', marginBottom: '4px' }}>
+                          Pratique technique à retenir
+                        </div>
+                        <div style={{ fontSize: '13.5px', color: '#1E2E22', lineHeight: '21px' }}>
+                          {c.technicalPractice || <span style={{ color: '#9BA69D', fontStyle: 'italic' }}>Non précisée</span>}
+                        </div>
                       </div>
                     </div>
 
-                    <div
-                      style={{
-                        backgroundColor: '#FAF8F3',
-                        borderRadius: '12px',
-                        padding: '12px 14px',
-                        border: '1px solid #EAE6DD',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: '#5F685F', marginBottom: '4px' }}>
-                        <FileText size={13} color="#1F6338" />
-                        <span>Message principal ou complémentaire</span>
+                    {c.practicalTip && (
+                      <div
+                        style={{
+                          backgroundColor: '#F6FAF6',
+                          borderLeft: '3px solid #1F6338',
+                          borderRadius: '10px',
+                          padding: '11px 14px',
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: '10px',
+                        }}
+                      >
+                        <Lightbulb size={16} color="#1F6338" style={{ flexShrink: 0, marginTop: '2px' }} />
+                        <div>
+                          <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#1F6338' }}>
+                            Conseil terrain
+                          </div>
+                          <div style={{ fontSize: '13.5px', color: '#142419', fontWeight: 500, lineHeight: '20px', marginTop: '2px' }}>
+                            {c.practicalTip}
+                          </div>
+                        </div>
                       </div>
-                      <div style={{ fontSize: '13px', color: '#18241B', lineHeight: '19px' }}>
-                        {c.mainMessage || <span style={{ color: '#94A096', fontStyle: 'italic' }}>Non renseigné</span>}
-                      </div>
-                    </div>
-
-                    <div
-                      style={{
-                        backgroundColor: '#FAF8F3',
-                        borderRadius: '12px',
-                        padding: '12px 14px',
-                        border: '1px solid #EAE6DD',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: '#5F685F', marginBottom: '4px' }}>
-                        <Wrench size={13} color="#1F6338" />
-                        <span>Pratique ou notion technique à ajouter</span>
-                      </div>
-                      <div style={{ fontSize: '13px', color: '#18241B', lineHeight: '19px' }}>
-                        {c.technicalPractice || <span style={{ color: '#94A096', fontStyle: 'italic' }}>Non renseigné</span>}
-                      </div>
-                    </div>
-
-                    <div
-                      style={{
-                        backgroundColor: '#F3FAF5',
-                        borderRadius: '12px',
-                        padding: '12px 14px',
-                        border: '1px solid #D5EBD9',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: '#1F6338', marginBottom: '4px' }}>
-                        <Lightbulb size={13} color="#1F6338" />
-                        <span>Conseil pratique à retenir</span>
-                      </div>
-                      <div style={{ fontSize: '13px', color: '#122017', fontWeight: 600, lineHeight: '19px' }}>
-                        {c.practicalTip || <span style={{ color: '#94A096', fontWeight: 400, fontStyle: 'italic' }}>Non renseigné</span>}
-                      </div>
-                    </div>
+                    )}
                   </div>
                 ) : (
                   <div
                     style={{
-                      paddingTop: '10px',
+                      paddingTop: '12px',
                       borderTop: '1px solid #EEF2EE',
-                      fontSize: '12.5px',
+                      fontSize: '13px',
                       color: '#7B877D',
-                      fontStyle: 'italic',
                     }}
                   >
-                    Aucune contribution saisie pour cette image — cliquez sur « Modifier » pour ajouter des observations terrain.
+                    Aucun retour saisi pour cette planche pour le moment.
                   </div>
                 )}
               </div>
@@ -554,12 +692,13 @@ export const AdminToolboxTab: React.FC = () => {
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.65)',
+            backgroundColor: 'rgba(16, 28, 19, 0.58)',
+            backdropFilter: 'blur(3px)',
             zIndex: 1200,
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            padding: '20px',
+            padding: '16px',
             boxSizing: 'border-box',
           }}
         >
@@ -579,6 +718,7 @@ export const AdminToolboxTab: React.FC = () => {
 
             return (
               <div
+                className="avenir-admin-modal"
                 style={{
                   backgroundColor: '#FFFFFF',
                   borderRadius: '20px',
@@ -586,34 +726,46 @@ export const AdminToolboxTab: React.FC = () => {
                   width: '100%',
                   maxHeight: '90vh',
                   overflowY: 'auto',
-                  padding: '24px',
-                  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.3)',
+                  padding: '22px',
+                  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.25)',
                   boxSizing: 'border-box',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '14px',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#122017' }}>
-                    Image {img.number} : {img.title}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+                  <h3 style={{ margin: 0, fontSize: '17.5px', fontWeight: 800, color: '#142419' }}>
+                    Planche {img.number} : {img.title}
                   </h3>
                   <button
                     type="button"
                     onClick={() => setSelectedImageNumber(null)}
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '20px', color: '#5F685F' }}
+                    style={{
+                      background: '#F4F7F4',
+                      border: 'none',
+                      borderRadius: '999px',
+                      width: '32px',
+                      height: '32px',
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: '#5D6B60',
+                      flexShrink: 0,
+                    }}
                   >
-                    ×
+                    <X size={16} />
                   </button>
                 </div>
 
-                <div style={{ borderRadius: '12px', overflow: 'hidden', backgroundColor: '#EBF4EC' }}>
+                <div style={{ borderRadius: '14px', overflow: 'hidden', backgroundColor: '#EBF4EC' }}>
                   <img
                     src={img.imageUrl}
                     alt={img.title}
                     style={{
                       width: '100%',
-                      maxHeight: '340px',
+                      maxHeight: '300px',
                       objectFit: 'cover',
                       objectPosition: 'center 25%',
                       display: 'block',
@@ -621,11 +773,11 @@ export const AdminToolboxTab: React.FC = () => {
                   />
                 </div>
 
-                <div style={{ backgroundColor: '#FFF8E6', padding: '14px', borderRadius: '12px', borderLeft: '4px solid #F2B632' }}>
-                  <div style={{ fontSize: '11px', fontWeight: 800, color: '#8C6218', textTransform: 'uppercase' }}>
-                    Message Principal
+                <div style={{ backgroundColor: '#FFF9EB', padding: '13px 15px', borderRadius: '12px', borderLeft: '3.5px solid #F2B632' }}>
+                  <div style={{ fontSize: '11px', fontWeight: 700, color: '#8C6218', textTransform: 'uppercase' }}>
+                    Message de référence
                   </div>
-                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#122017', marginTop: '4px' }}>
+                  <div style={{ fontSize: '13.5px', fontWeight: 600, color: '#142419', marginTop: '3px', lineHeight: '19px' }}>
                     {img.mainMessage}
                   </div>
                 </div>
@@ -633,22 +785,22 @@ export const AdminToolboxTab: React.FC = () => {
                 {/* Editable Grille de travail inside Admin */}
                 <div
                   style={{
-                    border: '1px solid #DCE5DC',
+                    border: '1px solid #E2E8E2',
                     borderRadius: '14px',
                     padding: '16px',
-                    backgroundColor: '#FAF8F3',
+                    backgroundColor: '#FAF9F5',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '12px',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '14px', fontWeight: 800, color: '#122017' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '14px', fontWeight: 800, color: '#142419' }}>
                       <MessageSquare size={15} color="#1F6338" />
-                      <span>Grille de travail · Contribution pour l’image {img.number}</span>
+                      <span>Notes terrain · Planche {img.number}</span>
                     </div>
 
-                    <div style={{ display: 'flex', gap: '6px' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                       {(['Conserver', 'Modifier', 'Supprimer'] as const).map((st) => {
                         const active = currentContrib.status === st;
                         return (
@@ -658,9 +810,9 @@ export const AdminToolboxTab: React.FC = () => {
                             onClick={() => handleUpdateContrib(img.number, { status: st })}
                             style={{
                               padding: '5px 12px',
-                              borderRadius: '6px',
+                              borderRadius: '999px',
                               border: 'none',
-                              backgroundColor: active ? '#1F6338' : '#E3ECE3',
+                              backgroundColor: active ? '#1F6338' : '#E6EEE6',
                               color: active ? '#FFFFFF' : '#1F6338',
                               fontSize: '12px',
                               fontWeight: 700,
@@ -674,30 +826,32 @@ export const AdminToolboxTab: React.FC = () => {
                     </div>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '10px' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                      <label style={{ fontSize: '12px', fontWeight: 700, color: '#122017' }}>
-                        Situation à représenter / adapter
+                      <label style={{ fontSize: '12px', fontWeight: 700, color: '#142419' }}>
+                        Situation sur la scène
                       </label>
                       <input
                         type="text"
                         value={currentContrib.situation}
                         onChange={(e) => handleUpdateContrib(img.number, { situation: e.target.value })}
-                        placeholder="Vos propositions sur la scène..."
+                        placeholder="Propositions sur la scène..."
                         style={{
+                          width: '100%',
                           height: '38px',
                           padding: '0 10px',
                           borderRadius: '8px',
                           border: '1px solid #D5DDD5',
                           backgroundColor: '#FFFFFF',
                           fontSize: '13px',
+                          boxSizing: 'border-box',
                         }}
                       />
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                      <label style={{ fontSize: '12px', fontWeight: 700, color: '#122017' }}>
-                        Message principal ou complémentaire
+                      <label style={{ fontSize: '12px', fontWeight: 700, color: '#142419' }}>
+                        Message clé proposé
                       </label>
                       <input
                         type="text"
@@ -705,19 +859,21 @@ export const AdminToolboxTab: React.FC = () => {
                         onChange={(e) => handleUpdateContrib(img.number, { mainMessage: e.target.value })}
                         placeholder="Message clé à enrichir..."
                         style={{
+                          width: '100%',
                           height: '38px',
                           padding: '0 10px',
                           borderRadius: '8px',
                           border: '1px solid #D5DDD5',
                           backgroundColor: '#FFFFFF',
                           fontSize: '13px',
+                          boxSizing: 'border-box',
                         }}
                       />
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                      <label style={{ fontSize: '12px', fontWeight: 700, color: '#122017' }}>
-                        Pratique ou notion technique à ajouter
+                      <label style={{ fontSize: '12px', fontWeight: 700, color: '#142419' }}>
+                        Pratique technique à retenir
                       </label>
                       <input
                         type="text"
@@ -725,19 +881,21 @@ export const AdminToolboxTab: React.FC = () => {
                         onChange={(e) => handleUpdateContrib(img.number, { technicalPractice: e.target.value })}
                         placeholder="Ex: variété locale, stockage..."
                         style={{
+                          width: '100%',
                           height: '38px',
                           padding: '0 10px',
                           borderRadius: '8px',
                           border: '1px solid #D5DDD5',
                           backgroundColor: '#FFFFFF',
                           fontSize: '13px',
+                          boxSizing: 'border-box',
                         }}
                       />
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                      <label style={{ fontSize: '12px', fontWeight: 700, color: '#122017' }}>
-                        Conseil pratique à retenir
+                      <label style={{ fontSize: '12px', fontWeight: 700, color: '#142419' }}>
+                        Conseil terrain
                       </label>
                       <input
                         type="text"
@@ -745,12 +903,14 @@ export const AdminToolboxTab: React.FC = () => {
                         onChange={(e) => handleUpdateContrib(img.number, { practicalTip: e.target.value })}
                         placeholder="Conseil terrain Kwilu / Kwango..."
                         style={{
+                          width: '100%',
                           height: '38px',
                           padding: '0 10px',
                           borderRadius: '8px',
                           border: '1px solid #D5DDD5',
                           backgroundColor: '#FFFFFF',
                           fontSize: '13px',
+                          boxSizing: 'border-box',
                         }}
                       />
                     </div>
@@ -762,12 +922,13 @@ export const AdminToolboxTab: React.FC = () => {
                     type="button"
                     onClick={() => setSelectedImageNumber(null)}
                     style={{
-                      padding: '9px 20px',
+                      padding: '9px 22px',
                       borderRadius: '999px',
                       backgroundColor: '#1F6338',
                       color: '#FFFFFF',
                       border: 'none',
                       fontWeight: 700,
+                      fontSize: '13px',
                       cursor: 'pointer',
                     }}
                   >

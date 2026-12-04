@@ -123,7 +123,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({ onBackToPublicSite }) => {
     SIMULATIONS: 'Registre des Simulations & Exploitations',
     TOOLBOX: 'Boîte à Images Pédagogique & Synthèse Terrain',
     USERS: 'Gestion de l’Équipe & Animateurs de Terrain',
-    SETTINGS: 'Paramètres du Projet & Synchronisation Hors-Ligne',
+    SETTINGS: 'Paramètres du Projet',
   };
 
   return (
