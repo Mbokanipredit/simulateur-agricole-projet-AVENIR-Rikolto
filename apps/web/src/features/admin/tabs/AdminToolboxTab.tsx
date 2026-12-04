@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import {
   Download,
-  Eye,
+  Edit3,
   CheckCircle2,
   MessageSquare,
+  Lightbulb,
+  Wrench,
+  Image as ImageIcon,
+  FileText,
 } from 'lucide-react';
 import {
   BOITE_A_IMAGES_DATA,
@@ -16,7 +20,7 @@ import {
 
 export const AdminToolboxTab: React.FC = () => {
   const [selectedImageNumber, setSelectedImageNumber] = useState<number | null>(null);
-  const [filterPhase, setFilterPhase] = useState<string>('ALL');
+  const [filterMode, setFilterMode] = useState<'ALL' | 'WITH_FEEDBACK' | 'Modifier' | 'Supprimer'>('WITH_FEEDBACK');
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
 
   const loadContributions = (): Record<number, ImageContributionNote> => {
@@ -89,17 +93,24 @@ export const AdminToolboxTab: React.FC = () => {
     } catch {}
   };
 
-  const filtered =
-    filterPhase === 'ALL'
-      ? BOITE_A_IMAGES_DATA
-      : BOITE_A_IMAGES_DATA.filter((img) => img.phaseCode === filterPhase);
+  const hasContributionText = (c?: Partial<ImageContributionNote>) =>
+    Boolean(c && (c.situation || c.mainMessage || c.technicalPractice || c.practicalTip));
 
-  const countFilled = BOITE_A_IMAGES_DATA.filter((img) => {
+  const countFilled = BOITE_A_IMAGES_DATA.filter((img) => hasContributionText(contribs[img.number])).length;
+  const countModify = BOITE_A_IMAGES_DATA.filter(
+    (img) => contribs[img.number]?.status === 'Modifier'
+  ).length;
+  const countDelete = BOITE_A_IMAGES_DATA.filter(
+    (img) => contribs[img.number]?.status === 'Supprimer'
+  ).length;
+
+  const filtered = BOITE_A_IMAGES_DATA.filter((img) => {
     const c = contribs[img.number];
-    return Boolean(
-      c && (c.situation || c.mainMessage || c.technicalPractice || c.practicalTip)
-    );
-  }).length;
+    if (filterMode === 'WITH_FEEDBACK') return hasContributionText(c) || (c && c.status !== 'Conserver');
+    if (filterMode === 'Modifier') return c?.status === 'Modifier';
+    if (filterMode === 'Supprimer') return c?.status === 'Supprimer';
+    return true;
+  });
 
   const handleExportSynthesis = () => {
     const lines = [
@@ -133,7 +144,7 @@ export const AdminToolboxTab: React.FC = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      {/* Top Header */}
+      {/* Top Manager Header */}
       <div
         style={{
           display: 'flex',
@@ -142,17 +153,18 @@ export const AdminToolboxTab: React.FC = () => {
           flexWrap: 'wrap',
           gap: '14px',
           backgroundColor: '#FFFFFF',
-          padding: '18px 22px',
-          borderRadius: '16px',
+          padding: '20px 24px',
+          borderRadius: '18px',
           border: '1px solid #E2E8E2',
+          boxShadow: '0 4px 16px rgba(18, 36, 24, 0.03)',
         }}
       >
-        <div>
+        <div style={{ flex: '1 1 280px' }}>
           <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#122017' }}>
-            Gestion de la Boîte à Images &amp; Contributions Terrain
+            Retours Terrain · Boîte à Images (Grille de travail)
           </h1>
-          <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#5F685F' }}>
-            Suivi des 12 fiches terrain ({countFilled}/12 annotées via la Grille de travail), messages clés et retours des animateurs Rikolto.
+          <p style={{ margin: '4px 0 0', fontSize: '13.5px', color: '#5F685F', lineHeight: '20px' }}>
+            Consultez directement toutes les propositions saisies par les utilisateurs et animateurs pour chaque fiche (situation, messages clés, notions techniques et conseils pratiques).
           </p>
         </div>
 
@@ -161,7 +173,7 @@ export const AdminToolboxTab: React.FC = () => {
           onClick={handleExportSynthesis}
           style={{
             height: '42px',
-            padding: '0 18px',
+            padding: '0 20px',
             borderRadius: '999px',
             backgroundColor: '#1F6338',
             color: '#FFFFFF',
@@ -172,12 +184,43 @@ export const AdminToolboxTab: React.FC = () => {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            boxShadow: '0 4px 14px rgba(31, 99, 56, 0.25)',
+            boxShadow: '0 4px 14px rgba(31, 99, 56, 0.22)',
           }}
         >
           <Download size={15} color="#FFFFFF" />
-          <span>Exporter la Synthèse Terrain (CSV)</span>
+          <span>Exporter la Synthèse (CSV)</span>
         </button>
+      </div>
+
+      {/* Summary KPI Strip */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))',
+          gap: '12px',
+        }}
+      >
+        {[
+          { label: 'Total des fiches', val: '12', color: '#122017', bg: '#FFFFFF' },
+          { label: 'Fiches avec retours', val: `${countFilled}`, color: '#1F6338', bg: '#F2F9F3' },
+          { label: 'À modifier', val: `${countModify}`, color: '#8C6218', bg: '#FFF9EB' },
+          { label: 'À supprimer', val: `${countDelete}`, color: '#B91C1C', bg: '#FEF2F2' },
+        ].map((kpi, idx) => (
+          <div
+            key={idx}
+            style={{
+              backgroundColor: kpi.bg,
+              border: '1px solid #E2E8E2',
+              borderRadius: '14px',
+              padding: '14px 16px',
+            }}
+          >
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#68746A' }}>{kpi.label}</div>
+            <div style={{ fontSize: '24px', fontWeight: 800, color: kpi.color, marginTop: '4px' }}>
+              {kpi.val}
+            </div>
+          </div>
+        ))}
       </div>
 
       {savedNotice && (
@@ -200,7 +243,7 @@ export const AdminToolboxTab: React.FC = () => {
         </div>
       )}
 
-      {/* Global Observations & Phase Filters */}
+      {/* Global Observations & Filter Tabs */}
       <div
         style={{
           backgroundColor: '#FFFFFF',
@@ -214,7 +257,7 @@ export const AdminToolboxTab: React.FC = () => {
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <label style={{ fontSize: '12.5px', fontWeight: 800, color: '#122017' }}>
-            Observations générales (Adaptation aux réalités du Kwilu et du Kwango)
+            Observations générales saisies (Kwilu &amp; Kwango)
           </label>
           <input
             type="text"
@@ -237,21 +280,19 @@ export const AdminToolboxTab: React.FC = () => {
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
           {[
-            { code: 'ALL', label: 'Toutes les 12 images' },
-            { code: 'PLANIFIER', label: 'Planifier (1–4)' },
-            { code: 'PRODUIRE_SUIVRE', label: 'Produire & suivre (5–7)' },
-            { code: 'QUALITE', label: 'Qualité (8)' },
-            { code: 'VENDRE', label: 'Vendre (9–11)' },
-            { code: 'REINVESTIR', label: 'Réinvestir (12)' },
-          ].map((p) => {
-            const active = filterPhase === p.code;
+            { id: 'WITH_FEEDBACK' as const, label: `Fiches avec retours (${countFilled})` },
+            { id: 'ALL' as const, label: 'Toutes les 12 fiches' },
+            { id: 'Modifier' as const, label: `Propositions à modifier (${countModify})` },
+            { id: 'Supprimer' as const, label: `À supprimer (${countDelete})` },
+          ].map((tab) => {
+            const active = filterMode === tab.id;
             return (
               <button
-                key={p.code}
+                key={tab.id}
                 type="button"
-                onClick={() => setFilterPhase(p.code)}
+                onClick={() => setFilterMode(tab.id)}
                 style={{
-                  padding: '6px 14px',
+                  padding: '7px 14px',
                   borderRadius: '999px',
                   border: active ? '1.5px solid #1F6338' : '1px solid #D5DDD5',
                   backgroundColor: active ? '#1F6338' : '#FAF8F3',
@@ -261,193 +302,250 @@ export const AdminToolboxTab: React.FC = () => {
                   cursor: 'pointer',
                 }}
               >
-                {p.label}
+                {tab.label}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* 12 Images & Contributions Table */}
-      <div
-        style={{
-          backgroundColor: '#FFFFFF',
-          borderRadius: '16px',
-          border: '1px solid #E2E8E2',
-          overflow: 'hidden',
-          boxShadow: '0 6px 18px rgba(18, 36, 24, 0.04)',
-        }}
-      >
-        <div style={{ overflowX: 'auto' }}>
-          <table
+      {/* Humanized Feed of User-Typed Contributions */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        {filtered.length === 0 ? (
+          <div
             style={{
-              width: '100%',
-              minWidth: '780px',
-              borderCollapse: 'collapse',
-              textAlign: 'left',
-              fontSize: '13px',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid #E2E8E2',
+              borderRadius: '16px',
+              padding: '32px',
+              textAlign: 'center',
+              color: '#68746A',
+              fontSize: '13.5px',
             }}
           >
-            <thead>
-              <tr style={{ backgroundColor: '#FAF8F3', borderBottom: '1px solid #E2E8E2', color: '#5F685F' }}>
-                <th style={{ padding: '12px 14px', fontWeight: 800 }}>N°</th>
-                <th style={{ padding: '12px 14px', fontWeight: 800 }}>Photo</th>
-                <th style={{ padding: '12px 14px', fontWeight: 800 }}>Fiche &amp; Titre</th>
-                <th style={{ padding: '12px 14px', fontWeight: 800 }}>Phase</th>
-                <th style={{ padding: '12px 14px', fontWeight: 800 }}>Contributions Terrain</th>
-                <th style={{ padding: '12px 14px', fontWeight: 800 }}>Statut</th>
-                <th style={{ padding: '12px 14px', fontWeight: 800, textAlign: 'center' }}>Voir / Éditer</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((item) => {
-                const userContrib = contribs[item.number] || ({} as Partial<ImageContributionNote>);
-                const currentStatus = userContrib.status || 'Conserver';
-                const contribSummary =
-                  userContrib.practicalTip ||
-                  userContrib.technicalPractice ||
-                  userContrib.mainMessage ||
-                  userContrib.situation ||
-                  '';
+            Aucune fiche ne correspond à ce filtre pour le moment.
+          </div>
+        ) : (
+          filtered.map((item) => {
+            const c = contribs[item.number] || ({} as Partial<ImageContributionNote>);
+            const currentStatus = c.status || 'Conserver';
+            const hasText = hasContributionText(c);
 
-                return (
-                  <tr
-                    key={item.number}
-                    style={{
-                      borderBottom: '1px solid #F0F4F0',
-                      transition: 'background-color 0.15s',
-                    }}
-                  >
-                    <td style={{ padding: '12px 14px', fontWeight: 800, color: '#1F6338' }}>
-                      <span
-                        style={{
-                          backgroundColor: '#EBF4EC',
-                          padding: '4px 9px',
-                          borderRadius: '6px',
-                          fontSize: '12px',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        Image {item.number}
-                      </span>
-                    </td>
-
-                    <td style={{ padding: '10px 14px' }}>
-                      <img
-                        src={item.imageUrl}
-                        alt={item.title}
-                        loading="lazy"
-                        style={{
-                          width: '68px',
-                          height: '46px',
-                          objectFit: 'cover',
-                          objectPosition: 'center 25%',
-                          borderRadius: '8px',
-                          border: '1px solid #DCE5DC',
-                          display: 'block',
-                        }}
-                      />
-                    </td>
-
-                    <td style={{ padding: '12px 14px', maxWidth: '230px' }}>
-                      <div style={{ fontWeight: 700, color: '#122017' }}>{item.title}</div>
-                      <div style={{ fontSize: '11.5px', color: '#768278', marginTop: '2px' }}>
-                        {item.characters}
-                      </div>
-                    </td>
-
-                    <td style={{ padding: '12px 14px' }}>
-                      <span
-                        style={{
-                          backgroundColor: item.phaseColor,
-                          color: '#FFFFFF',
-                          padding: '3px 9px',
-                          borderRadius: '999px',
-                          fontSize: '11px',
-                          fontWeight: 800,
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {item.phaseLabel}
-                      </span>
-                    </td>
-
-                    <td style={{ padding: '12px 14px', color: '#18241B', maxWidth: '280px' }}>
-                      {contribSummary ? (
-                        <div
+            return (
+              <div
+                key={item.number}
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  borderRadius: '18px',
+                  border: '1px solid #E2E8E2',
+                  padding: '20px',
+                  boxShadow: '0 6px 18px rgba(18, 36, 24, 0.035)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '16px',
+                }}
+              >
+                {/* Card Header: Photo + Title + Status + Edit CTA */}
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '14px',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: '1 1 320px', minWidth: 0 }}>
+                    <img
+                      src={item.imageUrl}
+                      alt={item.title}
+                      loading="lazy"
+                      style={{
+                        width: '92px',
+                        height: '64px',
+                        objectFit: 'cover',
+                        objectPosition: 'center 25%',
+                        borderRadius: '12px',
+                        border: '1px solid #DCE5DC',
+                        flexShrink: 0,
+                      }}
+                    />
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '4px' }}>
+                        <span
                           style={{
-                            fontSize: '12.5px',
-                            lineHeight: '17px',
-                            color: '#18241B',
-                            display: '-webkit-box',
-                            WebkitLineClamp: 2,
-                            WebkitBoxOrient: 'vertical',
-                            overflow: 'hidden',
+                            backgroundColor: '#EBF4EC',
+                            color: '#1F6338',
+                            padding: '2px 8px',
+                            borderRadius: '6px',
+                            fontSize: '11.5px',
+                            fontWeight: 800,
                           }}
                         >
-                          {contribSummary}
-                        </div>
-                      ) : (
-                        <span style={{ fontSize: '12px', color: '#8C978E', fontStyle: 'italic' }}>
-                          Aucune annotation terrain
+                          Image {item.number}
                         </span>
-                      )}
-                    </td>
+                        <span
+                          style={{
+                            backgroundColor: item.phaseColor,
+                            color: '#FFFFFF',
+                            padding: '2px 9px',
+                            borderRadius: '999px',
+                            fontSize: '10.5px',
+                            fontWeight: 800,
+                          }}
+                        >
+                          {item.phaseLabel}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '16px', fontWeight: 800, color: '#122017', lineHeight: 1.25 }}>
+                        {item.title}
+                      </div>
+                    </div>
+                  </div>
 
-                    <td style={{ padding: '12px 14px' }}>
-                      <span
-                        style={{
-                          padding: '4px 9px',
-                          borderRadius: '6px',
-                          fontSize: '11.5px',
-                          fontWeight: 700,
-                          backgroundColor:
-                            currentStatus === 'Modifier'
-                              ? '#FEF3C7'
-                              : currentStatus === 'Supprimer'
-                              ? '#FEE2E2'
-                              : '#DCFCE7',
-                          color:
-                            currentStatus === 'Modifier'
-                              ? '#8C6218'
-                              : currentStatus === 'Supprimer'
-                              ? '#DC2626'
-                              : '#15803D',
-                        }}
-                      >
-                        {currentStatus}
-                      </span>
-                    </td>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <span
+                      style={{
+                        padding: '5px 11px',
+                        borderRadius: '999px',
+                        fontSize: '12px',
+                        fontWeight: 700,
+                        backgroundColor:
+                          currentStatus === 'Modifier'
+                            ? '#FEF3C7'
+                            : currentStatus === 'Supprimer'
+                            ? '#FEE2E2'
+                            : '#DCFCE7',
+                        color:
+                          currentStatus === 'Modifier'
+                            ? '#8C6218'
+                            : currentStatus === 'Supprimer'
+                            ? '#DC2626'
+                            : '#15803D',
+                      }}
+                    >
+                      Décision : {currentStatus}
+                    </span>
 
-                    <td style={{ padding: '12px 14px', textAlign: 'center' }}>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedImageNumber(item.number)}
-                        title="Voir l'image et éditer la contribution"
-                        style={{
-                          backgroundColor: '#EBF4EC',
-                          border: '1px solid #CBE0CC',
-                          borderRadius: '8px',
-                          color: '#1F6338',
-                          cursor: 'pointer',
-                          padding: '6px 10px',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '5px',
-                          fontSize: '12px',
-                          fontWeight: 700,
-                        }}
-                      >
-                        <Eye size={14} />
-                        <span>Ouvrir</span>
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedImageNumber(item.number)}
+                      style={{
+                        backgroundColor: '#FAF8F3',
+                        border: '1px solid #D5DDD5',
+                        borderRadius: '10px',
+                        color: '#1F6338',
+                        cursor: 'pointer',
+                        padding: '7px 13px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '12.5px',
+                        fontWeight: 700,
+                      }}
+                    >
+                      <Edit3 size={14} />
+                      <span>Modifier</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* All 4 User-Typed Results Displayed Clearly */}
+                {hasText ? (
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                      gap: '12px',
+                      paddingTop: '12px',
+                      borderTop: '1px solid #EEF2EE',
+                    }}
+                  >
+                    <div
+                      style={{
+                        backgroundColor: '#FAF8F3',
+                        borderRadius: '12px',
+                        padding: '12px 14px',
+                        border: '1px solid #EAE6DD',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: '#5F685F', marginBottom: '4px' }}>
+                        <ImageIcon size={13} color="#1F6338" />
+                        <span>Situation à représenter / adapter</span>
+                      </div>
+                      <div style={{ fontSize: '13px', color: '#18241B', lineHeight: '19px' }}>
+                        {c.situation || <span style={{ color: '#94A096', fontStyle: 'italic' }}>Non renseigné</span>}
+                      </div>
+                    </div>
+
+                    <div
+                      style={{
+                        backgroundColor: '#FAF8F3',
+                        borderRadius: '12px',
+                        padding: '12px 14px',
+                        border: '1px solid #EAE6DD',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: '#5F685F', marginBottom: '4px' }}>
+                        <FileText size={13} color="#1F6338" />
+                        <span>Message principal ou complémentaire</span>
+                      </div>
+                      <div style={{ fontSize: '13px', color: '#18241B', lineHeight: '19px' }}>
+                        {c.mainMessage || <span style={{ color: '#94A096', fontStyle: 'italic' }}>Non renseigné</span>}
+                      </div>
+                    </div>
+
+                    <div
+                      style={{
+                        backgroundColor: '#FAF8F3',
+                        borderRadius: '12px',
+                        padding: '12px 14px',
+                        border: '1px solid #EAE6DD',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: '#5F685F', marginBottom: '4px' }}>
+                        <Wrench size={13} color="#1F6338" />
+                        <span>Pratique ou notion technique à ajouter</span>
+                      </div>
+                      <div style={{ fontSize: '13px', color: '#18241B', lineHeight: '19px' }}>
+                        {c.technicalPractice || <span style={{ color: '#94A096', fontStyle: 'italic' }}>Non renseigné</span>}
+                      </div>
+                    </div>
+
+                    <div
+                      style={{
+                        backgroundColor: '#F3FAF5',
+                        borderRadius: '12px',
+                        padding: '12px 14px',
+                        border: '1px solid #D5EBD9',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: '#1F6338', marginBottom: '4px' }}>
+                        <Lightbulb size={13} color="#1F6338" />
+                        <span>Conseil pratique à retenir</span>
+                      </div>
+                      <div style={{ fontSize: '13px', color: '#122017', fontWeight: 600, lineHeight: '19px' }}>
+                        {c.practicalTip || <span style={{ color: '#94A096', fontWeight: 400, fontStyle: 'italic' }}>Non renseigné</span>}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    style={{
+                      paddingTop: '10px',
+                      borderTop: '1px solid #EEF2EE',
+                      fontSize: '12.5px',
+                      color: '#7B877D',
+                      fontStyle: 'italic',
+                    }}
+                  >
+                    Aucune contribution saisie pour cette image — cliquez sur « Modifier » pour ajouter des observations terrain.
+                  </div>
+                )}
+              </div>
+            );
+          })
+        )}
       </div>
 
       {/* Image & Contribution Edit Modal */}

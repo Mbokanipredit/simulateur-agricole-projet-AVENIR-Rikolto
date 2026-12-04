@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { CropTemplateDto, SavedSimulationDto, AuthPortalUserDto } from '../../../api/generated/avenirApi';
 
-const API_BASE = 'http://localhost:3001';
+const API_BASE = import.meta.env.VITE_API_URL || '';
 
 // Cache keys
 const CACHE_KEYS = {
@@ -685,6 +685,146 @@ export function calculateFilteredStats(
 
 export const FALLBACK_ADMIN_STATS: AdminStatsData = calculateFilteredStats(RICH_INITIAL_SIMULATIONS, 'ALL');
 
+const FALLBACK_ADMIN_CROPS: CropTemplateDto[] = [
+  {
+    id: 'crop-cacao',
+    code: 'CACAO',
+    nameFr: 'Cacao (Plantation en production)',
+    localName: 'Kakawo',
+    category: 'PERENNIAL',
+    icon: 'CACAO',
+    descriptionFr: 'Cacaoyère villageoise durable en agroforesterie dans le Kwilu et le Kwango.',
+    cycleDurationMonths: 12,
+    recommendedProvince: 'Kwilu & Kwango',
+    defaultSurfaceArea: 2,
+    defaultSurfaceUnit: 'HA',
+    defaultYieldPerHa: 800,
+    defaultCommercialQty: 1520,
+    productionUnit: 'KG',
+    unitWeightKg: 1,
+    defaultSalePriceUsd: 2.5,
+    nutritionTipFr: 'Associez des arbres fruitiers dans la cacaoyère pour la nutrition familiale.',
+    agronomicTipFr: 'Ombrage agroforestier, taille sanitaire et fermentation en caisses (6 jours).',
+    defaultExpenses: [
+      { id: 'c-1', stage: 'LAND_PREP', label: 'Entretien des pistes et drainage', unit: 'Ha', quantity: 2, unitCostUsd: 55, costType: 'FIXED', sortOrder: 1 },
+      { id: 'c-2', stage: 'SEEDS', label: 'Plants sélectionnés (regarnissage)', unit: 'Plants', quantity: 100, unitCostUsd: 0.6, costType: 'VARIABLE', sortOrder: 2 },
+      { id: 'c-3', stage: 'MAINTENANCE', label: 'Sarclage, égourmandage et taille sanitaire', unit: 'H/J', quantity: 70, unitCostUsd: 3.5, costType: 'VARIABLE', sortOrder: 3 },
+      { id: 'c-4', stage: 'INPUTS', label: 'Compost organique, sacs jute et bâches', unit: 'Lot', quantity: 2, unitCostUsd: 120, costType: 'VARIABLE', sortOrder: 4 },
+      { id: 'c-5', stage: 'HARVEST', label: 'Cueillette, écabossage, fermentation et séchage', unit: 'H/J', quantity: 80, unitCostUsd: 4.0, costType: 'VARIABLE', sortOrder: 5 },
+      { id: 'c-6', stage: 'LOGISTICS', label: 'Transport vers le centre d’achat groupé', unit: 'Sacs', quantity: 25, unitCostUsd: 6.0, costType: 'VARIABLE', sortOrder: 6 },
+    ],
+  },
+  {
+    id: 'crop-cafe',
+    code: 'CAFE_ROBUSTA',
+    nameFr: 'Café Robusta (Campagne annuelle)',
+    localName: 'Kawa / Café',
+    category: 'PERENNIAL',
+    icon: 'CAFE',
+    descriptionFr: 'Exploitation familiale de Café Robusta séché sur claies dans le Kwilu et le Kwango.',
+    cycleDurationMonths: 12,
+    recommendedProvince: 'Kwilu & Kwango',
+    defaultSurfaceArea: 1,
+    defaultSurfaceUnit: 'HA',
+    defaultYieldPerHa: 1200,
+    defaultCommercialQty: 1150,
+    productionUnit: 'KG',
+    unitWeightKg: 1,
+    defaultSalePriceUsd: 1.85,
+    nutritionTipFr: 'Réservez une parcelle vivrière à côté de la caféière pour la famille.',
+    agronomicTipFr: 'Paillage des caféiers et récolte sélective des cerises rouges mûres.',
+    defaultExpenses: [
+      { id: 'cf-1', stage: 'LAND_PREP', label: 'Entretien parcelle et piquetage', unit: 'Ha', quantity: 1, unitCostUsd: 65, costType: 'FIXED', sortOrder: 1 },
+      { id: 'cf-2', stage: 'SEEDS', label: 'Plantules améliorées (regarnissage)', unit: 'Plantules', quantity: 120, unitCostUsd: 0.5, costType: 'VARIABLE', sortOrder: 2 },
+      { id: 'cf-3', stage: 'MAINTENANCE', label: 'Sarclage (3 passages) et taille d’entretien', unit: 'H/J', quantity: 55, unitCostUsd: 3.5, costType: 'VARIABLE', sortOrder: 3 },
+      { id: 'cf-4', stage: 'INPUTS', label: 'Compost, sécateurs et sacs jute', unit: 'Lot', quantity: 1, unitCostUsd: 145, costType: 'VARIABLE', sortOrder: 4 },
+      { id: 'cf-5', stage: 'HARVEST', label: 'Récolte cerises rouges et séchage sur claies', unit: 'H/J', quantity: 60, unitCostUsd: 4.0, costType: 'VARIABLE', sortOrder: 5 },
+      { id: 'cf-6', stage: 'LOGISTICS', label: 'Transport vers coopérative', unit: 'Sacs', quantity: 20, unitCostUsd: 6.5, costType: 'VARIABLE', sortOrder: 6 },
+    ],
+  },
+  {
+    id: 'crop-manioc',
+    code: 'MANIOC',
+    nameFr: 'Manioc amélioré (Cossettes & tubercules)',
+    localName: 'Mpiodi / Pondu',
+    category: 'FOOD_CROP',
+    icon: 'MANIOC',
+    descriptionFr: 'Production de manioc amélioré (TME 419) résistant à la mosaïque pour vivrier et marché.',
+    cycleDurationMonths: 12,
+    recommendedProvince: 'Kwilu & Kwango',
+    defaultSurfaceArea: 1,
+    defaultSurfaceUnit: 'HA',
+    defaultYieldPerHa: 3500,
+    defaultCommercialQty: 3200,
+    productionUnit: 'KG',
+    unitWeightKg: 1,
+    defaultSalePriceUsd: 0.45,
+    nutritionTipFr: 'Les feuilles de manioc (pondu) sont riches en fer et vitamines A/C.',
+    agronomicTipFr: 'Boutures saines certifiées plantées à 1m x 1m et association légumineuses.',
+    defaultExpenses: [
+      { id: 'm-1', stage: 'LAND_PREP', label: 'Défrichage raisonné et labour en billons', unit: 'H/J', quantity: 40, unitCostUsd: 3.5, costType: 'FIXED', sortOrder: 1 },
+      { id: 'm-2', stage: 'SEEDS', label: 'Boutures saines variété améliorée', unit: 'Bottes', quantity: 50, unitCostUsd: 2.5, costType: 'VARIABLE', sortOrder: 2 },
+      { id: 'm-3', stage: 'MAINTENANCE', label: 'Sarclages réguliers (3 passages)', unit: 'H/J', quantity: 45, unitCostUsd: 3.5, costType: 'VARIABLE', sortOrder: 3 },
+      { id: 'm-4', stage: 'HARVEST', label: 'Arrachage, rouissage et séchage cossettes', unit: 'H/J', quantity: 50, unitCostUsd: 3.5, costType: 'VARIABLE', sortOrder: 4 },
+      { id: 'm-5', stage: 'LOGISTICS', label: 'Sacs et transport marché / Kinshasa', unit: 'Sacs', quantity: 45, unitCostUsd: 5.0, costType: 'VARIABLE', sortOrder: 5 },
+    ],
+  },
+  {
+    id: 'crop-mais',
+    code: 'MAIS_GRAIN',
+    nameFr: 'Maïs grain sec',
+    localName: 'Masangu',
+    category: 'FOOD_CROP',
+    icon: 'MAIS',
+    descriptionFr: 'Culture à cycle court (4 mois) en rotation avec arachide ou niébé au Kwilu et Kwango.',
+    cycleDurationMonths: 4,
+    recommendedProvince: 'Kwilu',
+    defaultSurfaceArea: 1,
+    defaultSurfaceUnit: 'HA',
+    defaultYieldPerHa: 1800,
+    defaultCommercialQty: 1650,
+    productionUnit: 'KG',
+    unitWeightKg: 1,
+    defaultSalePriceUsd: 0.65,
+    nutritionTipFr: 'Associez le maïs aux légumineuses pour enrichir les repas familiaux.',
+    agronomicTipFr: 'Semis en ligne (75 cm x 25 cm) et suivi chenille légionnaire.',
+    defaultExpenses: [
+      { id: 'ma-1', stage: 'LAND_PREP', label: 'Préparation du sol et labour', unit: 'H/J', quantity: 35, unitCostUsd: 3.5, costType: 'FIXED', sortOrder: 1 },
+      { id: 'ma-2', stage: 'SEEDS', label: 'Semences de maïs sélectionnées (25 kg/ha)', unit: 'Kg', quantity: 25, unitCostUsd: 2.2, costType: 'VARIABLE', sortOrder: 2 },
+      { id: 'ma-3', stage: 'MAINTENANCE', label: 'Sarclage et buttage', unit: 'H/J', quantity: 35, unitCostUsd: 3.5, costType: 'VARIABLE', sortOrder: 3 },
+      { id: 'ma-4', stage: 'HARVEST', label: 'Récolte, égrenage et séchage', unit: 'H/J', quantity: 30, unitCostUsd: 3.5, costType: 'VARIABLE', sortOrder: 4 },
+      { id: 'ma-5', stage: 'LOGISTICS', label: 'Sacs et transport au marché', unit: 'Sacs', quantity: 30, unitCostUsd: 4.0, costType: 'VARIABLE', sortOrder: 5 },
+    ],
+  },
+  {
+    id: 'crop-arachide',
+    code: 'ARACHIDE_NIEBE',
+    nameFr: 'Arachide / Niébé',
+    localName: 'Nguba / Nkasa',
+    category: 'FOOD_CROP',
+    icon: 'ARACHIDE',
+    descriptionFr: 'Légumineuse fixatrice d’azote à haute valeur nutritive et commerciale pour ménages.',
+    cycleDurationMonths: 4,
+    recommendedProvince: 'Kwango',
+    defaultSurfaceArea: 1,
+    defaultSurfaceUnit: 'HA',
+    defaultYieldPerHa: 1100,
+    defaultCommercialQty: 1000,
+    productionUnit: 'KG',
+    unitWeightKg: 1,
+    defaultSalePriceUsd: 1.2,
+    nutritionTipFr: 'Riche en protéines végétales essentielles pour la nutrition des enfants.',
+    agronomicTipFr: 'Séchage soigné sur bâche propre pour éviter les aflatoxines.',
+    defaultExpenses: [
+      { id: 'ar-1', stage: 'LAND_PREP', label: 'Labour léger et ameublissement', unit: 'H/J', quantity: 30, unitCostUsd: 3.5, costType: 'FIXED', sortOrder: 1 },
+      { id: 'ar-2', stage: 'SEEDS', label: 'Semences d’arachide / niébé triées', unit: 'Kg', quantity: 60, unitCostUsd: 1.8, costType: 'VARIABLE', sortOrder: 2 },
+      { id: 'ar-3', stage: 'MAINTENANCE', label: 'Désherbage précoce', unit: 'H/J', quantity: 30, unitCostUsd: 3.5, costType: 'VARIABLE', sortOrder: 3 },
+      { id: 'ar-4', stage: 'HARVEST', label: 'Arrachage, séchage et décorticage', unit: 'H/J', quantity: 35, unitCostUsd: 3.5, costType: 'VARIABLE', sortOrder: 4 },
+      { id: 'ar-5', stage: 'LOGISTICS', label: 'Conditionnement et transport', unit: 'Sacs', quantity: 20, unitCostUsd: 4.5, costType: 'VARIABLE', sortOrder: 5 },
+    ],
+  },
+];
+
 export const adminSyncService = {
   isOnline(): boolean {
     return typeof navigator !== 'undefined' ? navigator.onLine : true;
@@ -754,10 +894,12 @@ export const adminSyncService = {
     const cached = localStorage.getItem(CACHE_KEYS.CROPS);
     if (cached) {
       try {
-        return JSON.parse(cached);
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       } catch {}
     }
-    return [];
+    localStorage.setItem(CACHE_KEYS.CROPS, JSON.stringify(FALLBACK_ADMIN_CROPS));
+    return FALLBACK_ADMIN_CROPS;
   },
 
   async saveCrop(crop: Partial<CropTemplateDto>): Promise<CropTemplateDto> {

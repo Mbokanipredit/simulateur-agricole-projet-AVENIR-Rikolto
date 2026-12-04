@@ -52,11 +52,11 @@ export const Header: React.FC = () => {
         top: 0,
         zIndex: 100,
         width: '100%',
-        backgroundColor: 'rgba(255, 255, 255, 0.80)',
+        backgroundColor: 'rgba(255, 255, 255, 0.84)',
         backdropFilter: 'blur(14px)',
         WebkitBackdropFilter: 'blur(14px)',
-        borderBottom: '1px solid rgba(220, 228, 220, 0.55)',
-        padding: '10px 16px',
+        borderBottom: '1px solid rgba(220, 228, 220, 0.6)',
+        padding: '16px 20px',
         boxSizing: 'border-box',
       }}
     >
@@ -88,7 +88,7 @@ export const Header: React.FC = () => {
               loading="eager"
               decoding="sync"
               style={{
-                height: '34px',
+                height: '42px',
                 width: 'auto',
                 objectFit: 'contain',
                 display: 'block',
