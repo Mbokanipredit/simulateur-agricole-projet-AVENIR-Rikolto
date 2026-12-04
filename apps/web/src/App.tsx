@@ -518,42 +518,17 @@ export const App: React.FC = () => {
                     margin: '0 auto',
                   }}
                 >
-                  {/* LEFT: AVENIR Logo on a Small Blurred Black Transparent Background */}
+                  {/* LEFT: AVENIR Logo on a Blurred Black Transparent Background */}
                   <div className="avenir-hero-logo-card">
-                    <div
-                      style={{
-                        backgroundColor: 'rgba(255, 255, 255, 0.94)',
-                        borderRadius: '14px',
-                        padding: '12px 18px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
+                    <div className="avenir-hero-logo-inner">
                       <img
                         src="/logo.png"
                         alt="Logo Projet AVENIR"
                         loading="eager"
                         decoding="sync"
-                        style={{
-                          height: 'clamp(70px, 8vw, 92px)',
-                          width: 'auto',
-                          objectFit: 'contain',
-                          display: 'block',
-                        }}
+                        className="avenir-hero-logo-img"
                       />
                     </div>
-                    <span
-                      style={{
-                        fontSize: '11.5px',
-                        fontWeight: 700,
-                        color: 'rgba(255, 255, 255, 0.88)',
-                        letterSpacing: '0.8px',
-                        textTransform: 'uppercase',
-                      }}
-                    >
-                      Kwilu &amp; Kwango · RDC
-                    </span>
                   </div>
 
                   {/* RIGHT: Headline, Subtitle & Action Buttons */}
